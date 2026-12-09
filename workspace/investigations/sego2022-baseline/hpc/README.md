@@ -12,8 +12,10 @@ so the plan runs as a SLURM job array, one replica per task (`hpc/sego2022_array
 | sego-fig6-field-dynamics | 1 mm, ×1000, 14 d (snapshots) | 1 |
 | sego-fig7-infection-fraction-sweep | 1 mm, 0.1–5% infected, 14 d | 20 each |
 
-Environment: this workspace plus the simulator clone (`viva-multicell-blueprint-sim`, branch
-`tasnif_working`, installed editable) and `viva-cpm`. Pin threads to 1 (the script does).
+Environment: `uv sync` in a checkout of this workspace's `tasnif_working` branch installs
+everything, including the simulator (`viva-multicell-blueprint-sim`, branch `tasnif_working`,
+pinned in `pyproject.toml`) and `viva-cpm` (a Rust build; needs a Rust toolchain on the build
+node). Pin threads to 1 (the script does).
 
     python scripts/sego2022_baseline.py batch <plan> --count   # number of array tasks
     python scripts/sego2022_baseline.py batch <plan> --list    # index -> study / scenario / seed

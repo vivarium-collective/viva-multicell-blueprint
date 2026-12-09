@@ -89,7 +89,7 @@ allow-direct-references = true
 
 # This repo is now an INVESTIGATION WORKSPACE, not a package: the simulator
 # (`viva_multicell_blueprint`) was extracted into its own distribution
-# `viva-multicell-blueprint-sim`, pinned by git tag below and in each study's
+# `viva-multicell-blueprint-sim`, pinned by git ref below and in each study's
 # `simulator:` field. There is no package tree to build here, so the wheel
 # target selects nothing (a metadata-only wheel).
 [tool.hatch.build.targets.wheel]
@@ -121,9 +121,9 @@ override-dependencies = [
 ]
 
 [tool.uv.sources]
-# The extracted simulator, pinned by git tag (plain-version: tag == version ==
-# each study's `simulator.ref`).
-viva-multicell-blueprint-sim = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git", tag = "0.1.0" }
+# The extracted simulator, pinned by git ref == each study's `simulator.ref`
+# (tasnif_working carries the Sego 2022 slab engine; repin to a release tag once merged).
+viva-multicell-blueprint-sim = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git", branch = "tasnif_working" }
 vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
 # vivarium-workbench main depends on viva-superpowers by a bare git URL while
 # other deps pin it @main → uv sees conflicting URLs for the same package.

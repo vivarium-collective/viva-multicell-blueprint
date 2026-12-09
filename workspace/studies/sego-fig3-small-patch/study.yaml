@@ -2,7 +2,7 @@ schema_version: 4
 name: sego-fig3-small-patch
 simulator:
   package: viva-multicell-blueprint-sim
-  ref: "tasnif_working"      # sim branch with the slab engine (commit 763f7dc); pin to a release tag once merged upstream
+  ref: "tasnif_working"      # sim branch with the slab engine (763f7dc); pin to a release tag once merged upstream
   registry: git
 created: "2026-12-08"
 status: in-progress
