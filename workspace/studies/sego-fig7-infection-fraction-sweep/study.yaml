@@ -6,11 +6,19 @@ status: in-progress
 phase: Simulate
 design_status: drafted
 implementation_status: complete
-simulation_status: queued
+simulation_status: partial
 evaluation_status: pending
 title: "Fig 7: only large initial infection fractions produce lethal outcomes on a 1 mm patch"
 kind: reproduction
 investigation: sego2022-baseline
+
+result: >
+  FIRST PASS (1 of 20 replicas per fraction, seed 0). Matches the paper's trend: lower
+  fractions give later, lower peaks and non-fatal outcomes, all of which the ODE calls
+  fatal. 0.001: cleared at day 11.3, uninfected minimum 4859, infected peak 484 at day
+  2.9 (ODE 1354 at 2.1). 0.005: cleared at day 13.6, minimum 1145. 0.01: non-fatal
+  through 14 days, minimum 563. 0.05: lethal at day 8.8 (paper: fatal no earlier than
+  ~5 days in some replicas).
 
 claim: >
   PENDING. Target: on the 1 mm patch, initial infection fractions 0.001, 0.005 and 0.01

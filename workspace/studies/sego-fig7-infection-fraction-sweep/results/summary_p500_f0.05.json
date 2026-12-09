@@ -1,0 +1,34 @@
+{
+ "n_replicas": 1,
+ "n_epithelial": 10000,
+ "replicas": [
+  {
+   "seed": 0,
+   "stop": "lethal",
+   "final_day": 8.818055555555556,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 1458.0,
+   "t_peak_infected": 1.3125,
+   "peak_virus": 134298.18578031406,
+   "t_peak_virus": 1.9166666666666667,
+   "lethal": true,
+   "ever_infected": true
+  }
+ ],
+ "lethal_fraction": 1.0,
+ "min_uninfected_range": [
+  0.0,
+  0.0
+ ],
+ "peak_infected_median": 1458.0,
+ "peak_virus_median": 134298.18578031406,
+ "t_peak_infected_median": 1.3125,
+ "ode": {
+  "t_uninfected_below_1": 2.7916666666666665,
+  "peak_infected": 1858.644567624631,
+  "t_peak_infected": 1.0416666666666667,
+  "peak_virus": 141359.03018509576,
+  "t_peak_virus": 1.5625
+ }
+}

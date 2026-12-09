@@ -175,9 +175,21 @@ discrepancy_log:
     source: "active only when field-total recording is enabled (off in the shipped inputs)"
     choice: "paper (the figures stop there)"
 
+open_deviations:
+  - id: O1
+    figure: "Fig 3"
+    observed: "type I IFN runs 15-30% below the ODE reference near the infected peak (9 replicas)"
+    paper: "spatial IFN above the ODE"
+    status: open
+  - id: O2
+    figure: "Fig 5 (m = 1000)"
+    observed: "seed 0 non-lethal through 14 days, uninfected minimum 143 of 10 000 (Fig 6 shows the same run)"
+    paper: "at least nearly lethal in all 20 replicas, uninfected minima as low as 10, two replicas recovered"
+    status: "open -- one replica; needs the 20-replica ensemble before diagnosis"
+
 engine_notes:
   - "Frozen epithelial types are emulated by a prohibitive volume stiffness (every copy into or out of them is rejected) -- footprints never change (tested)."
-  - "Periodic x/y with zero-flux z on viva-cpm's single-boundary lattice: an inert frozen ceiling layer (J = 0 with every type) above the immune layer (tested equivalent for the Hamiltonian)."
+  - "Periodic x/y with zero-flux z on viva-cpm's single-boundary lattice: the 2-layer slab is made periodic in z and every contact between the frozen epithelial layer and the immune layer is halved, which counts each such pair once as no-flux z does (z_boundary_mode wrap_halved, the default for 2 layers; tested exactly equal in energy). An inert frozen ceiling layer (mode ceiling) is the alternative for deeper slabs."
   - "Saturating chemotaxis lambda / (1 + c) per cell: hidden per-type chemotaxis buckets (100 levels, error <= 0.5% of lambda)."
   - "Immune-cell placement after the engine is finalized: the World is rebuilt from the current lattice on steps with new cells (viva-cpm cannot add cells after finalize)."
   - "Linear fields (IFN, chemokine, IL-10) are integrated exactly over each MCS in Fourier space (the limit of the source's forward-Euler sub-stepping; checked against fine forward Euler); the virus field (nonlinear clearance) uses forward Euler."

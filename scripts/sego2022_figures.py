@@ -178,7 +178,7 @@ def snapshot_html(snaps: list[dict], rows: list[str], title: str, note: str, out
                 img = _type_rgb(s[row]) if not row.startswith("field_") else _field_rgb(s[row], vmax)
                 ax.imshow(img, interpolation="nearest")
             if i == 0:
-                ax.set_title(f"{s['t_days']:.3g} days", fontsize=10, color=INK)
+                ax.set_title(f"{round(float(s["t_days"]), 2):g} days", fontsize=10, color=INK)
             if j == 0:
                 lab = (field_labels or {}).get(row, row.replace("field_", "").replace("_z0", ""))
                 ax.set_ylabel(lab, fontsize=10, color=INK)

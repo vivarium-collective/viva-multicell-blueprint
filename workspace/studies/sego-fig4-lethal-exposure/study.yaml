@@ -6,11 +6,20 @@ status: in-progress
 phase: Simulate
 design_status: drafted
 implementation_status: complete
-simulation_status: queued
+simulation_status: partial
 evaluation_status: pending
 title: "Fig 4: the ODE-lethal viral load on a 1 mm patch stays local and non-lethal"
 kind: reproduction
 investigation: sego2022-baseline
+
+result: >
+  FIRST PASS (1 of 50 replicas, seed 0; the paper-scale ensemble is packaged for a
+  cluster). Non-lethal, as in the paper and against the ODE (uninfected < 1 at 10.4 d):
+  at most one infected cell at any recorded time, extracellular virus peaked at 37
+  (ODE 7.3e4) and the run met the cleared rule at day 3.0. Uninfected cells dipped to
+  9867 of 10 000, mostly from the source's oxidative (ROS) bystander death rather than
+  infection, and recovered to 9950. Seed 0 formed no notable lesion, so Fig 4A should
+  be re-drawn from an ensemble replica that does (the paper shows such a replica).
 
 claim: >
   PENDING. Target: exposing an uninfected 1 mm patch to the initial viral load the ODE

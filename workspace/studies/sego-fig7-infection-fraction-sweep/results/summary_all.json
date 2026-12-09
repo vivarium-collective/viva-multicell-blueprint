@@ -1,0 +1,78 @@
+{
+ "0.001": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   4859.0,
+   4859.0
+  ],
+  "peak_infected_median": 484.0,
+  "peak_virus_median": 40634.184031882294,
+  "t_peak_infected_median": 2.9166666666666665,
+  "ode": {
+   "t_uninfected_below_1": 5.354166666666667,
+   "peak_infected": 1353.9953685453056,
+   "t_peak_infected": 2.1041666666666665,
+   "peak_virus": 93445.7306466175,
+   "t_peak_virus": 2.6041666666666665
+  }
+ },
+ "0.005": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   1145.0,
+   1145.0
+  ],
+  "peak_infected_median": 930.0,
+  "peak_virus_median": 81774.86163800137,
+  "t_peak_infected_median": 2.375,
+  "ode": {
+   "t_uninfected_below_1": 4.020833333333333,
+   "peak_infected": 1567.190677703509,
+   "t_peak_infected": 1.6666666666666667,
+   "peak_virus": 113132.73882474366,
+   "t_peak_virus": 2.1875
+  }
+ },
+ "0.01": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   563.0,
+   563.0
+  ],
+  "peak_infected_median": 1008.0,
+  "peak_virus_median": 93892.31322463849,
+  "t_peak_infected_median": 1.9166666666666667,
+  "ode": {
+   "t_uninfected_below_1": 3.6041666666666665,
+   "peak_infected": 1659.703862843524,
+   "t_peak_infected": 1.4583333333333333,
+   "peak_virus": 121866.8746613888,
+   "t_peak_virus": 2.0
+  }
+ },
+ "0.05": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 1.0,
+  "min_uninfected_range": [
+   0.0,
+   0.0
+  ],
+  "peak_infected_median": 1458.0,
+  "peak_virus_median": 134298.18578031406,
+  "t_peak_infected_median": 1.3125,
+  "ode": {
+   "t_uninfected_below_1": 2.7916666666666665,
+   "peak_infected": 1858.644567624631,
+   "t_peak_infected": 1.0416666666666667,
+   "peak_virus": 141359.03018509576,
+   "t_peak_virus": 1.5625
+  }
+ }
+}

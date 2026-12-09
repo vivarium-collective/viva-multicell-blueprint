@@ -1,0 +1,97 @@
+{
+ "1": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   10000.0,
+   10000.0
+  ],
+  "peak_infected_median": 0.0,
+  "peak_virus_median": 2.0,
+  "t_peak_infected_median": 0.0,
+  "ode": {
+   "t_uninfected_below_1": null,
+   "peak_infected": 1085.9435709454194,
+   "t_peak_infected": 3.3333333333333335,
+   "peak_virus": 70192.41715499734,
+   "t_peak_virus": 3.7708333333333335
+  }
+ },
+ "10": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   9867.0,
+   9867.0
+  ],
+  "peak_infected_median": 1.0,
+  "peak_virus_median": 37.41837123511759,
+  "t_peak_infected_median": 0.3541666666666667,
+  "ode": {
+   "t_uninfected_below_1": 10.375,
+   "peak_infected": 1116.7202813609051,
+   "t_peak_infected": 2.8333333333333335,
+   "peak_virus": 72734.11612584062,
+   "t_peak_virus": 3.2916666666666665
+  }
+ },
+ "100": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   5217.0,
+   5217.0
+  ],
+  "peak_infected_median": 514.0,
+  "peak_virus_median": 40099.13503107165,
+  "t_peak_infected_median": 3.3541666666666665,
+  "ode": {
+   "t_uninfected_below_1": 5.75,
+   "peak_infected": 1309.3382333720965,
+   "t_peak_infected": 2.1875,
+   "peak_virus": 89446.73372732279,
+   "t_peak_virus": 2.6875
+  }
+ },
+ "1000": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 0.0,
+  "min_uninfected_range": [
+   143.0,
+   143.0
+  ],
+  "peak_infected_median": 1177.0,
+  "peak_virus_median": 102850.92728718708,
+  "t_peak_infected_median": 2.0208333333333335,
+  "ode": {
+   "t_uninfected_below_1": 3.7083333333333335,
+   "peak_infected": 1636.7800673634356,
+   "t_peak_infected": 1.5,
+   "peak_virus": 119690.7941393126,
+   "t_peak_virus": 2.0416666666666665
+  }
+ },
+ "10000": {
+  "n_replicas": 1,
+  "n_epithelial": 10000,
+  "lethal_fraction": 1.0,
+  "min_uninfected_range": [
+   0.0,
+   0.0
+  ],
+  "peak_infected_median": 1673.0,
+  "peak_virus_median": 148378.1068374463,
+  "t_peak_infected_median": 1.0416666666666667,
+  "ode": {
+   "t_uninfected_below_1": 2.4583333333333335,
+   "peak_infected": 1953.8313464287155,
+   "t_peak_infected": 0.8333333333333334,
+   "peak_virus": 151080.82801002605,
+   "t_peak_virus": 1.375
+  }
+ }
+}

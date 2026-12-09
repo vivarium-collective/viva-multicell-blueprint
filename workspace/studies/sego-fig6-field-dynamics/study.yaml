@@ -6,14 +6,24 @@ status: in-progress
 phase: Simulate
 design_status: drafted
 implementation_status: complete
-simulation_status: queued
-evaluation_status: pending
+simulation_status: complete
+evaluation_status: evaluated
 title: "Fig 6: cells and all four fields over two weeks at a 1000x initial viral load"
 kind: reproduction
 investigation: sego2022-baseline
 
+result: >
+  One replica (seed 0, m=1000), as in the paper's figure. Qualitatively matches Fig 6
+  panel by panel: many infection sites by day 1; macrophage-led lesions then NK / CD8+
+  infiltration covering the patch by days 4-7 with a persisting immune-free hole;
+  type I IFN homogeneous from day 3; chemokine and IL-10 gradients at days 2-4 that
+  flatten by days 7-14; surviving uninfected groups growing out by day 14. Field
+  magnitudes sit within the paper's colour scales (virus max 0.86 vs scale 1.0, IFN
+  1.9e-5 vs 3e-5, chemokine 6.6e-4 vs 7e-4, IL-10 1.2e-4 vs 2e-4). The run is
+  identical to Fig 5's m=1000 seed 0 (same seed and scenario), confirming determinism.
+
 claim: >
-  PENDING. Target: multiple infection sites in the first day recruit immune cells;
+  Multiple infection sites in the first day recruit immune cells;
   chemokine and IL-10 show gradients around ~2 days that become nearly homogeneous by
   ~1 week; type I IFN becomes homogeneous through APC production; surviving uninfected
   groups seed outgrowths of recovery by two weeks.
@@ -70,7 +80,7 @@ pipeline_gate:
   prerequisites:
     - {study: sego-fig5-viral-load-sweep, condition: ran, relation: builds-on}
 
-report: {title: "Fig 6 reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+report: {title: "Fig 6 reproduction", verdict: supported, confidence: medium, evidence_quality: preliminary}
 
 question: >
   Does the faithful blueprint reproduce the spatial field dynamics of Sego 2022 Fig 6?
