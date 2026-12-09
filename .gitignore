@@ -9,3 +9,6 @@ workspace/reports/assets/bounded_particles_munk.html
 workspace/reports/assets/bounded_particles_composite.html
 workspace/reports/assets/bp_*.html
 workspace/studies/bounded-particles-*/results/
+
+# Sego 2022 baseline: raw replica files (regenerate with scripts/sego2022_baseline.py)
+workspace/studies/sego-*/results/runs/

@@ -1,0 +1,95 @@
+schema_version: 4
+name: sego-fig4-lethal-exposure
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: in-progress
+phase: Simulate
+design_status: drafted
+implementation_status: complete
+simulation_status: queued
+evaluation_status: pending
+title: "Fig 4: the ODE-lethal viral load on a 1 mm patch stays local and non-lethal"
+kind: reproduction
+investigation: sego2022-baseline
+
+claim: >
+  PENDING. Target: exposing an uninfected 1 mm patch to the initial viral load the ODE
+  model calls lethal (multiplier 10) produces at most marginal, recovering infection in
+  every replica, in strong disagreement with the ODE's lethal outcome at ~10 days.
+
+purpose:
+  question: >
+    Does the faithful blueprint reproduce Fig 4 -- the spatial equivalent of the ODE's
+    calibrated lethal scenario -- on a 1.0 mm x 1.0 mm (10 000-cell) patch?
+  mechanism: >
+    A uniformly applied initial virus is mostly taken up and cleared before it can
+    infect many cells; infection that does occur forms isolated lesions that recruit
+    macrophages and then NK / CD8+ T cells, which clear them (Sego 2022 Sec. 3.2).
+  expected_outcome: >
+    No lethal replica; uninfected cells stay near 10 000; replica virus peaks below the
+    ODE's ~7e4 and is cleared by ~11 days in infecting replicas; many replicas see no
+    infection at all; CD8+ T cells stay below the ODE curve.
+
+experiment: >
+  Faithful blueprint with scenario overlay patch_sites = 500 (100 x 100 = 10 000 cells,
+  eta = 0.04) and v0_ODE = 500 (multiplier 10; uniform initial virus v0 N / (x y) per
+  site, total V0 = 20), no initially infected cells; backend cpm (slab engine).
+  Staged: 4 replicas first (seeds 0-3; replica 0 with snapshots at 0, 1, 2, 4, 5 and
+  10 days), then the paper's 50. Stops on the paper's rules or 14 days.
+
+key_assumptions:
+  - "Multiplier m maps to the source's v0_ODE = 50 m (v0_ODE 50 'non-lethal', 500 'lethal' in ImmuneModelInputs.py); the ODE reference confirms V0 = 20 at multiplier 10 (Fig 4B starts at ~20)."
+
+simulation_set:
+  - name: fig4-ensemble
+    status: queued
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: "0-3 (staged), then 0-49"
+    metrics: {}
+  - name: fig4-ode-reference
+    status: completed
+    base_model: viva_multicell_blueprint.mechanism.hybrid_immune.run_reference_ode
+    metrics: {ode_V0: 20.0, ode_peak_virus: 7.27e4, ode_t_uninfected_below_1_days: 10.38, ode_final_cd8: 8.93e3}
+
+conditions:
+  baseline:
+    name: fig4-lethal-exposure
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: Faithful blueprint, 1 mm patch, initial viral load multiplier 10.
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants: []
+  model_settings:
+    - {name: scenario_overlay, value: "patch_sites=500, v0_ode=500"}
+
+readouts:
+  - {name: uninfected_cells, store_path: "types (count H)", units: count, status: pending}
+  - {name: extracellular_virus, store_path: "field_totals/virus", units: "ODE units", status: pending}
+  - {name: cd8_t_cells, store_path: "ode_state/E (local + nearby)", units: count, status: pending}
+
+behavior_tests:
+  - name: no-lethal-replica
+    classification: primary
+    description: No replica reaches the lethal stopping rule, while the ODE reference is lethal (uninfected < 1) at ~10.4 days.
+    requires_simulation: "true"
+  - name: virus-below-ode
+    classification: primary
+    description: Every replica's peak extracellular virus is below the ODE peak (~7e4).
+    requires_simulation: "true"
+  - name: cd8-below-ode
+    classification: secondary
+    description: Replica CD8+ T cells stay below the ODE curve after day ~3.
+    requires_simulation: "true"
+
+visualizations:
+  - {name: "Fig 4A -- spatial snapshots", address: "html:fig4a-spatial.html", config: {title: "Epithelial, immune and virus, 0-10 days"}}
+  - {name: "Fig 4B -- replicas vs ODE", address: "html:fig4b-timeseries.html", config: {title: "Uninfected, virus, CD8+ T cells vs the ODE"}}
+
+pipeline_gate:
+  prerequisites:
+    - {study: sego-fig3-small-patch, condition: ran, relation: builds-on}
+
+report: {title: "Fig 4 reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+
+question: >
+  Does the faithful blueprint reproduce Fig 4 -- the spatial equivalent of the ODE's
+  calibrated lethal scenario -- on a 1.0 mm x 1.0 mm (10 000-cell) patch?

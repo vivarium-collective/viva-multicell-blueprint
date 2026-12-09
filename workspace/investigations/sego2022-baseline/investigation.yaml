@@ -1,0 +1,227 @@
+schema_version: 2
+name: sego2022-baseline
+title: "Sego 2022 baseline: the published influenza model, as one faithful blueprint on viva-cpm, recreating every figure"
+created: "2026-12-08"
+status: running
+lead: tasnif
+
+question: >
+  Does ONE backend-neutral blueprint of the Sego, Mochan, Ermentrout & Glazier 2022
+  model of local influenza A infection and immune response (J Theor Biol 532:110918),
+  compiled through this workspace's single blueprint compile path onto viva-cpm,
+  reproduce each figure of the paper (Figs 1-7) -- so that downstream multi-backend
+  investigations start from a model validated against the publication rather than an
+  approximation of it?
+
+hypothesis: >
+  Written term for term from the authors' CompuCell3D source (layered periodic slab,
+  frozen epithelial sheet, motile immune layer, four diffusive fields, the cellularized
+  transition rules, and the authors' own hybrid Price 2015 ODE driving recruitment) and
+  run on the same Cellular Potts semantics, the blueprint reproduces the paper's
+  qualitative findings and its ODE agreement / disagreement pattern: close agreement
+  for a small patch with 5% initial infection (Fig 3); marginal, non-lethal infection
+  for the ODE-lethal viral load on a 1 mm patch (Fig 4); lethal outcomes only once the
+  initial viral load is >= 1000x the calibrated non-lethal load (Fig 5); and lethal
+  outcomes only for high initial infection fractions (Fig 7).
+
+description: |
+  **Why a baseline.** Every other investigation in this workspace compiles influenza
+  blueprints onto several mechanical substrates and compares them. Until now none of
+  those blueprints had been checked against the published model they are named after:
+  the earlier Sego blueprint (influenza_sego2022.yaml) runs a 6x6-cell toy patch with
+  named deviations (no field-integral feedback to the ODE, latent-pool recruitment, no
+  stopping rules), and the viva-cpm-studies reproduction it was transcribed from turned
+  out to depart from the source too (single no-flux plane, ~8 missing field terms, an
+  initial viral load ~5000x too high, "1 mm" figures run at 0.3 mm). This investigation
+  establishes the reference point: the published model, reproduced faithfully, figure
+  by figure.
+
+  **Ground truth.** The authors' CompuCell3D package from the paper's supplement
+  (mmc3.zip; ViralInfectionVTM, 15 steppables, CC3DML, and the Antimony ODE
+  generators), read in full; the paper's text, tables and figures for scenario
+  definitions. Where the source and the paper's prose disagree the source wins (it
+  produced the figures) and the disagreement is recorded (discrepancy log below).
+
+  **One blueprint.** workspace/blueprints/influenza_sego2022_faithful.yaml carries the
+  whole biology: cell types, the full CC3D contact matrix, the four fields with every
+  secretion / uptake / global / reaction term, the per-cell rules in steppable order,
+  the ODE-driven recruitment laws, and the hybrid ODE (referenced by model_ref, with
+  the authors' Antimony text vendored verbatim). Studies only overlay the paper's
+  scenario axes -- patch size, initial viral load or infected fraction, replica seed.
+
+  **Engine.** The blueprint selects the simulator's new *slab engine* (mechanics_mapping.
+  engine: slab), which keeps the workspace's architecture -- one blueprint, one
+  shared mechanism, exactly one backend-specific mechanics node -- and adds what a
+  faithful run needs: a layered slab domain periodic in x/y and zero-flux in z, inside-
+  cell (voxel-footprint) secretion and uptake, expression-valued field terms, per-cell
+  field means, face-contact surface areas, the hybrid ODE with field-integral and
+  resistance feedback, field-maximum immune placement with removal and an
+  overcrowding queue, and the paper's stopping rules. CPM is the first slab mechanics
+  node (CPMSlabBackend on unmodified viva-cpm 0.1.3); vertex and center-based slab
+  nodes are the downstream investigations' job.
+
+  **One study per figure.** Fig 1 (model schematic) is checked structurally -- every
+  object and process in the schematic is located in the blueprint and the composite.
+  Figs 2-7 are simulated at the paper's scale. Locally: one replica per scenario
+  (plans/stage0_one_per_figure.json) plus Fig 3's small patch; the paper's replica
+  counts (plans/paper_scale.json, 281 replicas, hours each at 1 mm) are packaged as a
+  SLURM job array (hpc/) to run on a cluster. The supplementary
+  material (two text appendices + the source code) contains no figures.
+
+at_a_glance:
+  - study: sego-fig1-model-structure
+    role: "Fig 1: every compartment and arrow of the model schematic, located in the blueprint (spatial vs ODE) and in the compiled composite. Structural check, no simulation."
+  - study: sego-fig2-local-immune-detail
+    role: "Fig 2B: a 6-hour, cell-resolved view of the local immune layer -- CD8+ T cells migrating to and killing infected cells, macrophage recruitment."
+  - study: sego-fig3-small-patch
+    role: "Fig 3: the 1225-cell patch with 5% initial infection -- spatial snapshots 0-2 days and 50 replicas against the ODE reference for 12 observables."
+  - study: sego-fig4-lethal-exposure
+    role: "Fig 4: the ODE-lethal viral load (multiplier 10) on a 1 mm, 10 000-cell patch -- marginal, recovering infection in the spatial model vs a lethal ODE outcome."
+  - study: sego-fig5-viral-load-sweep
+    role: "Fig 5: initial viral load multipliers 1-10 000 on the 1 mm patch -- the lethal threshold sits >= 1000x the calibrated non-lethal load."
+  - study: sego-fig6-field-dynamics
+    role: "Fig 6: the 1000x-load replica's cell layers and virus / type I IFN / chemokine / IL-10 fields over two weeks."
+  - study: sego-fig7-infection-fraction-sweep
+    role: "Fig 7: initial infection fractions 0.001-0.05 on the 1 mm patch -- lethal outcomes only at the highest fraction."
+
+acceptance_criteria:
+  - study: sego-fig1-model-structure
+    behavior: "Every object (H, I, D, M, K, E, V, F, C, L in space; NB, N, T, X, A, B, P, W, G, O and the nearby surrogates in the ODE) and every arrow of Fig 1 maps to a named blueprint term or ODE equation; the composite contains each mechanism node."
+  - study: sego-fig2-local-immune-detail
+    behavior: "Over a 6-hour window, individual CD8+ T cells move to infected targets and infected cells adjacent to cytotoxic cells die; recruited macrophages appear in the immune layer."
+  - study: sego-fig3-small-patch
+    behavior: "Lethal outcome in every replica within 4 days; replica envelopes track the ODE reference for the epithelial counts, virus, APCs, immune populations and signals (Fig 3B), with the largest differences in type I IFN near the infected-cell peak."
+  - study: sego-fig4-lethal-exposure
+    behavior: "With the ODE-lethal initial viral load on a 1 mm patch, no replica is lethal (uninfected cells stay near 10 000) while the ODE reference is lethal by ~10 days; replica virus peaks below the ODE peak; CD8+ T cells stay below the ODE curve."
+  - study: sego-fig5-viral-load-sweep
+    behavior: "Multipliers 1-100: no lethal replica; multiplier 1000: (near-)lethal replicas with minimum uninfected <= ~10; multiplier 10 000: replicas track the ODE closely; infection peaks later and lower than the ODE at low loads."
+  - study: sego-fig6-field-dynamics
+    behavior: "Multiple infection sites within the first day, recruitment of immune cells to them, fields with gradients at ~2 days becoming nearly homogeneous by ~1 week, and recovery of uninfected outgrowths by two weeks."
+  - study: sego-fig7-infection-fraction-sweep
+    behavior: "Fractions <= 0.01: non-fatal in every replica; 0.05: infection comparable to the ODE, fatal in some replicas; lower fractions peak later and lower."
+
+executive:
+  what_is_this: >
+    The workspace's reference reproduction of the published Sego 2022 influenza model:
+    one faithful blueprint, compiled through the shared pipeline onto viva-cpm, one
+    study per paper figure.
+  verdict: >
+    In progress. The faithful blueprint and the slab engine are built and unit-tested
+    against the source's definitions; the authors' own ODE reference reproduces every
+    black curve of Fig 3B; a first 1225-cell replica tracks the ODE reference through
+    day 0.5. One replica per figure scenario runs locally; the paper-scale ensembles
+    are packaged for a cluster (hpc/) and have not run yet.
+  verdict_status: preliminary
+
+guidelines:
+  - "Never tune a parameter to hit a figure. Every constant is a source literal or a value of the authors' own ODE model."
+  - "The source wins over the paper's prose where they disagree; every disagreement is logged, not silently resolved."
+  - "Studies overlay only the paper's scenario axes (patch, initial condition, seed) -- never the biology."
+  - "Digitized figure values are approximate; the ODE reference comes from the source model itself, not from digitization."
+
+glossary:
+  - term: slab engine
+    definition: "The simulator's faithful compile path for blueprints on a layered slab domain (mechanics_mapping.engine: slab): SlabFieldProcess, VectorRulesProcess, HybridImmuneODEProcess, CellCountStep, HaltStep + one mechanics node (CPMSlabBackend for viva-cpm)."
+  - term: ODE reference
+    definition: "The authors' complete 20-variable Price 2015 model (immune_model_string_ode) run at patch scale -- the black lines of Figs 3B, 4B, 5 and 7."
+  - term: hybrid ODE
+    definition: "The authors' FluODE_20vars model integrated alongside the tissue: non-spatial compartments (neutrophils, TNF, ROS, antibodies, B cells, APCs, IL-12, IFN-gamma, CD4+ T) integrate; cell counts and field totals are overwritten from the tissue each step."
+  - term: initial viral load multiplier
+    definition: "The paper's axis for Figs 4-5; multiplier m corresponds to the source's v0_ODE = 50 m (m = 1 is the ODE's calibrated non-lethal exposure, m = 10 the lethal one)."
+  - term: eta
+    definition: "Global scaling coefficient = epithelial cells in the patch / 250 000 (0.0049 for the 1225-cell patch, 0.04 for 1 mm)."
+  - term: nearby immune cells
+    definition: "The well-mixed fraction of NK and CD8+ T cells (25%) and any overcrowding queue, modeled as scalars that still kill and secrete."
+
+discrepancy_log:
+  - id: D1
+    topic: "Fig 3 patch size"
+    paper: "0.3 mm x 0.3 mm with eta = 0.0049"
+    source: "175 x 175 x 2 lattice (0.35 mm, 1225 cells), which is what gives eta = 0.0049"
+    choice: "source lattice (175 x 175)"
+  - id: D2
+    topic: "Contact energies"
+    paper: "Table 3: infected-immune 10, heterotypic immune 10"
+    source: "Infected(non-releasing)-Macrophage 20; NKcell-CD8Tcell 25"
+    choice: "source matrix; the non-releasing 'Infected' type is never populated, so only NK-CD8 = 25 is live"
+  - id: D3
+    topic: "Neighbour order"
+    paper: "not stated"
+    source: "3 (Potts and Contact); surface areas from NeighborTracker are first-order"
+    choice: "source"
+  - id: D4
+    topic: "Infected apoptosis"
+    paper: "Table 2 includes ROS and contact-killing terms in one rate"
+    source: "ViralCellDeathSteppable 'simplified version' mu_i (1 - resist), ROS and contact killing as separate steppables"
+    choice: "source (separate rules, same total)"
+  - id: D5
+    topic: "Contact killing and resistance"
+    paper: "gamma terms with rho"
+    source: "kill rate multiplies resist directly, not (1 - resist)"
+    choice: "source"
+  - id: D6
+    topic: "IL-10 initial condition"
+    paper: "L = b_lh (1 - R) tot_cell"
+    source: "imposed at mcs 0 with the start() resistance (0), so L0 = b_lh N / (x y) per site"
+    choice: "source"
+  - id: D7
+    topic: "Fig 6 snapshot times"
+    paper: "caption: 0, 1, 2, 4, 7 and 14 days"
+    source: "figure panels: 1, 2, 3, 4, 7 and 14 days"
+    choice: "figure panels"
+  - id: D8
+    topic: "Non-lethal stopping rule"
+    paper: "stop when no infected cells and total virus < 0.001"
+    source: "active only when field-total recording is enabled (off in the shipped inputs)"
+    choice: "paper (the figures stop there)"
+
+engine_notes:
+  - "Frozen epithelial types are emulated by a prohibitive volume stiffness (every copy into or out of them is rejected) -- footprints never change (tested)."
+  - "Periodic x/y with zero-flux z on viva-cpm's single-boundary lattice: an inert frozen ceiling layer (J = 0 with every type) above the immune layer (tested equivalent for the Hamiltonian)."
+  - "Saturating chemotaxis lambda / (1 + c) per cell: hidden per-type chemotaxis buckets (100 levels, error <= 0.5% of lambda)."
+  - "Immune-cell placement after the engine is finalized: the World is rebuilt from the current lattice on steps with new cells (viva-cpm cannot add cells after finalize)."
+  - "Linear fields (IFN, chemokine, IL-10) are integrated exactly over each MCS in Fourier space (the limit of the source's forward-Euler sub-stepping; checked against fine forward Euler); the virus field (nonlinear clearance) uses forward Euler."
+  - "Within one MCS each rule sees the cell's type at the start of the step (the source's steppables see each other's changes); the difference is second order in per-MCS probabilities."
+
+members:
+  - sego-fig1-model-structure
+  - sego-fig2-local-immune-detail
+  - sego-fig3-small-patch
+  - sego-fig4-lethal-exposure
+  - sego-fig5-viral-load-sweep
+  - sego-fig6-field-dynamics
+  - sego-fig7-infection-fraction-sweep
+studies:
+  - sego-fig1-model-structure
+  - sego-fig2-local-immune-detail
+  - sego-fig3-small-patch
+  - sego-fig4-lethal-exposure
+  - sego-fig5-viral-load-sweep
+  - sego-fig6-field-dynamics
+  - sego-fig7-infection-fraction-sweep
+
+scientific_argument:
+  main_claim: |
+    Target claim (not yet demonstrated): a single backend-neutral blueprint, compiled by
+    the workspace's shared pipeline onto viva-cpm, reproduces the figures of Sego et al.
+    2022 -- so the blueprint format can carry a published multiscale model faithfully,
+    and downstream multi-backend comparisons have a validated reference.
+  supporting_points: []
+  counterargument: |
+    Two engine emulations (frozen cells by volume stiffness, per-cell chemotaxis by
+    buckets) and one integrator choice (exact linear diffusion) stand in for CC3D
+    features; each is tested in isolation but their joint effect is only checked
+    through the figures themselves. Stochastic replicas are compared to the paper's
+    replica envelopes by eye-digitized ranges, not raw data.
+
+biological_story: |
+  Influenza A infects the airway epithelium. In the model a sheet of epithelial cells
+  is exposed to virus (or starts with a few infected cells); infected cells release
+  virus and type I interferon, which makes neighbours resistant. Macrophages in the
+  immune layer above the sheet climb the virus gradient and release chemokines, which
+  recruit NK and CD8+ T cells that kill infected cells on contact. All of this is tied
+  to a whole-body immune response -- antigen-presenting cells, antibodies, cytokines
+  -- through the calibrated ODE model it was derived from. The paper's point is that
+  putting that ODE into space changes its predictions: an exposure the ODE calls
+  lethal stays local and is cleared in tissue, unless the virus starts out far more
+  concentrated or the infection far more widespread.

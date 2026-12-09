@@ -1,0 +1,89 @@
+schema_version: 4
+name: sego-fig5-viral-load-sweep
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: in-progress
+phase: Simulate
+design_status: drafted
+implementation_status: complete
+simulation_status: queued
+evaluation_status: pending
+title: "Fig 5: only an initial viral load >= 1000x the calibrated non-lethal load is lethal"
+kind: reproduction
+investigation: sego2022-baseline
+
+claim: >
+  PENDING. Target: on the 1 mm patch, initial viral load multipliers 1, 10 and 100
+  never give a lethal outcome; multiplier 1000 gives (near-)lethal outcomes; multiplier
+  10 000 tracks the ODE.
+
+purpose:
+  question: >
+    At what order of magnitude of initial viral load does the faithful spatial model
+    produce lethal outcomes (Sego 2022 Fig 5, Sec. 3.3)?
+  mechanism: >
+    Localization: a uniform exposure must be orders of magnitude larger than the
+    ODE's calibrated exposure before enough cells are infected early to escape local
+    immune clearance.
+  expected_outcome: >
+    m = 1: no infection in most replicas (paper: 19 of 20), any infection two orders
+    below and earlier than the ODE peak; m = 10, 100: no lethal replica; m = 1000:
+    minimum uninfected <= ~10 cells in all replicas, a few recovering; m = 10 000: close
+    to the ODE (uninfected below 1 by ~2.5 days in the ODE).
+
+experiment: >
+  Faithful blueprint, scenario overlay patch_sites = 500 and v0_ODE = 50 m for
+  m in {1, 10, 100, 1000, 10000}; backend cpm (slab engine). Staged: 3 replicas per
+  multiplier first, then the paper's 20. Stops on the paper's rules or 14 days.
+
+simulation_set:
+  - name: fig5-sweep
+    status: queued
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: "0-2 per multiplier (staged), then 0-19"
+    metrics: {}
+  - name: fig5-ode-references
+    status: completed
+    base_model: viva_multicell_blueprint.mechanism.hybrid_immune.run_reference_ode
+    metrics: {ode_m1_lethal: false, ode_m10_t_lethal_days: 10.38, ode_m10000_t_lethal_days: 2.46}
+
+conditions:
+  baseline:
+    name: fig5-viral-load
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: Faithful blueprint on the 1 mm patch with a uniform initial viral load.
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants:
+    - {name: m1, description: "v0_ODE = 50", params: {}}
+    - {name: m10, description: "v0_ODE = 500", params: {}}
+    - {name: m100, description: "v0_ODE = 5000", params: {}}
+    - {name: m1000, description: "v0_ODE = 50000", params: {}}
+    - {name: m10000, description: "v0_ODE = 500000", params: {}}
+  model_settings: []
+
+behavior_tests:
+  - name: low-loads-never-lethal
+    classification: primary
+    description: Multipliers 1, 10 and 100 give no lethal replica.
+    requires_simulation: "true"
+  - name: lethal-threshold-at-1000
+    classification: primary
+    description: At multiplier 1000 every replica's minimum uninfected count is <= ~10 (near-lethal or lethal).
+    requires_simulation: "true"
+  - name: highest-load-tracks-ode
+    classification: secondary
+    description: At multiplier 10 000 replica infected-cell and virus curves overlay the ODE through their peaks.
+    requires_simulation: "true"
+
+visualizations:
+  - {name: "Fig 5 -- viral load sweep", address: "html:fig5-timeseries.html", config: {title: "Uninfected, infected, virus, antibodies by multiplier"}}
+
+pipeline_gate:
+  prerequisites:
+    - {study: sego-fig4-lethal-exposure, condition: ran, relation: builds-on}
+
+report: {title: "Fig 5 reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+
+question: >
+  At what order of magnitude of initial viral load does the faithful spatial model
+  produce lethal outcomes (Sego 2022 Fig 5, Sec. 3.3)?

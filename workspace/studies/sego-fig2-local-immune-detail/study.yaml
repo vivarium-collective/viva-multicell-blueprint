@@ -1,0 +1,67 @@
+schema_version: 4
+name: sego-fig2-local-immune-detail
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: in-progress
+phase: Evaluate
+design_status: drafted
+implementation_status: complete
+simulation_status: ran
+evaluation_status: pending
+title: "Fig 2B: local immune cells over six hours -- CD8+ T cell migration and killing"
+kind: reproduction
+investigation: sego2022-baseline
+
+claim: >
+  PENDING. Target: in a 100 um window of the immune layer around ~1 day into the Fig 3
+  scenario, CD8+ T cells migrate between targets, infected cells beneath cytotoxic
+  cells die, macrophages are recruited, and immune aggregates sit over dense infection.
+
+purpose:
+  question: >
+    Does the faithful blueprint reproduce the cell-level local immune behaviour shown
+    in Sego 2022 Fig 2B?
+  mechanism: >
+    Macrophages chemotax up the virus field and release chemokines; NK and CD8+ T cells
+    chemotax up chemokines and haptotax toward infected cells (preferential adhesion,
+    J = 10 vs 20) and kill them on contact.
+  expected_outcome: Individual CD8+ T cells moving tens of micrometres in hours, contact killing beneath them, aggregates at infected regions.
+
+experiment: >
+  One replica (seed 0) of the Fig 3 scenario (175 x 175 x 2, 5% infected) with hourly
+  snapshots (types and immune-layer cell ids) from day 1.0 to day 1.21. The figure
+  crops a 50 x 50-site (100 um) window at the densest CD8+ T cell activity, outlines
+  cells, traces each CD8+ T cell's centroid, and marks infected cells beneath the window
+  that died between frames.
+
+simulation_set:
+  - name: fig2-replica
+    status: completed
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: [0]
+    metrics: {}
+
+conditions:
+  baseline:
+    name: fig2-immune-detail
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: Faithful blueprint, Fig 3 scenario, hourly snapshots around day 1.
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants: []
+  model_settings: []
+
+behavior_tests:
+  - {name: cd8-migration, classification: primary, description: "CD8+ T cells in the window move (median displacement > one cell diameter, 10 um, over 5 hours).", requires_simulation: "true"}
+  - {name: contact-killing, classification: primary, description: "At least one infected cell beneath the window dies during the 5 hours.", requires_simulation: "true"}
+
+visualizations:
+  - {name: "Fig 2B -- immune cells over 6 hours", address: "html:fig2b-immune-detail.html", config: {title: "100 um window of the local immune layer, hourly"}}
+
+limitations:
+  - "The paper does not state which simulation or time Fig 2B is taken from; the window here is chosen by a rule (densest CD8+ activity around day 1 of the Fig 3 scenario), not matched to the published frame."
+
+report: {title: "Fig 2B reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+
+question: >
+  Does the faithful blueprint reproduce the cell-level local immune behaviour shown in
+  Sego 2022 Fig 2B?

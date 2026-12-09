@@ -1,0 +1,76 @@
+schema_version: 4
+name: sego-fig6-field-dynamics
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: in-progress
+phase: Simulate
+design_status: drafted
+implementation_status: complete
+simulation_status: queued
+evaluation_status: pending
+title: "Fig 6: cells and all four fields over two weeks at a 1000x initial viral load"
+kind: reproduction
+investigation: sego2022-baseline
+
+claim: >
+  PENDING. Target: multiple infection sites in the first day recruit immune cells;
+  chemokine and IL-10 show gradients around ~2 days that become nearly homogeneous by
+  ~1 week; type I IFN becomes homogeneous through APC production; surviving uninfected
+  groups seed outgrowths of recovery by two weeks.
+
+purpose:
+  question: Does the faithful blueprint reproduce the spatial field dynamics of Sego 2022 Fig 6?
+  mechanism: >
+    Localized infection drives local macrophage recruitment and chemokine/IL-10
+    release; global APC-driven IFN homogenizes type I IFN; immune cells eventually cover
+    the patch; the Allee recovery rule regrows epithelium from surviving groups.
+  expected_outcome: See claim; the panel layout follows the figure (epithelial, immune, virus, IFN, chemokine, IL-10 at 1, 2, 3, 4, 7 and 14 days).
+
+experiment: >
+  One replica (seed 0) of the faithful blueprint with scenario overlay patch_sites = 500,
+  v0_ODE = 50 000 (multiplier 1000), snapshots of both cell layers and the four fields
+  (epithelial layer z = 0) at 1, 2, 3, 4, 7 and 14 days. Snapshot times follow the
+  figure panels (discrepancy D7). Runs the full 14 days unless lethal.
+
+simulation_set:
+  - name: fig6-replica
+    status: queued
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: [0]
+    metrics: {}
+
+conditions:
+  baseline:
+    name: fig6-field-dynamics
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: Faithful blueprint on the 1 mm patch, initial viral load multiplier 1000.
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants: []
+  model_settings:
+    - {name: scenario_overlay, value: "patch_sites=500, v0_ode=50000"}
+
+behavior_tests:
+  - name: multiple-early-infection-sites
+    classification: primary
+    description: At day 1 infected cells occur in several separated clusters across the patch.
+    requires_simulation: "true"
+  - name: fields-homogenize
+    classification: primary
+    description: The coefficient of variation of chemokine and IL-10 over the patch falls between day 2 and day 7.
+    requires_simulation: "true"
+  - name: recovery-outgrowths
+    classification: secondary
+    description: If the replica is not lethal, uninfected cells increase between day 7 and day 14 from surviving groups.
+    requires_simulation: "true"
+
+visualizations:
+  - {name: "Fig 6 -- cells and fields", address: "html:fig6-spatial.html", config: {title: "Epithelial, immune, virus, type I IFN, chemokines, IL-10 over two weeks"}}
+
+pipeline_gate:
+  prerequisites:
+    - {study: sego-fig5-viral-load-sweep, condition: ran, relation: builds-on}
+
+report: {title: "Fig 6 reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+
+question: >
+  Does the faithful blueprint reproduce the spatial field dynamics of Sego 2022 Fig 6?

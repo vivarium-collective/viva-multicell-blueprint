@@ -1,0 +1,87 @@
+schema_version: 4
+name: sego-fig7-infection-fraction-sweep
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: in-progress
+phase: Simulate
+design_status: drafted
+implementation_status: complete
+simulation_status: queued
+evaluation_status: pending
+title: "Fig 7: only large initial infection fractions produce lethal outcomes on a 1 mm patch"
+kind: reproduction
+investigation: sego2022-baseline
+
+claim: >
+  PENDING. Target: on the 1 mm patch, initial infection fractions 0.001, 0.005 and 0.01
+  are non-fatal in every replica (all fatal in the ODE), while 0.05 tracks the ODE and
+  is fatal in some replicas.
+
+purpose:
+  question: >
+    How does agreement between the faithful spatial model and the ODE change with the
+    initial infection fraction on a large patch (Sego 2022 Fig 7, Sec. 3.4)?
+  mechanism: >
+    Fewer initial infection sites leave more space for local immune clearance; spatial
+    peaks of virus and infected cells come later and lower than the ODE's.
+  expected_outcome: >
+    0.001: peaks later and lower than the ODE, non-fatal; 0.005, 0.01: closer, still
+    non-fatal (uninfected minimum ~hundreds to thousands, then recovery); 0.05:
+    comparable to the ODE, fatal in some replicas no earlier than ~5 days, some survivors
+    recovering.
+
+experiment: >
+  Faithful blueprint, scenario overlay patch_sites = 500 and infected fraction
+  f in {0.001, 0.005, 0.01, 0.05} (int(f N) cells); backend cpm (slab engine). Staged:
+  3 replicas per fraction first, then the paper's 20. Stops on the paper's rules or 14 days.
+
+simulation_set:
+  - name: fig7-sweep
+    status: queued
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: "0-2 per fraction (staged), then 0-19"
+    metrics: {}
+  - name: fig7-ode-references
+    status: completed
+    base_model: viva_multicell_blueprint.mechanism.hybrid_immune.run_reference_ode
+    metrics: {ode_f0.001_t_lethal_days: 5.35}
+
+conditions:
+  baseline:
+    name: fig7-infection-fraction
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: Faithful blueprint on the 1 mm patch with a seeded infected fraction.
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants:
+    - {name: f0.001, description: "10 initially infected cells", params: {}}
+    - {name: f0.005, description: "50 initially infected cells", params: {}}
+    - {name: f0.01, description: "100 initially infected cells", params: {}}
+    - {name: f0.05, description: "500 initially infected cells", params: {}}
+  model_settings: []
+
+behavior_tests:
+  - name: low-fractions-non-fatal
+    classification: primary
+    description: Fractions 0.001, 0.005 and 0.01 give no lethal replica (the ODE is lethal for all four).
+    requires_simulation: "true"
+  - name: highest-fraction-tracks-ode
+    classification: primary
+    description: At fraction 0.05, infected cells and virus overlay the ODE through their peaks and the uninfected minimum falls to <= ~10 in most replicas.
+    requires_simulation: "true"
+  - name: lower-fraction-later-lower-peaks
+    classification: secondary
+    description: The median infected-cell peak decreases and its time increases as the fraction decreases.
+    requires_simulation: "true"
+
+visualizations:
+  - {name: "Fig 7 -- infection fraction sweep", address: "html:fig7-timeseries.html", config: {title: "Uninfected, infected, virus, antibodies by initial fraction"}}
+
+pipeline_gate:
+  prerequisites:
+    - {study: sego-fig3-small-patch, condition: ran, relation: builds-on}
+
+report: {title: "Fig 7 reproduction (pending)", verdict: pending, confidence: low, evidence_quality: preliminary}
+
+question: >
+  How does agreement between the faithful spatial model and the ODE change with the
+  initial infection fraction on a large patch (Sego 2022 Fig 7, Sec. 3.4)?

@@ -1,0 +1,80 @@
+schema_version: 4
+name: sego-fig1-model-structure
+simulator: {package: viva-multicell-blueprint-sim, ref: "tasnif_working", registry: git}
+created: "2026-12-08"
+status: completed
+phase: Evaluate
+design_status: drafted
+implementation_status: complete
+simulation_status: not-applicable
+evaluation_status: evaluated
+gate_status: passed
+verdict: supported
+title: "Fig 1: every object and process of the model schematic is in the faithful blueprint"
+kind: structural
+investigation: sego2022-baseline
+
+claim: >
+  All 22 objects of Sego 2022 Fig 1 (10 spatial: H, I, D, M, K, E as cell types and V, F,
+  C, L as diffusive fields; 12 non-spatial: NB, N, X, T, Sigma1, Sigma2, A, B, P, O, W, G
+  in the authors' hybrid ODE) and all 30 processes checked (transformations, transport,
+  regulation, chemotaxis, recruitment) map to a named term of the faithful blueprint or
+  of the vendored Antimony model, and the compiled composite contains each mechanism
+  node (fields, rules, hybrid immune ODE, counts, halt, CPM slab mechanics).
+
+purpose:
+  question: >
+    Is the faithful blueprint structurally complete with respect to the published model
+    schematic -- does every compartment and every arrow of Fig 1 have an implementing
+    term, in the right domain (spatial vs ODE)?
+  mechanism: Structural coverage check against the blueprint text, the vendored ODE text and the compiled composite.
+  expected_outcome: Full coverage; any gap is a missing mechanism.
+
+experiment: >
+  python scripts/sego2022_figures.py fig1 -- parses the blueprint and the hybrid ODE
+  model text, checks each Fig 1 object and arrow for its implementing term, compiles the
+  blueprint (backend cpm) and checks the node addresses. Results in
+  results/coverage.json; table in viz/fig1-model-coverage.html.
+
+result: >
+  22/22 objects and 30/30 processes present; the compiled composite has
+  SlabFieldProcess, VectorRulesProcess, HybridImmuneODEProcess, CellCountStep, HaltStep
+  and CPMSlabBackend.
+
+simulation_set:
+  - name: coverage-check
+    status: completed
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    metrics: {objects: "22/22", processes: "30/30", composite_nodes_ok: true}
+    pass_fail_tests: ["all-objects-present: pass", "all-processes-present: pass", "composite-nodes-present: pass"]
+
+conditions:
+  baseline:
+    name: fig1-structure
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: The faithful blueprint compiled onto viva-cpm (not run).
+    params: {backend: cpm, blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml}
+  variants: []
+  model_settings: []
+
+behavior_tests:
+  - {name: all-objects-present, classification: primary, description: "Every Fig 1 object maps to a blueprint cell type / field or an ODE state / rule.", requires_simulation: "false"}
+  - {name: all-processes-present, classification: primary, description: "Every checked Fig 1 arrow has its implementing term.", requires_simulation: "false"}
+  - {name: composite-nodes-present, classification: primary, description: "The compiled composite contains each slab-engine mechanism node.", requires_simulation: "false"}
+
+visualizations:
+  - {name: "Fig 1 -- model coverage", address: "html:fig1-model-coverage.html", config: {title: "Objects and processes of the schematic, located in the blueprint"}}
+
+limitations:
+  - "A structural check: presence of the implementing term, not its numerical correctness (that is what the figure studies test)."
+
+report:
+  title: "Fig 1: the blueprint covers the full model schematic"
+  verdict: supported
+  confidence: high
+  evidence_quality: measured
+
+question: >
+  Is the faithful blueprint structurally complete with respect to the published model
+  schematic -- does every compartment and every arrow of Fig 1 have an implementing
+  term, in the right domain (spatial vs ODE)?

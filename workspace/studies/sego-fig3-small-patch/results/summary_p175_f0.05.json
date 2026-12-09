@@ -1,0 +1,620 @@
+{
+ "n_replicas": 9,
+ "n_epithelial": 1225,
+ "replicas": [
+  {
+   "seed": 0,
+   "stop": "lethal",
+   "final_day": 3.6479166666666667,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 188.0,
+   "t_peak_infected": 1.1875,
+   "peak_virus": 16485.24949978415,
+   "t_peak_virus": 1.7708333333333333,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 1,
+   "stop": "lethal",
+   "final_day": 4.052777777777778,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 201.0,
+   "t_peak_infected": 1.25,
+   "peak_virus": 16902.698477143495,
+   "t_peak_virus": 1.75,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 2,
+   "stop": "lethal",
+   "final_day": 3.2888888888888888,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 228.0,
+   "t_peak_infected": 1.2708333333333333,
+   "peak_virus": 18599.925766119908,
+   "t_peak_virus": 1.8125,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 3,
+   "stop": "lethal",
+   "final_day": 3.5722222222222224,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 204.0,
+   "t_peak_infected": 1.2291666666666667,
+   "peak_virus": 16232.81092337985,
+   "t_peak_virus": 1.8958333333333333,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 4,
+   "stop": "lethal",
+   "final_day": 3.372916666666667,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 198.0,
+   "t_peak_infected": 1.375,
+   "peak_virus": 17033.95241590523,
+   "t_peak_virus": 1.8125,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 5,
+   "stop": null,
+   "final_day": 4.5,
+   "min_uninfected": 1.0,
+   "final_uninfected": 1.0,
+   "peak_infected": 191.0,
+   "t_peak_infected": 1.0833333333333333,
+   "peak_virus": 17084.19443891856,
+   "t_peak_virus": 1.7291666666666667,
+   "lethal": false,
+   "ever_infected": true
+  },
+  {
+   "seed": 6,
+   "stop": "lethal",
+   "final_day": 3.084722222222222,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 192.0,
+   "t_peak_infected": 1.0625,
+   "peak_virus": 16689.14478401628,
+   "t_peak_virus": 1.75,
+   "lethal": true,
+   "ever_infected": true
+  },
+  {
+   "seed": 7,
+   "stop": null,
+   "final_day": 4.5,
+   "min_uninfected": 4.0,
+   "final_uninfected": 4.0,
+   "peak_infected": 177.0,
+   "t_peak_infected": 1.6041666666666667,
+   "peak_virus": 14187.582774221868,
+   "t_peak_virus": 1.9791666666666667,
+   "lethal": false,
+   "ever_infected": true
+  },
+  {
+   "seed": 8,
+   "stop": "lethal",
+   "final_day": 4.170138888888889,
+   "min_uninfected": 0.0,
+   "final_uninfected": 0.0,
+   "peak_infected": 209.0,
+   "t_peak_infected": 1.2083333333333333,
+   "peak_virus": 16302.983640652707,
+   "t_peak_virus": 1.7083333333333333,
+   "lethal": true,
+   "ever_infected": true
+  }
+ ],
+ "lethal_fraction": 0.7777777777777778,
+ "min_uninfected_range": [
+  0.0,
+  4.0
+ ],
+ "peak_infected_median": 198.0,
+ "peak_virus_median": 16689.14478401628,
+ "t_peak_infected_median": 1.2291666666666667,
+ "ode": {
+  "t_uninfected_below_1": 2.3402777777777777,
+  "peak_infected": 227.65352177795322,
+  "t_peak_infected": 1.0347222222222223,
+  "peak_virus": 17310.5484772317,
+  "t_peak_virus": 1.5625
+ },
+ "lethal_by_day4_fraction": 0.5555555555555556,
+ "t_lethal_days": [
+  3.084722222222222,
+  3.2888888888888888,
+  3.372916666666667,
+  3.5722222222222224,
+  3.6479166666666667,
+  4.052777777777778,
+  4.170138888888889
+ ],
+ "envelope": {
+  "Uninfected cells": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 1015.0,
+    "median": 1034.0,
+    "max": 1073.0,
+    "ode": 1015.1655686459482,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 648.0,
+    "median": 737.0,
+    "max": 875.0,
+    "ode": 594.6334062474705,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 211.0,
+    "median": 292.0,
+    "max": 544.0,
+    "ode": 106.94453930193875,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 25.0,
+    "median": 82.0,
+    "max": 233.0,
+    "ode": 6.12420379414122,
+    "ode_within_x2": false
+   }
+  ],
+  "Infected cells": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 71.0,
+    "median": 87.0,
+    "max": 113.0,
+    "ode": 110.8542639999456,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 121.0,
+    "median": 172.0,
+    "max": 197.0,
+    "ode": 226.65894735574867,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 129.0,
+    "median": 150.0,
+    "max": 184.0,
+    "ode": 83.87614965272213,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 18.0,
+    "median": 38.0,
+    "max": 75.0,
+    "ode": 2.011360918450188,
+    "ode_within_x2": false
+   }
+  ],
+  "Dead cells": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 77.0,
+    "median": 94.0,
+    "max": 112.0,
+    "ode": 98.98016735410624,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 229.0,
+    "median": 314.0,
+    "max": 404.0,
+    "ode": 403.7076463967809,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 530.0,
+    "median": 777.0,
+    "max": 877.0,
+    "ode": 1034.179311045339,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 917.0,
+    "median": 1108.0,
+    "max": 1182.0,
+    "ode": 1216.8644352874085,
+    "ode_within_x2": true
+   }
+  ],
+  "Extracellular virus": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 2706.066422863461,
+    "median": 3380.279944981658,
+    "max": 3733.0588693740283,
+    "ode": 3808.7401855372314,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 6098.131678605392,
+    "median": 8933.523902150635,
+    "max": 9520.089116307583,
+    "ode": 10963.861360375688,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 11032.158647160417,
+    "median": 15327.818816045517,
+    "max": 16822.84163663777,
+    "ode": 17225.28929982977,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 14171.241342268564,
+    "median": 16041.670681137242,
+    "max": 18267.527215360155,
+    "ode": 15252.733859772012,
+    "ode_within_x2": true
+   }
+  ],
+  "APCs": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 17.359010106957843,
+    "median": 17.4068601132014,
+    "max": 17.582354781389217,
+    "ode": 17.501883476524064,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 25.495281387711923,
+    "median": 26.837700529240827,
+    "max": 28.40999869501911,
+    "ode": 28.04648194193845,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 43.86223434750393,
+    "median": 51.313147940763436,
+    "max": 57.24527964175002,
+    "ode": 57.12016421080658,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 79.69832951088961,
+    "median": 92.55388313692566,
+    "max": 100.96160062089442,
+    "ode": 101.59898629816398,
+    "ode_within_x2": true
+   }
+  ],
+  "Macrophages": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 100.0,
+    "median": 103.0,
+    "max": 111.0,
+    "ode": 105.11455785121366,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 105.0,
+    "median": 121.0,
+    "max": 130.0,
+    "ode": 118.34754768513586,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 127.0,
+    "median": 141.0,
+    "max": 158.0,
+    "ode": 146.07594848518553,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 158.0,
+    "median": 169.0,
+    "max": 184.0,
+    "ode": 172.4066865307253,
+    "ode_within_x2": true
+   }
+  ],
+  "NK cells": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 1.8340167055878076,
+    "median": 4.022382807389857,
+    "max": 6.091809128625392,
+    "ode": 4.89700974223038,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 25.88948282983493,
+    "median": 40.1879757569065,
+    "max": 59.6926676307172,
+    "ode": 54.06924553828823,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 111.02642791522575,
+    "median": 158.03360212924002,
+    "max": 188.81945494891875,
+    "ode": 201.7038996469786,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 245.75114920367713,
+    "median": 290.27222718784117,
+    "max": 325.5903598535324,
+    "ode": 315.2769751514906,
+    "ode_within_x2": true
+   }
+  ],
+  "CD8+ T cells": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 2.091716534093403,
+    "median": 5.08455276415813,
+    "max": 6.095869285085437,
+    "ode": 4.383149544504238,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 7.384337886005007,
+    "median": 9.5469895730287,
+    "max": 11.571905633950932,
+    "ode": 10.359626346415597,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 26.499534855415387,
+    "median": 38.98334398861589,
+    "max": 51.77155785022311,
+    "ode": 46.18695491369331,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 108.01529759567521,
+    "median": 140.57092082524287,
+    "max": 163.88769666662466,
+    "ode": 164.2182952019359,
+    "ode_within_x2": true
+   }
+  ],
+  "Chemokines": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 0.9686744113537744,
+    "median": 1.0834291358597636,
+    "max": 1.3234961307042865,
+    "ode": 1.2419788150204865,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 2.7905045658910765,
+    "median": 3.4925572356282153,
+    "max": 4.386933216520131,
+    "ode": 4.4728733378524295,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 5.999383726967806,
+    "median": 7.841851574742144,
+    "max": 9.229303890640928,
+    "ode": 10.617926350862986,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 10.480276515011408,
+    "median": 12.192196293945667,
+    "max": 12.70913109231623,
+    "ode": 13.560694058101566,
+    "ode_within_x2": true
+   }
+  ],
+  "Type 1 interferon": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 0.08139910713594022,
+    "median": 0.09028587762212928,
+    "max": 0.10078893960140466,
+    "ode": 0.12146389016524461,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 0.11597598615632995,
+    "median": 0.1401002108041971,
+    "max": 0.14403146258308736,
+    "ode": 0.16931343932745987,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 0.15030051706971942,
+    "median": 0.15868167822316714,
+    "max": 0.16435703612615732,
+    "ode": 0.1599718601423367,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 0.17446216592300862,
+    "median": 0.18766053721092546,
+    "max": 0.19479471214850577,
+    "ode": 0.19953417119430222,
+    "ode_within_x2": true
+   }
+  ],
+  "Antibodies": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 0.012950299892939884,
+    "median": 0.01421977632954545,
+    "max": 0.017615282311891012,
+    "ode": 0.01270131323263621,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 0.006738214430711355,
+    "median": 0.007220271661350021,
+    "max": 0.010278899430854443,
+    "ode": 0.0059124607293033135,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 0.0063979554520490365,
+    "median": 0.007673189355245321,
+    "max": 0.009425752810665293,
+    "ode": 0.007098257869368726,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 0.013004694667513287,
+    "median": 0.01621875616029033,
+    "max": 0.018201852639282638,
+    "ode": 0.01896669501772301,
+    "ode_within_x2": true
+   }
+  ],
+  "IL-10": [
+   {
+    "day": 0.5,
+    "n": 9,
+    "min": 0.558642332981317,
+    "median": 0.5692793494768369,
+    "max": 0.5828958583267554,
+    "ode": 0.5459149764582113,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.0,
+    "n": 9,
+    "min": 0.7299701388845039,
+    "median": 0.7763117373475437,
+    "max": 0.8734775624489277,
+    "ode": 0.829285620873372,
+    "ode_within_x2": true
+   },
+   {
+    "day": 1.5,
+    "n": 9,
+    "min": 1.0910576615533119,
+    "median": 1.2758830529437726,
+    "max": 1.4679990314562177,
+    "ode": 1.5948808868369968,
+    "ode_within_x2": true
+   },
+   {
+    "day": 2.0,
+    "n": 9,
+    "min": 1.703158034036308,
+    "median": 1.9678511105316248,
+    "max": 2.0925960624750912,
+    "ode": 2.2467575392647707,
+    "ode_within_x2": true
+   }
+  ]
+ },
+ "envelope_pass": {
+  "Uninfected cells": false,
+  "Infected cells": false,
+  "Dead cells": true,
+  "Extracellular virus": true,
+  "APCs": true,
+  "Macrophages": true,
+  "NK cells": true,
+  "CD8+ T cells": true,
+  "Chemokines": true,
+  "Type 1 interferon": true,
+  "Antibodies": true,
+  "IL-10": true
+ }
+}

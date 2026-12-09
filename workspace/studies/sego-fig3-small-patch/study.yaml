@@ -1,0 +1,143 @@
+schema_version: 4
+name: sego-fig3-small-patch
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: "tasnif_working"      # sim branch with the slab engine (commit 24a9591); pin to a release tag once merged upstream
+  registry: git
+created: "2026-12-08"
+status: in-progress
+phase: Evaluate
+design_status: drafted
+implementation_status: complete
+simulation_status: partial
+evaluation_status: pending
+title: "Fig 3: 5% initial infection on the 1225-cell patch -- spatial model vs ODE"
+kind: reproduction
+investigation: sego2022-baseline
+
+result: >
+  FIRST PASS (9 of 50 replicas; the ensemble was paused to review every figure first).
+  10 of 12 observables hold the ODE reference within x2 of the replica range at days
+  0.5, 1, 1.5 and 2 (dead cells, virus, APCs, macrophages, NK, CD8+, chemokines, type I
+  IFN, antibodies, IL-10). Uninfected and infected cells fail only at day 2: the spatial
+  infection's tail lingers (infected 18-75 vs ODE 2). Lethal in 7/9 replicas at
+  3.1-4.2 days (paper: all within 4 days); type I IFN runs 15-30% BELOW the ODE near the
+  infected peak, whereas the paper reports it above -- an open deviation to diagnose.
+claim: >
+  PENDING (first pass only). Target: with 5% of a 1225-cell patch initially infected,
+  every replica reaches a lethal outcome within ~4 days and the replica envelopes track
+  the ODE reference for all 12 observables of Fig 3B, as in the paper.
+
+purpose:
+  question: >
+    Does the faithful blueprint, compiled onto viva-cpm, reproduce Sego et al. 2022
+    Fig 3 -- the small-patch, high-infection-fraction scenario in which the paper shows
+    acceptable agreement between the spatial model and the ODE model?
+  mechanism: >
+    A spatially homogeneous, dense initial infection removes most spatial effects of
+    the initial condition, so the cellularized model should behave as a
+    microconfiguration of the ODE (Sego 2022 Sec. 3.1).
+  expected_outcome: >
+    Lethal outcome in all replicas within four days with marginal stochasticity;
+    macrophages sparse in the first day and aggregating near infected cells; NK and
+    CD8+ T cells arriving ~1 day and accumulating at high chemokine; branching,
+    intermixed immune patterns by day 2; replica curves close to the ODE, with the
+    most notable differences in type I IFN around the infected-cell peak.
+
+experiment: >
+  The faithful blueprint (workspace/blueprints/influenza_sego2022_faithful.yaml) at its
+  default scenario -- the source's 175 x 175 x 2 lattice (1225 epithelial cells,
+  eta = 0.0049), 5% initial infection (int(0.05 N) = 61 cells) -- compiled with
+  backend=cpm (slab engine, CPMSlabBackend), 50 replicas (seeds 0-49), each run to the
+  paper's stopping rules or 4.5 days. Replica 0 records spatial snapshots at 0, 0.25,
+  0.5, 1, 1.5 and 2 days. The ODE-only reference is the source's complete 20-variable
+  model at the same patch scale.
+  Command: python scripts/sego2022_baseline.py ensemble --study sego-fig3-small-patch
+  --patch 175 --frac 0.05 --replicas 50 --days 4.5 --snapshot-reps 0
+  --snapshot-days 0 0.25 0.5 1 1.5 2; figures: python scripts/sego2022_figures.py fig3.
+
+key_assumptions:
+  - "Patch = the source XML's active 175 x 175 x 2 lattice (1225 cells), whose eta = 0.0049 is the value the paper quotes for its '0.3 mm' patch (discrepancy D1)."
+  - "Observables follow the paper's panels: epithelial counts from the tissue; macrophage / NK / CD8+ counts as the ODE sees them (local + nearby); virus, IFN, chemokine, IL-10 as field totals / dim.z; APCs and antibodies from the hybrid ODE."
+  - "The paper's replica envelopes are read from the published figure by eye (approximate); the ODE reference is computed, not digitized."
+
+simulation_set:
+  - name: fig3-ensemble
+    status: running
+    base_model: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    seeds: "0-49"
+    metrics: {}
+  - name: fig3-ode-reference
+    status: completed
+    base_model: viva_multicell_blueprint.mechanism.hybrid_immune.run_reference_ode
+    metrics:
+      ode_dead_day2: 1217
+      ode_t_uninfected_below_1_days: 2.3
+      ode_peak_virus: 1.72e4
+
+conditions:
+  baseline:
+    name: fig3-small-patch
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    description: The faithful Sego 2022 blueprint at its default (Fig 3) scenario on viva-cpm.
+    params:
+      backend: cpm
+      blueprint: workspace/blueprints/influenza_sego2022_faithful.yaml
+  variants: []
+  model_settings: []
+
+readouts:
+  - {name: uninfected_cells, store_path: "types (count H)", units: count, status: measured}
+  - {name: infected_cells, store_path: "types (count I)", units: count, status: measured}
+  - {name: dead_cells, store_path: "types (count D)", units: count, status: measured}
+  - {name: extracellular_virus, store_path: "field_totals/virus", units: "ODE units", status: measured}
+  - {name: apcs, store_path: "ode_state/P", units: count, status: measured}
+  - {name: macrophages, store_path: "ode_state/M (local + nearby)", units: count, status: measured}
+  - {name: nk_cells, store_path: "ode_state/K (local + nearby)", units: count, status: measured}
+  - {name: cd8_t_cells, store_path: "ode_state/E (local + nearby)", units: count, status: measured}
+  - {name: chemokines, store_path: "field_totals/chemokine", units: "ODE units", status: measured}
+  - {name: type1_ifn, store_path: "field_totals/ifn", units: "ODE units", status: measured}
+  - {name: antibodies, store_path: "ode_state/A", units: "ODE units", status: measured}
+  - {name: il10, store_path: "field_totals/il10", units: "ODE units", status: measured}
+
+behavior_tests:
+  - name: all-replicas-lethal-within-4-days
+    classification: primary
+    description: Every replica reaches the lethal stopping rule (no uninfected or infected epithelial cell) by day 4 (paper Sec. 3.1).
+    pass_if: {op: equals, value: "lethal_fraction (t <= 4 d) == 1.0"}
+    requires_simulation: "true"
+  - name: envelopes-track-ode
+    classification: primary
+    description: "For uninfected, infected, dead, virus, APCs, macrophages, NK, CD8+, chemokines and antibodies, the ODE reference lies within (or within a factor of 2 of) the replica range at days 0.5, 1, 1.5 and 2 (Fig 3B shows close agreement)."
+    requires_simulation: "true"
+  - name: ifn-largest-difference
+    classification: secondary
+    description: Type I IFN shows the most notable replica-vs-ODE difference near the infected-cell peak (paper Sec. 3.1 reports spatial IFN above the ODE).
+    requires_simulation: "true"
+
+visualizations:
+  - name: "Fig 3A -- spatial snapshots"
+    address: "html:fig3a-spatial.html"
+    config: {title: "Epithelial and local immune layers, 0-2 days (replica 0)"}
+  - name: "Fig 3B -- replicas vs ODE"
+    address: "html:fig3b-timeseries.html"
+    config: {title: "12 observables: 50 replicas vs the ODE reference"}
+
+limitations:
+  - "Engine emulations of CC3D features (frozen cells, per-cell saturating chemotaxis, World rebuild for new cells) are unit-tested but only validated jointly through this figure."
+  - "The paper's replica envelopes are compared by eye; there is no raw replica data from the paper."
+
+pipeline_gate:
+  prerequisites:
+    - {study: sego-fig1-model-structure, condition: ran, relation: builds-on}
+
+report:
+  title: "Fig 3 reproduction (pending)"
+  verdict: pending
+  confidence: low
+  evidence_quality: preliminary
+
+question: >
+  Does the faithful blueprint, compiled onto viva-cpm, reproduce Sego et al. 2022 Fig 3
+  -- the small-patch, high-infection-fraction scenario in which the paper shows
+  acceptable agreement between the spatial model and the ODE model?

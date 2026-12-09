@@ -1,0 +1,235 @@
+# Sego, Mochan, Ermentrout & Glazier 2022 (J Theor Biol 532:110918) -- the influenza
+# A infection + immune response model, written ONCE as a backend-neutral blueprint that
+# reproduces the authors' CompuCell3D source (supplementary "Source Code", mmc3.zip,
+# sha256 6a17288d...4760a) term for term. It is the BASELINE every other investigation
+# in this workspace builds on (workspace/investigations/sego2022-baseline).
+#
+# Provenance convention: every constant is either (a) a literal from the source
+# (`ImmuneModelInputs.py`, `ViralInfectionVTMModelInputs.py`, `ViralInfectionVTM.xml`)
+# or (b) a value of the authors' own Antimony ODE model, referenced live as `ode['name']`
+# (the model text is vendored verbatim in viva_multicell_blueprint/mechanism/ode_models/
+# price2015.py) -- so no ODE constant is retyped here. `dim.z = 2` factors the source
+# applies in its steppables are written out explicitly as `* 2`.
+#
+# Units: 1 lattice site = 2 um (um_to_lat_width); 1 step = 1 MCS = 60 s (s_to_mcs).
+# The default scenario is the paper's Fig 3 patch: the source XML's active lattice
+# 175 x 175 x 2 (1225 epithelial cells, eta = 0.0049 -- the value the paper quotes for its
+# "0.3 mm" patch), 5% initially infected. Studies override the scenario (patch size,
+# initial viral load / infected fraction, seed) with an overlay; the biology never changes.
+
+blueprint_version: "1.1"
+
+domain:
+  extent_um: [175, 175, 2]          # lattice sites (grid_resolution_um 1 = one site)
+  grid_resolution_um: 1
+  boundary: periodic                # summary; per-axis below
+  boundary_axes: [periodic, periodic, noflux]   # XML <Boundary_x/y>Periodic; z ConstantDerivative 0
+
+cell_types:
+  # epithelial (Freeze="" in the source: static footprint) -- see mechanics_mapping.slab.frozen_types
+  - {name: H, target_size: 25}      # Uninfected
+  - {name: I, target_size: 25}      # InfectedReleasing (the source's infection product; plain
+                                    #   "Infected" is never populated by any steppable)
+  - {name: D, target_size: 25}      # Dying (dead)
+  # local immune (motile; new_immune_cell: targetVolume = cell_volume 25, lambdaVolume = volume_lm 9)
+  - {name: M,   target_size: 25, mechanics: {lambda_volume: 9}}   # Macrophage
+  - {name: NK,  target_size: 25, mechanics: {lambda_volume: 9}}   # NKcell
+  - {name: CD8, target_size: 25, mechanics: {lambda_volume: 9}}   # CD8Tcell
+
+# Contact energies J, ViralInfectionVTM.xml <Plugin Name="Contact"> (NeighborOrder 3).
+# I takes the InfectedReleasing row (I-M = 10). Source-vs-paper discrepancies kept as in
+# the source: NK-CD8 = 25 (paper Table 3 "heterotypic immune = 10").
+adhesion:
+  - {a: H, b: medium, strength: 25}
+  - {a: I, b: medium, strength: 25}
+  - {a: D, b: medium, strength: 25}
+  - {a: M, b: medium, strength: 10}
+  - {a: NK, b: medium, strength: 10}
+  - {a: CD8, b: medium, strength: 10}
+  - {a: H, b: H, strength: 5}
+  - {a: H, b: I, strength: 5}
+  - {a: H, b: D, strength: 5}
+  - {a: I, b: I, strength: 5}
+  - {a: I, b: D, strength: 5}
+  - {a: D, b: D, strength: 5}
+  - {a: H, b: M, strength: 20}
+  - {a: H, b: NK, strength: 20}
+  - {a: H, b: CD8, strength: 20}
+  - {a: I, b: M, strength: 10}
+  - {a: I, b: NK, strength: 10}
+  - {a: I, b: CD8, strength: 10}
+  - {a: D, b: M, strength: 20}
+  - {a: D, b: NK, strength: 20}
+  - {a: D, b: CD8, strength: 20}
+  - {a: M, b: M, strength: 25}
+  - {a: M, b: NK, strength: 10}
+  - {a: M, b: CD8, strength: 10}
+  - {a: NK, b: NK, strength: 25}
+  - {a: NK, b: CD8, strength: 25}
+  - {a: CD8, b: CD8, strength: 25}
+
+# CellsInitializerSteppable: 5x5-site epithelial tiles covering layer z=0 from the origin
+# (tile i spans [5i, 5i+5)); then int(N * frac_init_infected) distinct random cells
+# become InfectedReleasing (only when the initial viral load v0 is 0).
+initial_state:
+  kind: blocks
+  layer: 0
+  block: {type: H, origin: [2, 2], shape: [35, 35], spacing: 5, size: 25}
+  infected_seed: {type: I, fraction: 0.05, seed: 0, rounding: floor}
+
+# Fields: DiffusionSolverFE (type1interferon, chemo, il10) + ReactionDiffusionSolverFE (Virus).
+# D, decay = ImmuneModelInputs.{virus_dc_im, virus_decay_im, t1ifn_dc, t1ifn_decay,
+# chemo_dc, chemo_decay, il10_dc, il10_decay} (diffusion lengths 5, 2, 10, 10 cell diameters).
+# Inside-cell amounts are per cell per MCS, spread over the cell's voxels (secreteInsideCell).
+fields:
+  - name: virus
+    D: 0.17882616694562153
+    decay: 0.00028612186711299444
+    # ViralSecretionSteppable: decay = min(1, virus_decay_im + g_va * A * dim.z)
+    decay_expr: "0.00028612186711299444 + ode['g_va'] * ode['A'] * 2"
+    decay_cap: 1.0
+    # AdditionalTerm virus_react: -g_v*Virus/(1+a_v*Virus)
+    reaction: "-ode['g_v'] * c / (1 + ode['a_v'] * c)"
+    dynamics: {substeps: 2}
+    # FieldInitializerSteppable: v0_sites = v0 * num_epithelial / (x*y), v0 = v0_ODE/tot_ec_ODE
+    initial: "const['v0_sites']"
+    secrete_inside:
+      # g_vi * dim.z * (1 - resist), InfectedReleasing cells
+      - {type: I, amount: "ode['g_vi'] * 2 * (1 - scalar['resist'])"}
+    uptake_by_type:
+      # <Uptake Type="Uninfected" RelativeUptakeRate = g_vh * dim.z / cell_volume>
+      - {type: H, relative: "ode['g_vh'] * 2 / 25", max: 1.0e12}
+    chemotaxis:
+      # chemotaxis_v_macro = 5E3 on Virus; ChemotaxisSteppable lambda = 5E3/(1 + c(COM))
+      - {type: M, strength: 5000, saturating: true}
+  - name: ifn
+    D: 7.793793725154791
+    decay: 0.07793793725154792
+    # Type1InterferonSecretionSteppable, mcs 0: F = b_fp * b_p / mu_f everywhere
+    initial: "ode['b_fp'] * ode['b_p'] / ode['mu_f']"
+    uptake_inside:
+      # uptakeInsideCell(cell, 1E12, g_fi * dim.z / cell.volume)
+      - {type: I, relative: "ode['g_fi'] * 2 / size", max: 1.0e12}
+    secrete_inside:
+      # (1 - resist) * b_fi * dim.z
+      - {type: I, amount: "(1 - scalar['resist']) * ode['b_fi'] * 2"}
+    # global APC-driven secretion, every site: P * b_fp
+    global_secretion: "ode['P'] * ode['b_fp']"
+  - name: chemokine
+    D: 15.60770650326941
+    decay: 0.006243082601307764
+    secrete_inside:
+      # ChemokineSecretionSteppable, local: b_c*dim.z * sig_1/(sig_1 + (g_1*il10_seen + g_2)/(il10_seen + d_2))
+      - {type: M, amount: "ode['b_c'] * 2 * ode['Sigma1'] / (ode['Sigma1'] + (ode['g_1'] * field['il10'] + ode['g_2']) / (field['il10'] + ode['d_2']))"}
+    # global (nearby macrophages): b_c*dim.z/(x*y*dim.z) * M_nearby * sig_1/(sig_1 + (g_1*L + g_2*l2g)/(L + d_2*l2g))
+    global_secretion: "ode['b_c'] * 2 / (const['nx'] * const['ny'] * 2) * env['M_nearby'] * ode['Sigma1'] / (ode['Sigma1'] + (ode['g_1'] * ode['L'] + ode['g_2'] * const['loc_to_global']) / (ode['L'] + ode['d_2'] * const['loc_to_global']))"
+    chemotaxis:
+      - {type: NK, strength: 5000, saturating: true}    # chemotaxis_v_nk = 5E3 on chemo
+      - {type: CD8, strength: 10000, saturating: true}  # chemotaxis_v_cd8 = 10E3 on chemo
+  - name: il10
+    D: 4.900981940788802
+    decay: 0.001960392776315521
+    # IL10SecretionSteppable, mcs 0: L = b_lh * (1 - mean resist) * num_epithelial / (x*y);
+    # the resistance at that point is the start() value (IFN field still 0) -> 0
+    initial: "ode['b_lh'] * const['n_epi'] / (const['nx'] * const['ny'])"
+    secrete_inside:
+      - {type: M, amount: "ode['b_l'] * 2 * ode['Sigma1'] / (ode['Sigma1'] + (ode['g_1'] * field['il10'] + ode['g_2']) / (field['il10'] + ode['d_2']))"}
+      # uninfected-cell secretion: mu_l * b_lh * dim.z * (1 - resist)
+      - {type: H, amount: "ode['mu_l'] * ode['b_lh'] * 2 * (1 - scalar['resist'])"}
+    global_secretion: "ode['b_l'] * 2 / (const['nx'] * const['ny'] * 2) * env['M_nearby'] * ode['Sigma1'] / (ode['Sigma1'] + (ode['g_1'] * ode['L'] + ode['g_2'] * const['loc_to_global']) / (ode['L'] + ode['d_2'] * const['loc_to_global']))"
+
+# Per-cell rules, in the source's steppable order. Rates -> Pr = 1 - exp(-rate)
+# (ImmuneModelLib.ul_rate_to_prob). field['f'] is the cell's mean over its own voxels
+# (amountSeenByCell / volume); shared_surface is NeighborTracker common surface area.
+rules:
+  # Type1InterferonModelSteppable.update_resistance: resist = f / (a_rf + f), epithelial cells
+  - {type: resistance, scalar: resist, types: [H, I, D], rate_expr: "field['ifn'] / (ode['a_rf'] + field['ifn'])"}
+  # ViralInternalizationSteppable: Uninfected -> InfectedReleasing at rate g_hv * v_cell
+  - {type: transition, from: H, to: I, rate_expr: "ode['g_hv'] * field['virus']"}
+  # ViralCellDeathSteppable (simplified apoptosis): mu_i * (1 - resist); skipped when resist == 1
+  - {type: transition, from: I, to: D, rate_expr: "ode['mu_i'] * (1 - scalar['resist'])", skip_if: "scalar['resist'] >= 1"}
+  # ContactKillingSteppable, nearby (well-mixed) NK / CD8: (g / eta) * num_nearby * resist
+  - {type: kill, from: I, to: D, rate_expr: "ode['g_ik'] / env['eta'] * env['NK_nearby'] * scalar['resist']"}
+  - {type: kill, from: I, to: D, rate_expr: "ode['g_ie'] / env['eta'] * env['CD8_nearby'] * scalar['resist']"}
+  # ContactKillingSteppable, local: g * tot_ec_ODE * contact_area * resist / volume
+  - {type: kill, from: I, to: D, rate_expr: "ode['g_ik'] * 250000 * neighbors.shared_surface['NK'] * scalar['resist'] / size"}
+  - {type: kill, from: I, to: D, rate_expr: "ode['g_ie'] * 250000 * neighbors.shared_surface['CD8'] * scalar['resist'] / size"}
+  # OxidationAgentModelSteppable: ROS death, g_hx * hill(X, a_hx, h_x) / g_ix * hill(X, a_ix, h_x)
+  - {type: transition, from: H, to: D, rate_expr: "ode['g_hx'] * hilln(ode['X'], ode['a_hx'], ode['h_x'])"}
+  - {type: transition, from: I, to: D, rate_expr: "ode['g_ix'] * hilln(ode['X'], ode['a_ix'], ode['h_x'])"}
+  # RecoverySteppable: cellularized Allee death / recovery; b_h * tot_ec_ODE, theta / num_epithelial;
+  # srf over epithelial neighbours (H, I, D)
+  - type: allee
+    from: H
+    to: D
+    rate_expr: >-
+      ode['b_h'] * 250000 * (1 - scalar['resist']) * neighbors.shared_surface['D']
+      * max(ode['theta'] / env['n_epithelial'] * (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D'])
+            - neighbors.shared_surface['H'], 0)
+      / (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D']) ** 2
+  - type: recovery
+    from: D
+    to: H
+    rate_expr: >-
+      ode['b_h'] * 250000 * (1 - scalar['resist']) * neighbors.shared_surface['H']
+      * max(neighbors.shared_surface['H']
+            - ode['theta'] / env['n_epithelial'] * (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D']), 0)
+      / (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D']) ** 2
+
+# ImmuneModelSteppable.update_populations: ODE-driven inflow / outflow per local immune
+# type, local fractions (ImmuneModelInputs.local_ratio_*), overcrowding queue
+# (use_ratio_flex = True). New cells are seeded in the immune layer at the sampled site of
+# highest attractant (Virus for macrophages, chemo for NK / CD8) among 1% of the lattice.
+immune:
+  model: hybrid_ode
+  seed_initial: true
+  placement: {layer: 1, sample_frac: 0.01, seed_side: 2}   # 2x2 seed (int(cell_diameter/2))
+  types:
+    M:
+      var: M
+      cell_type: M
+      local_ratio: 1.0
+      target_field: virus
+      inflow: "ode['b_mc'] * hilln(ode['C'], ode['a_mc'], ode['h_m']) + ode['mu_m'] * ode['b_m']"
+      outflow: "ode['mu_m']"
+    K:
+      var: K
+      cell_type: NK
+      local_ratio: 0.75
+      target_field: chemokine
+      inflow: "ode['b_kc'] * hilln(ode['C'], ode['a_kc'], ode['h_k']) + ode['mu_k'] * ode['b_k']"
+      outflow: "ode['G_ki'] + ode['mu_k']"
+    E:
+      var: E
+      cell_type: CD8
+      local_ratio: 0.75
+      target_field: chemokine
+      inflow: "ode['b_ep'] * hilln(ode['P'], ode['a_ep'], ode['h_e'])"   # APC-driven, no baseline
+      outflow: "ode['B_ei'] + ode['mu_e']"
+
+# The authors' hybrid Price 2015 ODE (FluODE_20vars): non-spatial compartments integrated
+# once per MCS; H, I, DH, M, K, E, V, F, C, L, B_ei, G_ki overwritten from the tissue.
+systemic_ode:
+  model_ref: price2015
+  coupling:
+    v0_ode: 0                       # ImmuneModelInputs.v0_ODE (0 -> seed infected cells instead)
+    s_to_mcs: 60
+    cell_volume: 25
+    field_vars: {V: virus, F: ifn, C: chemokine, L: il10}
+    resist: {types: [I], scalar: resist, b_ei: b_ei, g_ki: g_ki}
+    count_map: {H: [H], I: [I], M: [M], K: [NK], E: [CD8]}
+
+mechanics_mapping:
+  engine: slab
+  slab:
+    frozen_types: [H, I, D]         # CellType Freeze=""
+    neighbor_order: 3               # <Potts><NeighborOrder>3
+    temperature: 10.0               # <Potts><Temperature>10.0
+    chemotaxis_buckets: 100
+    mcs_per_update: 1
+  # Paper Sec. 3: stop on a determined lethal outcome (no uninfected / infected epithelial
+  # cells left) or an assumed non-lethal one (no infected cells, total virus < 0.001).
+  halt:
+    - {name: lethal, when: "env['H'] + env['I'] == 0"}
+    - {name: cleared, when: "(env['I'] == 0) * (env['total_virus'] < 0.001)", after_mcs: 1}
+  rules_seed: 0

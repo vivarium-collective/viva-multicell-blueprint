@@ -1,0 +1,11 @@
+{
+ "window_origin_sites": [
+  5,
+  125
+ ],
+ "frames": 6,
+ "t0_days": 1.0,
+ "cd8_cells_tracked": 6,
+ "cd8_displacement_um_median": 4.503954192608516,
+ "infected_cells_died_in_window": 26
+}

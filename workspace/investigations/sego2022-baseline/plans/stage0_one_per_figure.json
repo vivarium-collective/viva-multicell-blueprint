@@ -1,0 +1,123 @@
+[
+ {
+  "study": "sego-fig4-lethal-exposure",
+  "patch": 500,
+  "v0": 500,
+  "seeds": [
+   0
+  ],
+  "days": 14,
+  "snapshot_reps": [
+   0
+  ],
+  "snapshot_days": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   10
+  ]
+ },
+ {
+  "study": "sego-fig6-field-dynamics",
+  "patch": 500,
+  "v0": 50000,
+  "seeds": [
+   0
+  ],
+  "days": 14,
+  "snapshot_reps": [
+   0
+  ],
+  "snapshot_days": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   14
+  ]
+ },
+ {
+  "study": "sego-fig5-viral-load-sweep",
+  "patch": 500,
+  "v0": 50,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig5-viral-load-sweep",
+  "patch": 500,
+  "v0": 500,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig5-viral-load-sweep",
+  "patch": 500,
+  "v0": 5000,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig5-viral-load-sweep",
+  "patch": 500,
+  "v0": 50000,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig5-viral-load-sweep",
+  "patch": 500,
+  "v0": 500000,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig7-infection-fraction-sweep",
+  "patch": 500,
+  "frac": 0.001,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig7-infection-fraction-sweep",
+  "patch": 500,
+  "frac": 0.005,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig7-infection-fraction-sweep",
+  "patch": 500,
+  "frac": 0.01,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ },
+ {
+  "study": "sego-fig7-infection-fraction-sweep",
+  "patch": 500,
+  "frac": 0.05,
+  "seeds": [
+   0
+  ],
+  "days": 14
+ }
+]

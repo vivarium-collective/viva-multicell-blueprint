@@ -1,0 +1,16 @@
+{
+ "objects_present": 22,
+ "objects_total": 22,
+ "processes_present": 30,
+ "processes_total": 30,
+ "composite_nodes_ok": true,
+ "all_present": true,
+ "composite_nodes": {
+  "field": "local:SlabFieldProcess",
+  "rules": "local:VectorRulesProcess",
+  "cell_counts": "local:CellCountStep",
+  "immune_ode": "local:HybridImmuneODEProcess",
+  "halt_check": "local:HaltStep",
+  "mechanics": "local:CPMSlabBackend"
+ }
+}
