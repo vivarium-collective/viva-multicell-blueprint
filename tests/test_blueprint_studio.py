@@ -1,11 +1,17 @@
-"""Blueprint Studio: inline-blueprint generator + the Explore-tab viewer descriptor."""
+"""Blueprint Studio: inline-blueprint generator + served static studio assets.
+
+Blueprint Studio is now a first-class vivarium-workbench plugin (shipped by
+viva-multicell-blueprint-sim >= 0.2.0 as the ``blueprint-studio`` entry point and
+exercised there in ``tests/test_blueprint_studio_plugin.py``). The old
+``workbench_viewers`` Explore-tab launcher-descriptor API it replaced is gone, so
+the test that covered it was removed.
+"""
 from __future__ import annotations
 
 from pathlib import Path
 
 import yaml
 
-from viva_multicell_blueprint import workbench_viewers
 from viva_multicell_blueprint.composites.sego import _load_blueprint, sego_crossparadigm
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,20 +40,6 @@ def test_generator_runs_inline_blueprint_on_both_backends():
     for backend in ("cpm", "vertex", "munk"):
         doc = sego_crossparadigm(backend=backend, blueprint=_INLINE)
         assert "state" in doc
-
-
-def test_workbench_viewers_registers_blueprint_studio():
-    viewers = workbench_viewers.get_viewers(ROOT)
-    assert any(v["id"] == "blueprint-studio" and v["kind"] == "launcher" for v in viewers)
-    v = next(v for v in viewers if v["id"] == "blueprint-studio")
-    out = v["launch"](ROOT, None, None, {"public_base": "https://x.test/wb"})
-    assert out["url"] == "https://x.test/wb/assets/blueprint_studio.html"
-    # root-relative fallback when no public_base
-    assert v["launch"](ROOT, None, None, {})["url"] == "/assets/blueprint_studio.html"
-    # a study-anchored target with a root-absolute href keeps the Explore card
-    # clickable in the published read-only snapshot
-    tgt = (v.get("targets") or [])
-    assert tgt and tgt[0].get("href") == "/assets/blueprint_studio.html" and tgt[0].get("study")
 
 
 def test_studio_app_is_served_file():
