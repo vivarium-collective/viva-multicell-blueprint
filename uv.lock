@@ -1903,7 +1903,7 @@ requires-dist = [
     { name = "typer", marker = "extra == 'cli'" },
     { name = "tyssue", git = "https://github.com/vivarium-collective/vivatyssue.git" },
     { name = "viva-cpm", git = "https://github.com/vivarium-collective/viva-cpm.git?branch=main" },
-    { name = "viva-multicell-blueprint-sim", git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.1.0" },
+    { name = "viva-multicell-blueprint-sim", git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.0" },
     { name = "viva-munk", git = "https://github.com/vivarium-collective/viva-munk.git?branch=main" },
     { name = "viva-tellurium", specifier = ">=0.2.3" },
     { name = "vivarium-tyssue", git = "https://github.com/vivarium-collective/vivarium-tyssue.git?branch=master" },
@@ -4075,9 +4075,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "viva-maboss"
+version = "0.1.3"
+source = { git = "https://github.com/vivarium-collective/viva-maboss.git?tag=0.1.3#91fef49635c6de8d2ec2064f6ff7c45986fa0ea2" }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "cmaboss" },
+    { name = "numpy" },
+    { name = "process-bigraph" },
+    { name = "rich" },
+    { name = "typer" },
+]
+
+[[package]]
 name = "viva-multicell-blueprint-sim"
-version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.1.0#acf3911f79308f720c843f4be61fc64e5b01ee7b" }
+version = "0.2.0"
+source = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.0#17a7d0d4bf213662b965ff30e2902609a411a395" }
 dependencies = [
     { name = "cmaboss" },
     { name = "jsonschema", extra = ["format-nongpl"] },
@@ -4097,6 +4110,7 @@ dependencies = [
     { name = "tyssue" },
     { name = "viva-cpm" },
     { name = "viva-grammar" },
+    { name = "viva-maboss" },
     { name = "viva-munk" },
     { name = "viva-tellurium" },
     { name = "vivarium-tyssue" },
@@ -4140,8 +4154,8 @@ dependencies = [
 
 [[package]]
 name = "viva-tellurium"
-version = "0.2.3"
-source = { registry = "https://pypi.org/simple" }
+version = "0.2.4"
+source = { git = "https://github.com/vivarium-collective/viva-tellurium.git?tag=0.2.4#df97a7cb0ec49da14d0974e9d588cc2aab9f616c" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "libroadrunner" },
@@ -4152,10 +4166,6 @@ dependencies = [
     { name = "six" },
     { name = "tellurium" },
     { name = "typer" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/71/fe/d30db1359e435a48b61de49576d6a5d396b2297282afce5acc826069dd1b/viva_tellurium-0.2.3.tar.gz", hash = "sha256:bcf904e2855016bb8a692498c95495d485fc0622106c9aa9036de76e37426e45", size = 54408, upload-time = "2026-11-04T20:04:05.168Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/3c/08959481ad7de935d0f4e69ae8d8f7ebd19820dda458e8de63857c200df2/viva_tellurium-0.2.3-py3-none-any.whl", hash = "sha256:2c629a392750916cef2c18cf5d5106775fad34c7f1b2402b296eb4d48d55cac7", size = 35826, upload-time = "2026-11-04T20:04:03.986Z" },
 ]
 
 [[package]]
