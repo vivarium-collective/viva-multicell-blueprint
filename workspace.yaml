@@ -5,6 +5,16 @@ created: "2026-10-27"
 plugin_version: 0.4.16
 package_path: viva_multicell_blueprint
 
+# Workbench UI plugins (opt-in). Provided as `vivarium_workbench.plugins` entry
+# points by viva-multicell-blueprint-sim (>= 0.2.0); listing them here loads them
+# in the interactive workbench AND bakes their manifest + assets into the
+# published read-only bundle (vivarium-workbench-publish `_export_plugins`).
+#   blueprint-studio  — Blueprint Studio authoring panel (page mode; Run needs a live server)
+#   spec-propagation  — Spec Propagation Map (left-rail; static, import-light)
+plugins:
+  - blueprint-studio
+  - spec-propagation
+
 # Imported module repositories — installed into the workspace venv and used by the
 # blueprint's composites/processes, but owned by their own repos. The Registry's
 # "Imported" tab groups each repo with the processes/steps it contributes. These
