@@ -956,7 +956,7 @@ _save_viz('scene-model-mixed-formalism', 'scene-model-mixed-formalism_verdict_sc
 
 # **The model — `viva_multicell_blueprint.composites.tri_coupled.tri_coupled`**
 #
-# All three mechanics paradigms on one shared cell set, coupled into a consensus: CPM (voxel) owns area, vertex (polygon) owns shape, munk (center-based disc) owns position. Writes an overlay of all three per cell to reports/assets/<overlay_out>.html.
+# All three mechanics paradigms on one shared cell set, coupled into a consensus as a real process-bigraph composite: CPM (voxel) owns area, vertex (polygon) owns shape, munk (center-based disc) owns position — three mechanics Processes wired through consensus Steps and shared stores.
 
 # === Parameters — edit any value, then re-run from the Run cell below ===
 # Each entry is the composite's current default; the comment explains it.
@@ -1114,7 +1114,7 @@ _save_viz('fateful-consensus', 'fateful-consensus_consensus_flipbook', _render_o
 
 # **The model — `viva_multicell_blueprint.composites.particle_consensus.particle_consensus`**
 #
-# Smoldyn particles confined inside a tri-coupled consensus tissue: each cell runs an A+B<->C particle sim bounded by a boundary three tissue simulators agree on (vertex shape, munk-consensus position, CPM area). Writes a flipbook to reports/assets/<overlay_out>.html.
+# Smoldyn particles confined inside a tri-coupled consensus tissue, as a real process-bigraph composite: the vertex/munk/CPM consensus nodes share stores with a ParticleConfinementProcess that runs an A+B<->C sim inside each cell, bounded by a boundary three simulators agree on (vertex shape, munk position, CPM area). Writes a flipbook to reports/assets/<overlay_out>.html.
 
 # === Parameters — edit any value, then re-run from the Run cell below ===
 # Each entry is the composite's current default; the comment explains it.

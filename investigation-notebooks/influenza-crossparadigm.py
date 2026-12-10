@@ -1347,7 +1347,7 @@ _save_viz('subcellular-layer-grow-divide', 'subcellular_grow_divide_time-series'
 
 # **The model — `viva_multicell_blueprint.composites.divergence_compare.divergence_compare`**
 #
-# One blueprint run four ways from the same init: CPM, vertex and center-based each ALONE (top row) vs the tri-coupled consensus (bottom row), as a 3x2 animation showing how the paradigms diverge. Writes a flipbook + GIF to reports/assets/<overlay_out>.html.
+# One blueprint run four ways from the same init, as a real process-bigraph composite: CPM, vertex and center-based each ALONE (top row) vs the tri-coupled consensus (bottom row), four sub-sims into namespaced stores + a 3x2 render showing how the paradigms diverge. Writes a flipbook + GIF to reports/assets/<overlay_out>.html.
 
 # === Parameters — edit any value, then re-run from the Run cell below ===
 # Each entry is the composite's current default; the comment explains it.
