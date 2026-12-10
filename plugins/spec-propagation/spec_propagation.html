@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec Propagation Map</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1b1f24; --muted: #5b6672; --line: #e3e7ec;
+    --panel: #f6f8fa; --accent: #2563eb; --accent-soft: #eff4ff;
+    --ok: #15803d; --ok-soft: #e7f6ec; --gap: #b45309; --gap-soft: #fff5e6;
+    --raise: #b91c1c; --raise-soft: #fdecec; --chip: #eef1f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419; --fg: #e6edf3; --muted: #9aa7b4; --line: #222a33;
+      --panel: #161c23; --accent: #5b9dff; --accent-soft: #15233d;
+      --ok: #5ad18a; --ok-soft: #10251a; --gap: #e0a94a; --gap-soft: #2a2110;
+      --raise: #ff8a8a; --raise-soft: #2c1414; --chip: #1c242d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 20px 22px 60px;
+  }
+  h1 { font-size: 19px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 70ch; }
+  .sub code { background: var(--chip); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 10px 14px; min-width: 96px; }
+  .tile .n { font-size: 22px; font-weight: 650; }
+  .tile .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .tile.cpm .n { color: #8b5cf6; } .tile.munk .n { color: #0ea5a4; } .tile.vertex .n { color: var(--accent); }
+  .tile.raise .n { color: var(--raise); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; background: var(--panel);
+            border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px; cursor: pointer;
+            user-select: none; font-size: 13px; }
+  .toggle input { accent-color: var(--accent); }
+  .legend { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; gap: 14px; }
+  .legend .k { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td.name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; white-space: nowrap; }
+  .cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 11.5px;
+          font-family: -apple-system, sans-serif; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.gap { background: var(--gap-soft); color: var(--gap); }
+  .pill.none { color: var(--muted); }
+  .flag { background: var(--raise-soft); color: var(--raise); border-radius: 5px; padding: 0 6px;
+          font-size: 10.5px; font-weight: 600; margin-left: 6px; white-space: nowrap; }
+  tr.knob { cursor: pointer; }
+  tr.knob:hover td { background: var(--accent-soft); }
+  tr.detail td { background: var(--panel); color: var(--muted); font-size: 12.5px; }
+  tr.detail .grid { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
+  tr.detail b { color: var(--fg); font-weight: 600; }
+  .hidden { display: none; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gap);
+          border-radius: 8px; padding: 10px 14px; margin: 10px 0; color: var(--fg); font-size: 13px; }
+  .note code { background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  .muted { color: var(--muted); }
+  .err { color: var(--raise); padding: 20px; }
+  .reaches { color: var(--muted); font-size: 12px; }
+  .reaches code { background: var(--chip); padding: 0 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root"><p class="muted">Loading propagation map…</p></div>
+
+<script>
+const BE_CLASS = { cpm: "cpm", munk: "munk", vertex: "vertex" };
+const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;" }[c]));
+
+function statusPill(h) {
+  if (!h) return '<span class="pill none">—</span>';
+  if (h.propagated === false) return '<span class="pill gap">gap</span>';
+  return '<span class="pill ok">✓</span>';
+}
+
+function render(d) {
+  const root = document.getElementById("root");
+  const be = d.backends, labels = d.backend_labels || {};
+  const cov = d.coverage || {};
+
+  const tiles = [
+    `<div class="tile"><div class="n">${cov.spec_sections_total ?? "?"}</div><div class="l">spec sections</div></div>`,
+    `<div class="tile"><div class="n">${cov.shared_mechanism_sections ?? "?"}</div><div class="l">shared nodes</div></div>`,
+    `<div class="tile"><div class="n">${cov.uniform_mechanics_config ?? "?"}</div><div class="l">uniform config</div></div>`,
+  ].concat(be.map(b =>
+    `<div class="tile ${BE_CLASS[b]||""}"><div class="n">${(cov.mechanics_knobs||{})[b] ?? "?"}</div><div class="l">${b} knobs</div></div>`
+  )).concat([
+    `<div class="tile raise"><div class="n">${Object.values(cov.raise_up_candidates||{}).reduce((a,x)=>a+x,0)}</div><div class="l">raise-up</div></div>`
+  ]).join("");
+
+  // Build the union knob matrix.
+  const knobs = d.knobs || {};
+  const order = [];
+  const byName = {};
+  be.forEach(b => (knobs[b]||[]).forEach(k => {
+    if (!(k.knob in byName)) { byName[k.knob] = {}; order.push(k.knob); }
+    byName[k.knob][b] = k;
+  }));
+
+  const knobRows = order.map((name, i) => {
+    const row = byName[name];
+    const anyRaise = be.some(b => row[b] && row[b].raise_up);
+    const cells = be.map(b => {
+      const k = row[b];
+      if (!k) return `<td class="cell"><span class="pill none">—</span></td>`;
+      const def = k.default === null ? '<span class="muted">backend default</span>' : esc(JSON.stringify(k.default));
+      return `<td class="cell">${def}</td>`;
+    }).join("");
+    const detail = be.filter(b => row[b]).map(b => {
+      const k = row[b];
+      return `<div class="grid"><b>${b}</b><span></span>`
+        + `<span class="muted">reads</span><code>${esc(k.read || "mechanics_mapping."+name)}</code>`
+        + `<span class="muted">default src</span><span>${esc(k.default_src || "—")}</span>`
+        + (k.notes ? `<span class="muted">notes</span><span>${esc(k.notes)}</span>` : "")
+        + `</div>`;
+    }).join('<div style="height:6px"></div>');
+    return `<tr class="knob" data-raise="${anyRaise}" data-i="${i}">`
+      + `<td class="name">${esc(name)}${anyRaise ? '<span class="flag">raise-up</span>' : ''}</td>`
+      + cells + `</tr>`
+      + `<tr class="detail hidden" data-for="${i}"><td colspan="${be.length+1}">${detail}</td></tr>`;
+  }).join("");
+
+  // Structural matrix (adhesion lowering / chemotaxis / immune).
+  const structRows = (d.structural||[]).map(s => {
+    const cells = be.map(b => {
+      const h = s[b];
+      return `<td>${statusPill(h)}${h && h.how ? `<div class="reaches">${esc(h.how)}</div>` : ""}</td>`;
+    }).join("");
+    return `<tr><td class="name">${esc(s.aspect)}<div class="reaches">from <code>${esc(s.blueprint)}</code></div></td>${cells}</tr>`;
+  }).join("");
+
+  // Shared mechanism (Layer A) + uniform config (Layer B).
+  const sharedRows = (d.shared_sections||[]).map(s =>
+    `<tr><td class="name">${esc(s.section)}</td><td>${esc(s.node)}</td>`
+    + `<td class="reaches">${(s.reaches_backend_via||[]).map(p=>`<code>${esc(p)}</code>`).join(" ") || '<span class="muted">—</span>'}</td>`
+    + `<td class="muted">${esc(s.notes||"")}</td></tr>`).join("");
+  const uniformRows = (d.uniform_config||[]).map(u =>
+    `<tr><td class="name">${esc(u.field)}</td><td class="cell">${esc(u.config_key)}</td><td class="muted">${esc(u.notes||"")}</td></tr>`).join("");
+
+  const ns = d.namespace || {};
+  const nsRows = be.map(b => `<code>${b}</code>: ${esc(ns[b]||"")}`).join("<br>");
+
+  root.innerHTML = `
+    <h1>Spec Propagation Map</h1>
+    <p class="sub">How a backend-neutral <b>blueprint</b> propagates down to each mechanics backend
+      (${be.map(b=>`<b>${b}</b>`).join(" · ")}). Layer A sections become shared composite nodes
+      (identical for every backend); the mechanics node's config is uniform except <code>mechanics_mapping</code>,
+      which each adapter (<code>compile/to_${be[0]}.py</code> …) assembles differently.</p>
+
+    <div class="tiles">${tiles}</div>
+
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="onlyRaise"> Only raise-up candidates</label>
+      <label class="toggle"><input type="checkbox" id="onlyGaps"> Only partial coverage (not all backends)</label>
+      <span class="legend">
+        <span class="k"><span class="dot" style="background:var(--ok)"></span>exposed</span>
+        <span class="k"><span class="dot" style="background:var(--gap)"></span>gap</span>
+        <span class="k"><span class="flag" style="margin:0">raise-up</span></span>
+      </span>
+    </div>
+
+    <h2>mechanics_mapping knobs — ${be.join(" · ")}</h2>
+    <p class="muted" style="margin:0 0 4px;font-size:12.5px">Cell = default value when unset (<span class="muted">backend default</span> = adapter forwards nothing; the engine applies its own). Click a row for the read path + default source. <span class="flag" style="margin:0">raise-up</span> = inline/undocumented value worth surfacing into the spec.</p>
+    <table><thead><tr><th>knob</th>${be.map(b=>`<th>${b}</th>`).join("")}</tr></thead>
+    <tbody id="knobBody">${knobRows}</tbody></table>
+
+    <div class="note"><b>Namespace asymmetry.</b><br>${nsRows}</div>
+
+    <h2>Structural handling (adhesion · chemotaxis · immune)</h2>
+    <table><thead><tr><th>aspect</th>${be.map(b=>`<th>${b}</th>`).join("")}</tr></thead>
+    <tbody>${structRows}</tbody></table>
+
+    <h2>Shared mechanism — Layer A (identical across backends)</h2>
+    <table><thead><tr><th>section</th><th>node</th><th>reaches backend via</th><th></th></tr></thead>
+    <tbody>${sharedRows}</tbody></table>
+
+    <h2>Uniform mechanics-node config — Layer B</h2>
+    <table><thead><tr><th>blueprint field</th><th>config key</th><th></th></tr></thead>
+    <tbody>${uniformRows}</tbody></table>
+  `;
+
+  // Interactions.
+  const body = document.getElementById("knobBody");
+  body.addEventListener("click", e => {
+    const tr = e.target.closest("tr.knob"); if (!tr) return;
+    const det = body.querySelector(`tr.detail[data-for="${tr.dataset.i}"]`);
+    if (det) det.classList.toggle("hidden");
+  });
+  const onlyRaise = document.getElementById("onlyRaise");
+  const onlyGaps = document.getElementById("onlyGaps");
+  function applyFilters() {
+    body.querySelectorAll("tr.knob").forEach(tr => {
+      const i = tr.dataset.i;
+      const name = order[i];
+      const exposedCount = be.filter(b => byName[name][b]).length;
+      let show = true;
+      if (onlyRaise.checked && tr.dataset.raise !== "true") show = false;
+      if (onlyGaps.checked && exposedCount === be.length) show = false;
+      tr.classList.toggle("hidden", !show);
+      const det = body.querySelector(`tr.detail[data-for="${i}"]`);
+      if (det && !show) det.classList.add("hidden");
+    });
+  }
+  onlyRaise.addEventListener("change", applyFilters);
+  onlyGaps.addEventListener("change", applyFilters);
+}
+
+fetch("propagation.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(e => { document.getElementById("root").innerHTML =
+    `<p class="err">Could not load <code>propagation.json</code>: ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

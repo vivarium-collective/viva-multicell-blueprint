@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "backends": [
+    "cpm",
+    "munk",
+    "vertex"
+  ],
+  "backend_labels": {
+    "cpm": "CPM (viva-cpm, lattice)",
+    "munk": "center-based (viva-munk, pymunk)",
+    "vertex": "vertex (vivarium-tyssue)"
+  },
+  "namespace": {
+    "cpm": "flat: mechanics_mapping.<knob>",
+    "munk": "flat: mechanics_mapping.<knob> (no mechanics_mapping.munk sub-block)",
+    "vertex": "nested: mechanics_mapping.vertex.<knob> -> flat mechanics_mapping.<knob> fallback"
+  },
+  "shared_sections": [
+    {
+      "section": "rules",
+      "node": "RulesProcess",
+      "reaches_backend_via": [
+        "fates",
+        "divisions",
+        "deaths"
+      ],
+      "notes": "Fate/lineage rules; emitted to the backend each step as port snapshots."
+    },
+    {
+      "section": "fields",
+      "node": "FieldProcess",
+      "reaches_backend_via": [
+        "field_grid"
+      ],
+      "notes": "Diffusion/reaction of chemical fields. The per-field CHEMOTAXIS slice is ALSO lowered into the mechanics node (see chemotaxis row below)."
+    },
+    {
+      "section": "immune",
+      "node": "ImmuneRecruitmentProcess",
+      "reaches_backend_via": [
+        "activations"
+      ],
+      "notes": "Recruitment = activating a pre-placed latent pool via the activations port; all three backends honour it. Vertex needs EXTRA adapter config for how immune cells are represented on the sheet (see immune row)."
+    },
+    {
+      "section": "systemic_ode",
+      "node": "SystemicODE",
+      "reaches_backend_via": [],
+      "notes": "Whole-cohort ODE; couples through shared stores, not the mechanics node."
+    },
+    {
+      "section": "subcellular",
+      "node": "subcellular layer",
+      "reaches_backend_via": [
+        "target_size",
+        "motility",
+        "adhesion"
+      ],
+      "notes": "Per-cell RUNTIME actuators on the backend input ports (distinct from the init-time config keys of the same name)."
+    }
+  ],
+  "uniform_config": [
+    {
+      "field": "initial_state",
+      "config_key": "initial_state",
+      "notes": "Resolved to cell nodes via _shared.resolve_initial_state for all three."
+    },
+    {
+      "field": "cell_types",
+      "config_key": "cell_types",
+      "notes": "Passed through verbatim."
+    },
+    {
+      "field": "domain",
+      "config_key": "domain",
+      "notes": "Passed through verbatim."
+    },
+    {
+      "field": "adhesion",
+      "config_key": "adhesion",
+      "notes": "Raw matrix is passed through on config; ALSO lowered per backend (see adhesion-lowering + the munk force knobs)."
+    }
+  ],
+  "structural": [
+    {
+      "aspect": "adhesion lowering",
+      "blueprint": "adhesion",
+      "cpm": {
+        "propagated": true,
+        "how": "to_cpm_contact -> backend_params.contact (J matrix)"
+      },
+      "munk": {
+        "propagated": true,
+        "how": "raw matrix + adhesion_range/adhesion_velocity_scale knobs (no dedicated lowering fn; backend makes pairwise forces)"
+      },
+      "vertex": {
+        "propagated": true,
+        "how": "to_vertex_tension(scale=tension_scale) -> backend_params.tension_by_pair"
+      }
+    },
+    {
+      "aspect": "chemotaxis",
+      "blueprint": "fields[].chemotaxis",
+      "cpm": {
+        "propagated": true,
+        "how": "_shared._chemotaxis_fields -> backend_params.fields"
+      },
+      "munk": {
+        "propagated": true,
+        "how": "_shared._chemotaxis_fields -> backend_params.fields"
+      },
+      "vertex": {
+        "propagated": true,
+        "how": "_vertex_chemotaxis -> backend_params.chemotaxis (local flattener; reads strength|lambda + optional type)"
+      }
+    },
+    {
+      "aspect": "immune representation",
+      "blueprint": "immune / mechanics_mapping.vertex_overlay_types",
+      "cpm": {
+        "propagated": false,
+        "how": "recruitment via shared activations port only; no adapter config"
+      },
+      "munk": {
+        "propagated": false,
+        "how": "recruitment via shared activations port only; no adapter config"
+      },
+      "vertex": {
+        "propagated": true,
+        "how": "immune_types (incl. latent pools) + overlay_types -> backend_params; needed for sheet representation"
+      }
+    }
+  ],
+  "knobs": {
+    "cpm": [
+      {
+        "knob": "mcs_per_update",
+        "read": "mechanics_mapping.mcs_per_update",
+        "default": 2,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "Monte-Carlo sweeps per step; inline magic number, no spec home."
+      },
+      {
+        "knob": "seed",
+        "read": "(run seed)",
+        "default": "mechanics_seed(blueprint)",
+        "default_src": "_shared.mechanics_seed",
+        "raise_up": false,
+        "notes": "Metropolis RNG seed -> backend_params.potts.seed."
+      }
+    ],
+    "munk": [
+      {
+        "knob": "substeps",
+        "read": "mechanics_mapping.substeps",
+        "default": 10,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "physics substeps/step."
+      },
+      {
+        "knob": "damping_per_second",
+        "read": "mechanics_mapping.damping_per_second",
+        "default": 0.85,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "momentum persistence."
+      },
+      {
+        "knob": "jitter_per_second",
+        "read": "mechanics_mapping.jitter_per_second",
+        "default": 50.0,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "active-Brownian wobble; seeded."
+      },
+      {
+        "knob": "friction",
+        "read": "mechanics_mapping.friction",
+        "default": 0.8,
+        "default_src": "inline literal",
+        "raise_up": true
+      },
+      {
+        "knob": "elasticity",
+        "read": "mechanics_mapping.elasticity",
+        "default": 0.0,
+        "default_src": "inline literal",
+        "raise_up": true
+      },
+      {
+        "knob": "contact_eps",
+        "read": "mechanics_mapping.contact_eps",
+        "default": 0.75,
+        "default_src": "inline literal",
+        "raise_up": true
+      },
+      {
+        "knob": "adhesion_range",
+        "read": "mechanics_mapping.adhesion_range",
+        "default": 3.0,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "turns the adhesion matrix into forces."
+      },
+      {
+        "knob": "adhesion_velocity_scale",
+        "read": "mechanics_mapping.adhesion_velocity_scale",
+        "default": 0.02,
+        "default_src": "inline literal",
+        "raise_up": true
+      },
+      {
+        "knob": "max_speed",
+        "read": "mechanics_mapping.max_speed",
+        "default": 2.0,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "stability speed clamp."
+      },
+      {
+        "knob": "chemotaxis_gain",
+        "read": "mechanics_mapping.chemotaxis_gain",
+        "default": 0.08,
+        "default_src": "inline literal",
+        "raise_up": true,
+        "notes": "chemotaxis unit conversion."
+      },
+      {
+        "knob": "mechanics_seed",
+        "read": "(run seed)",
+        "default": "mechanics_seed(blueprint)",
+        "default_src": "_shared.mechanics_seed",
+        "raise_up": false
+      }
+    ],
+    "vertex": [
+      {
+        "knob": "migration_scale",
+        "default": 3.54,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "chemotaxis_saturation",
+        "default": 105.0,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "line_tension",
+        "default": null,
+        "default_src": "backend internal (0.0 if adhesion present)"
+      },
+      {
+        "knob": "area_elasticity",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "viscosity",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "max_displacement",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "threshold_length",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "auto_reconnect",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "tension_noise",
+        "default": 5.0,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "tension_noise_tau",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "motility",
+        "default": 56.1,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "sheet_motility",
+        "default": 26.6,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "motility_persistence",
+        "default": 10.0,
+        "default_src": "CALIBRATED_DEFAULTS"
+      },
+      {
+        "knob": "sheet_motility_persistence",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "substeps",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "perimeter_elasticity",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "shape_index",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "p_4",
+        "default": 1.0,
+        "default_src": "REPRESENTATION_DEFAULTS"
+      },
+      {
+        "knob": "p_5p",
+        "default": null,
+        "default_src": "backend internal"
+      },
+      {
+        "knob": "seed",
+        "default": null,
+        "default_src": "overwritten by mechanics_seed(blueprint)"
+      },
+      {
+        "knob": "immune_area_scale",
+        "default": 0.5,
+        "default_src": "REPRESENTATION_DEFAULTS"
+      },
+      {
+        "knob": "immune_perimeter_elasticity",
+        "default": 20.0,
+        "default_src": "REPRESENTATION_DEFAULTS"
+      }
+    ]
+  },
+  "coverage": {
+    "spec_sections_total": 11,
+    "shared_mechanism_sections": 5,
+    "uniform_mechanics_config": 4,
+    "mechanics_knobs": {
+      "cpm": 2,
+      "munk": 11,
+      "vertex": 22
+    },
+    "raise_up_candidates": {
+      "cpm": 1,
+      "munk": 10,
+      "vertex": 0
+    }
+  }
+}

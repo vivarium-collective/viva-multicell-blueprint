@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint Studio</title>
+<!-- js-yaml: parse the backend-neutral blueprint for the structured view. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --card:#f7f7fb;
+    --cpm:#0072B2; --vertex:#D55E00; --munk:#CC79A7; --accent:#2e7d32; --accentbg:#eaf5ec; --err:#b3261e; --code:#f0f0f5;
+    --fieldc:#1f9e89; --rulec:#8d58d6; --odec:#c7761b; --immunec:#b3306e; --mechc:#2b6cb0;
+  }
+  :root:not([data-theme="light"]){ @media (prefers-color-scheme: dark){
+    :root{ --bg:#16161a; --fg:#ececf1; --muted:#a0a0ad; --line:#2c2c34; --card:#1e1e24;
+           --accentbg:#16301b; --code:#1e1e24; }
+  }}
+  :root[data-theme="dark"]{ --bg:#16161a; --fg:#ececf1; --muted:#a0a0ad; --line:#2c2c34; --card:#1e1e24; --accentbg:#16301b; --code:#1e1e24; }
+  *{box-sizing:border-box}
+  html,body{min-width:0;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+  /* Side padding scales with width so the panel stays usable when docked narrow. */
+  .wrap{max-width:none;margin:0;padding:24px clamp(12px,2.4vw,36px) 56px}
+  .studio-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .studio-head h1{margin:0}
+  #open-tab{margin-left:auto;flex:0 0 auto;white-space:nowrap}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:0 0 6px;font-size:13px}
+  select,input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit}
+  textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;min-height:300px;white-space:pre;resize:vertical}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:160px}
+  .engines{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px}
+  .engine,.subtile{min-width:0;border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;text-align:center;background:var(--bg)}
+  .engine small,.subtile small{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:12px}
+  .subtile.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .engine.sel[data-e=cpm]{border-color:var(--cpm);background:color-mix(in srgb,var(--cpm) 10%,transparent)}
+  .engine.sel[data-e=vertex]{border-color:var(--vertex);background:color-mix(in srgb,var(--vertex) 10%,transparent)}
+  .engine.sel[data-e=munk]{border-color:var(--munk);background:color-mix(in srgb,var(--munk) 10%,transparent)}
+  .engine.sel[data-e=tri]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .engine.sel[data-e=divergence]{border-color:#6d4bb6;background:color-mix(in srgb,#6d4bb6 12%,transparent)}
+  .btn-mini{display:inline-block;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn-mini:hover{border-color:var(--muted)}
+  .result{margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--code);font-size:13px}
+  .run-x{display:inline-block;border:none;background:none;color:var(--muted);cursor:pointer;font-size:14px;font-weight:700;padding:0 9px 0 0;line-height:1;vertical-align:baseline}
+  .run-x:hover{color:var(--err)}
+  .saved-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .saved-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px}
+  .saved-when{font-size:11.5px}
+  .saved-links{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+  .saved-links .btn-mini{padding:4px 8px;font-size:12px;border-radius:6px;white-space:nowrap}
+  .saved-links .btn-mini.danger:hover{border-color:var(--err);color:var(--err)}
+  .result.ok{background:var(--accentbg);border-color:var(--accent)}
+  .result.err{background:color-mix(in srgb,var(--err) 10%,transparent);border-color:var(--err)}
+  .engine small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+  button.run{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer}
+  button.run:disabled{opacity:.5;cursor:default}
+  /* Process-bigraph spec (next to Run + inline per saved run) */
+  .spec-sub{margin-top:10px}
+  .spec-json{margin:8px 0 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.5;max-height:420px;overflow:auto;white-space:pre;tab-size:2}
+  .spec-err{color:var(--err);font-size:12.5px;margin-top:6px}
+  .spec-cap{font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}
+  #status{margin-top:4px;font-size:13px;display:none}
+  #status.show{display:block}
+  code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12px}
+  a{color:var(--cpm)}
+  .hint{color:var(--muted);font-size:12px;margin-top:6px}
+  .muted{color:var(--muted)}
+  /* View toggle */
+  .tabs{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+  .tab{padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--muted);border:0;border-right:1px solid var(--line)}
+  .tab:last-child{border-right:0}
+  .tab.sel{background:var(--accent);color:#fff}
+  /* Component cards */
+  .comp{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:12px;overflow:hidden}
+  .comp>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .comp>summary::-webkit-details-marker{display:none}
+  .comp>summary::before{content:"▸";color:var(--muted);font-size:12px}
+  .comp[open]>summary::before{content:"▾"}
+  .comp-title{font-weight:700;font-size:15px}
+  .comp-tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .comp-count{margin-left:auto;font-size:12px;color:var(--muted)}
+  .comp-what{padding:0 14px 6px;color:var(--muted);font-size:13px;line-height:1.5}
+  .comp-body{padding:0 14px 14px}
+  .comp[data-k=fields]{border-left-color:var(--fieldc)} .comp[data-k=rules]{border-left-color:var(--rulec)}
+  .comp[data-k=ode]{border-left-color:var(--odec)} .comp[data-k=immune]{border-left-color:var(--immunec)}
+  .comp[data-k=mech]{border-left-color:var(--mechc)} .comp[data-k=cells]{border-left-color:var(--accent)}
+  .comp[data-k=domain]{border-left-color:var(--muted)}
+  table.kv{width:100%;border-collapse:collapse;font-size:13px}
+  table.kv td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.kv td:first-child{color:var(--muted);white-space:nowrap;width:1%;font-family:ui-monospace,monospace;font-size:12px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--card)}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .ic-wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .ic-svg{flex:0 0 auto}
+  .ic-side{flex:1;min-width:200px}
+  .ic-legend{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+  /* editable initial-state canvas */
+  #ic-canvas .ic-cell{cursor:grab}
+  #ic-canvas .ic-cell:hover{stroke:var(--fg);stroke-width:1.3}
+  .ic-tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+  .ic-tools-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
+  .ic-sw{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:7px;
+    padding:3px 8px;background:var(--bg);color:var(--fg);cursor:pointer}
+  .ic-sw .dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .ic-sw.sel{border-color:var(--accent);background:var(--accentbg);font-weight:600}
+  .ic-sw.ic-erase.sel{border-color:var(--err);background:color-mix(in srgb,var(--err) 10%,transparent)}
+  .ic-edithint{font-size:11.5px;margin-bottom:8px;line-height:1.4}
+  .info{font-size:12px;color:var(--muted);background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+  .about-prov{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);white-space:pre-wrap;max-height:120px;overflow:auto;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .parse-err{color:var(--err);font-size:13px;padding:10px 12px;border:1px solid var(--err);border-radius:8px;background:color-mix(in srgb,var(--err) 8%,transparent)}
+  .eq{font-family:ui-monospace,monospace;font-size:12px;background:var(--code);padding:2px 6px;border-radius:4px}
+  /* inline editable value inputs */
+  .ein{padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);
+       font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px}
+  .ein:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}
+  .edit-note{font-size:11px;color:var(--muted);margin:2px 0 10px}
+  /* add / delete tooling */
+  .erow{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .erow-lbl{font-family:ui-monospace,monospace;font-size:12.5px;min-width:70px;color:var(--muted)}
+  .fblock{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+  .fblock:first-child{border-top:0;margin-top:0}
+  .xbtn{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;
+        width:24px;height:24px;line-height:1;cursor:pointer;font-size:12px;flex:0 0 auto}
+  .xbtn:hover{border-color:var(--err);color:var(--err)}
+  .addbtn{margin-top:10px;border:1px dashed var(--line);background:transparent;color:var(--accent);
+          border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .addbtn:hover{border-color:var(--accent);background:var(--accentbg)}
+  /* actors panel */
+  .ac-count{color:var(--muted);font-weight:400;font-size:13px;margin-left:4px}
+  .ac-empty{color:var(--muted);font-size:13px;padding:8px 2px}
+  .actor-card{border:1px solid var(--line);border-radius:8px;margin-top:6px;background:var(--bg)}
+  .actor-card .ac-head{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;user-select:none}
+  .actor-card .ac-head:hover{background:var(--card)}
+  .actor-card.open .ac-head{border-bottom:1px solid var(--line)}
+  .ac-chev{color:var(--muted);font-size:11px;width:12px;flex:none;text-align:center}
+  .ac-name{font-weight:700}
+  .ac-summary{font-size:12px;color:var(--muted)}
+  .ac-head .ac-rm{margin-left:auto}
+  .actor-card .ac-body{padding:8px 10px 10px}
+  .actor-card .ac-sub{font-size:12px;color:var(--muted)}
+  .actor-card ul.ac-caps{margin:6px 0 0;padding-left:18px;font-size:12.5px;font-family:ui-monospace,monospace}
+  .ac-caps li{margin:2px 0}
+  .ac-caps .cap-verb{color:var(--rulec);font-weight:600}
+  .ac-nocap{list-style:none;color:var(--muted)}
+  .ac-addcap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+  .ac-addlbl{font-weight:600;font-size:12px}
+  /* editable actor properties */
+  .ac-props{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+  .ac-field{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+  .ac-field:not(.ac-field-sm){flex:1;min-width:140px}
+  .ac-field input{font-weight:400;width:100%}
+  .ac-field-sm input{width:90px}
+  .ac-check{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+  .ac-adh{margin-bottom:10px}
+  .ac-fieldlbl{font-size:12px;font-weight:600;margin-bottom:5px}
+  .ac-adh-rows{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .ac-adh-row{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;padding:3px 3px 3px 8px;background:var(--bg)}
+  .ac-adh-k{font-size:12px}
+  .ac-adh-row input{width:60px}
+  .ac-adh-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .ac-diag{font-size:12px;margin:2px 0}
+  .ac-diag.error{color:var(--err)} .ac-diag.warning{color:#b7791f} .ac-diag.info{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="studio-head">
+    <h1>Blueprint Studio</h1>
+    <button type="button" class="btn-mini" id="open-tab" title="Open this Studio in its own browser tab">Open in new tab &#8599;</button>
+  </div>
+  <p class="sub">A backend-neutral blueprint — its initial conditions and model components, laid out to read and poke at. Pick a mechanics engine and run it; results land in the Simulations DB.</p>
+
+  <div class="card">
+    <label for="tpl">Start from</label>
+    <select id="tpl">
+      <option value="default">Sego 2022 flu-lung (committed, editable)</option>
+      <option value="large">Sego 2022 flu-lung — LARGE (~2.4x tissue, editable)</option>
+      <option value="simple">Minimal sheet (editable)</option>
+      <option value="mixed">Mixed population + adhesion (editable)</option>
+      <option value="infection">Infection field + rule (editable)</option>
+      <option value="mibitof_patch">MIBI-TOF colon — real imaging patch (~120 cells)</option>
+      <option value="mibitof">MIBI-TOF colon — full FOV (~1016 cells, heavy)</option>
+    </select>
+    <p class="hint" id="tplhint"></p>
+  </div>
+
+  <!-- ACTORS PANEL (actor-centric authoring; Compile writes the blueprint YAML below) -->
+  <div class="card" id="actors-panel">
+    <strong>Actors</strong><span id="actor-count" class="ac-count"></span>
+    <span class="hint">Each cell type is an actor. Click one to edit its capabilities, then <strong>Compile</strong> to write the blueprint below.</span>
+    <div style="margin-top:8px">
+      <select id="actor-pick"></select>
+      <button class="addbtn" id="actor-add" style="margin-top:0">+ Add</button>
+      <button class="addbtn" id="actor-compile" style="margin-top:0">Compile &#8595;</button>
+    </div>
+    <div id="actor-cards"></div>
+    <div id="actor-diags"></div>
+  </div>
+
+  <!-- ABOUT (always visible, above the view toggle) -->
+  <div class="tabs">
+    <button class="tab sel" data-v="structured">Structured view</button>
+    <button class="tab" data-v="yaml">Raw YAML</button>
+  </div>
+
+  <!-- STRUCTURED VIEW -->
+  <div id="view-structured">
+    <div id="parse-err" class="parse-err" style="display:none"></div>
+
+    <div class="card">
+      <label>Initial conditions <span class="muted" style="font-weight:400">— the starting layout the simulation begins from</span></label>
+      <div class="ic-wrap">
+        <div class="ic-svg" id="ic-svg"></div>
+        <div class="ic-side">
+          <div class="ic-edit" id="ic-edit"></div>
+          <div class="ic-legend" id="ic-legend"></div>
+          <div id="ic-desc" class="comp-what" style="padding:0"></div>
+          <div class="info" id="ic-info"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Model components <span class="muted" style="font-weight:400">— what the blueprint computes each step</span></label>
+      <div id="components"></div>
+    </div>
+  </div>
+
+  <!-- RAW YAML VIEW -->
+  <div id="view-yaml" style="display:none">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <label for="bp" style="margin:0">Blueprint (YAML)</label>
+        <div style="display:flex;gap:8px">
+          <button class="btn-mini" id="copy">Copy spec</button>
+          <button class="btn-mini" id="download">Download .yaml</button>
+        </div>
+      </div>
+      <textarea id="bp" spellcheck="false" style="margin-top:8px"></textarea>
+      <p class="hint">Edit freely — the Structured view updates as you type. Backend/run parameters (<code>tension_scale</code>, <code>rules_seed</code>) are not part of the canonical blueprint — set the engine below.</p>
+    </div>
+  </div>
+
+  <!-- RUN -->
+  <div class="card">
+    <label>Mechanics engine</label>
+    <div class="engines">
+      <div class="engine" data-e="cpm" id="eng-cpm">CPM<small>Cellular Potts (voxel)</small></div>
+      <div class="engine" data-e="vertex" id="eng-vertex">Vertex<small>tyssue (polygon)</small></div>
+      <div class="engine" data-e="munk" id="eng-munk">Center-based<small>pymunk (disc)</small></div>
+      <div class="engine sel" data-e="tri" id="eng-tri">Tri-coupled<small>one coupled composite: shape·position·area</small></div>
+      <div class="engine" data-e="divergence" id="eng-divergence">Divergence<small>3×2 gif: each paradigm alone vs coupled</small></div>
+    </div>
+    <p class="hint">Select one or more — each runs on the same blueprint. Stand-alone modules are independent; Tri-coupled runs all three coupled, and Tri-coupled + the Particle subcellular layer runs Smoldyn confined inside the consensus tissue.</p>
+
+    <label style="margin-top:18px">Subcellular layer</label>
+    <div class="engines" id="subcells">
+      <div class="subtile sel" data-s="">None<small>mechanics + fields + rules only</small></div>
+      <div class="subtile" data-s="ode">ODE<small>per-cell metabolism · tellurium</small></div>
+      <div class="subtile" data-s="boolean">Boolean<small>gene network · MaBoSS</small></div>
+      <div class="subtile" data-s="particle">Particle<small>stochastic reactions · Smoldyn</small></div>
+    </div>
+    <p class="hint" id="subcell-hint">A per-cell intracellular model runs inside every <span id="subcell-type">epithelial</span> cell on the same blueprint, coupled to a field and feeding back on the cell (growth / division).</p>
+
+    <label for="steps" style="margin-top:18px">Steps</label>
+    <input type="number" id="steps" value="60" min="1" max="2000" step="1" style="max-width:180px">
+    <p class="hint">Coupled steps (MCS). Keep modest for an interactive run.</p>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="run" id="run">Run ▸</button>
+      <button type="button" class="btn-mini" id="spec-current-btn" onclick="_specCurrent(this)" title="Build the process-bigraph document for the current engine(s) + edited blueprint — the exact spec a run executes, without running it">⬓ Process-bigraph spec</button>
+    </div>
+    <div id="spec-current-out"></div>
+
+    <div id="nobackend" style="display:none;margin-top:12px;padding:12px 14px;border-radius:9px;border:1px solid var(--line);background:var(--code);font-size:13px">
+      📄 <b>Read-only view.</b> This is the published static snapshot — there is no live server to run on.
+      To run a simulation, open this workspace's <b>live</b> workbench
+      (<code>vivarium-workbench serve</code>) → Explore → Blueprint Studio.
+    </div>
+    <div id="status"></div>
+    <div id="saved-runs"></div>
+  </div>
+</div>
+
+<script>
+const COMPOSITE = "viva_multicell_blueprint.composites.pipeline.blueprint_pipeline";
+const TRI_COMPOSITE = "viva_multicell_blueprint.composites.tri_coupled.tri_coupled";
+const DIV_COMPOSITE = "viva_multicell_blueprint.composites.divergence_compare.divergence_compare";
+const PCONS_COMPOSITE = "viva_multicell_blueprint.composites.particle_consensus.particle_consensus";
+// Served as a first-class vivarium-workbench plugin at
+// <base>/plugins/blueprint-studio/blueprint_studio.html. Derive the (optional
+// reverse-proxy) base-path prefix from our own URL, then:
+//   API        — the workbench CORE api (generic reads: /simulations, /composite-run/..., /analysis-viewers)
+//   PLUGIN_API — this plugin's capability-gated api (the run route)
+const _bpm = location.pathname.match(/^(.*)\/plugins\/blueprint-studio\/[^/]*$/);
+const BASE = _bpm ? _bpm[1] : location.pathname.replace(/\/[^/]*$/, "");
+const API = BASE + "/api";
+const PLUGIN_API = BASE + "/api/plugins/blueprint-studio";
+const SPA = API.replace(/\/api$/, "");
+const TEMPLATES = {
+  mibitof_patch: {readonly:false, fetch:"mibitof_colon_patch.yaml",
+    hint:"Initialized from REAL MIBI-TOF spatial-omics imaging: the densest 64×64 crop of a human colon-carcinoma field of view (squidpy's mibitof; same modality as HuBMAP CODEX) — cells seeded at their imaged positions, sizes, and named types. Mechanics-only (structural seed) → best viewed with CPM/Tri-coupled. Studio-scale.",
+    yaml:"# loading the MIBI-TOF colon patch (real imaging)…\n"},
+  mibitof: {readonly:false, fetch:"mibitof_colon.yaml",
+    hint:"The FULL MIBI-TOF colon-carcinoma field of view (~1016 real cells, 8 cell types) seeded at their imaged positions. Heavy — best with the CPM backend; slow/cluttered for the vertex/munk mechanics. Keep the step count low.",
+    yaml:"# loading the full MIBI-TOF colon FOV (real imaging)…\n"},
+  default: {readonly:false, fetch:"sego_blueprint.yaml",
+    hint:"The committed Sego 2022 flu-lung blueprint (loaded below). Edit and run it, or pick a smaller template.",
+    yaml:"# loading the Sego 2022 blueprint…\n"},
+  large: {readonly:false, fetch:"sego_blueprint_large.yaml",
+    hint:"A biology-preserving ~2.4x scale-up of the Sego 2022 blueprint: 120x120 patch, 15x15 (~225-cell) epithelium, same mechanism. Heavier → slower steps; keep the step count modest. (Also startable directly as the sego_crossparadigm_large composite.)",
+    yaml:"# loading the LARGE Sego 2022 blueprint…\n"},
+  simple: {readonly:false, hint:"A single epithelial type on a small sheet. Static (no fields/rules) → a run has no time-series; see the Composites Explorer for its structure.",
+    yaml:`blueprint_version: "1.0"
+domain: {extent_um: [20, 20], grid_resolution_um: 1, boundary: noflux}
+cell_types:
+  - {name: H, target_size: 25}
+initial_state:
+  kind: blocks
+  block: {type: H, origin: [5, 5], shape: [3, 3], spacing: 5, size: 25}
+`},
+  mixed: {readonly:false, hint:"Two types with differential adhesion (sorting). Mechanics-only → a run has no time-series unless you add fields/rules.",
+    yaml:`blueprint_version: "1.0"
+domain: {extent_um: [30, 30], grid_resolution_um: 1, boundary: noflux}
+cell_types:
+  - {name: A, target_size: 25}
+  - {name: B, target_size: 25}
+adhesion:
+  - {a: A, b: A, strength: 4}
+  - {a: B, b: B, strength: 4}
+  - {a: A, b: B, strength: 12}
+  - {a: A, b: medium, strength: 16}
+  - {a: B, b: medium, strength: 16}
+initial_state:
+  kind: blocks
+  block: {type: A, origin: [6, 6], shape: [3, 2], spacing: 5, size: 25}
+  extra_blocks:
+    - {type: B, origin: [6, 18], shape: [3, 2], spacing: 5, size: 25}
+`},
+  infection: {readonly:false, hint:"Virus field + a field-driven infection transition rule.",
+    yaml:`blueprint_version: "1.0"
+domain: {extent_um: [30, 30], grid_resolution_um: 1, boundary: noflux}
+cell_types:
+  - {name: H, target_size: 25}
+  - {name: I, target_size: 25}
+adhesion:
+  - {a: H, b: H, strength: 5}
+  - {a: H, b: I, strength: 5}
+  - {a: I, b: I, strength: 5}
+  - {a: H, b: medium, strength: 20}
+  - {a: I, b: medium, strength: 20}
+fields:
+  - name: virus
+    D: 0.15
+    decay: 0.01
+    dynamics: {dt: 0.2, substeps: 5}
+    secretion: [{type: I, rate: 0.5}]
+rules:
+  - {type: transition, from: H, to: I, rate_expr: "g_hv * field['virus']"}
+mechanics_mapping: {const: {g_hv: 0.002}}
+initial_state:
+  kind: blocks
+  block: {type: H, origin: [8, 8], shape: [4, 3], spacing: 5, size: 25}
+  infected_seed: {type: I, fraction: 0.1, seed: 0}
+`},
+};
+const $ = s => document.querySelector(s);
+
+// ---- cell-type colours ------------------------------------------------------
+// Mirror viva_multicell_blueprint.viz._common.state_color EXACTLY, so the colours
+// the editor paints cells with correspond to the final GIF renderings (the
+// tri_coupled / particle_consensus panels build their colours the same way):
+// semantic colour for H/I/D/immune, else the colourblind-safe fallback indexed by
+// the type's position in the SORTED list of all types — the same enumerate(sorted)
+// the panels use (_type_colors).
+const STATE_COLORS = {H:"#0072B2", I:"#E69F00", D:"#444444", immune:"#009E73"};
+const FALLBACK = ["#CC6677","#DDCC77","#AA4499","#44AA99","#882255","#88CCEE",
+  "#999933","#332288","#661100","#6699CC","#117733","#999999"];
+function typeColors(types){
+  const sorted = Array.from(new Set((types||[]).map(String))).sort();
+  const idx = {}; sorted.forEach((t,i)=>{ idx[t]=i; });
+  const out={};
+  (types||[]).forEach(t=>{
+    const name=String(t);
+    out[name] = STATE_COLORS[name] || FALLBACK[idx[name] % FALLBACK.length];
+  });
+  return out;
+}
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const escA = s => String(s).replace(/&/g,"&amp;").replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+const fmt = v => (typeof v==="number" ? (Math.abs(v)<1e-3 && v!==0 ? v.toExponential(3) : +v.toFixed(4)) : v);
+const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+
+// ---- inline editing: render editable inputs that patch the YAML in place -----
+// Each input carries a JSON "anchor" describing how to locate its value in the
+// YAML text, so an edit updates ONLY that value and leaves comments/layout intact.
+function ein(value, anchor, kind){
+  const w = kind==="expr" ? "width:100%;min-width:260px" : (kind==="sm" ? "width:72px" : "width:130px");
+  return `<input class="ein" type="text" value="${escA(value)}" data-a='${escA(JSON.stringify(anchor))}' style="${w}" spellcheck="false">`;
+}
+function applyPatch(text, a, nv){
+  try{
+    if(a.t==="kv"){                                   // unique `key: value`
+      const re = new RegExp("(\\b"+escRe(a.key)+"\\s*:\\s*)([^\\n#,}\\]]+)");
+      if(!re.test(text)) return null;
+      return text.replace(re, (m,p1)=> p1 + nv);
+    }
+    if(a.t==="scoped"){                               // key within a named block/row
+      const re = new RegExp("((?:name|a|b):\\s*"+escRe(a.scope)+"\\b[\\s\\S]*?\\b"+escRe(a.key)+":\\s*)([^\\n#,}\\]]+)");
+      if(!re.test(text)) return null;
+      return text.replace(re, (m,p1)=> p1 + nv);
+    }
+    if(a.t==="adhesion"){                             // strength of an a↔b row (flow or block)
+      const re = new RegExp("(\\ba:\\s*"+escRe(a.a)+"\\b[\\s\\S]{0,80}?\\bb:\\s*"+escRe(a.b)+"\\b[\\s\\S]{0,80}?\\bstrength:\\s*)([^\\n#,}\\]]+)");
+      if(!re.test(text)) return null;
+      return text.replace(re, (m,p1)=> p1 + nv);
+    }
+    if(a.t==="arr"){                                  // a `key: [ ... ]` flow array
+      const re = new RegExp("(\\b"+escRe(a.key)+"\\s*:\\s*)(\\[[^\\]]*\\])");
+      if(!re.test(text)) return null;
+      return text.replace(re, (m,p1)=> p1 + nv);
+    }
+    if(a.t==="expr"){                                 // replace the exact old string
+      if(text.indexOf(a.old)<0) return null;
+      return text.replace(a.old, nv);
+    }
+  }catch(e){}
+  return null;
+}
+// Delete the YAML list item (bullet `- …` + its continuation lines) containing `needle`.
+function deleteItemContaining(text, needle){
+  const lines = text.split("\n");
+  const L = lines.findIndex(ln => ln.indexOf(needle)>=0);
+  if(L<0) return null;
+  let start=-1, indent=0;
+  for(let i=L;i>=0;i--){ const m=lines[i].match(/^(\s*)-\s/); if(m){ start=i; indent=m[1].length; break; } }
+  if(start<0) return null;
+  let end=lines.length;
+  for(let i=start+1;i<lines.length;i++){
+    const ind = lines[i].search(/\S/);
+    if(ind<0) continue;                                  // blank
+    if(/^\s*-\s/.test(lines[i]) && ind===indent){ end=i; break; }   // next sibling item
+    if(ind<indent){ end=i; break; }                      // dedent to a new key
+  }
+  lines.splice(start, end-start);
+  return lines.join("\n");
+}
+// Append a new item under a top-level list key (`rules:`/`fields:`/…), after the
+// last existing item. Creates the key if absent.
+function addListItem(text, key, itemLines){
+  const lines = text.split("\n");
+  const ri = lines.findIndex(ln=> new RegExp("^"+key+"\\s*:").test(ln));
+  if(ri<0) return text.replace(/\s*$/,"") + "\n"+key+":\n"+itemLines.join("\n")+"\n";
+  let insertAt=ri+1, indent=null;
+  for(let i=ri+1;i<lines.length;i++){
+    const ind = lines[i].search(/\S/);
+    if(ind<0){ insertAt=i+1; continue; }
+    if(/^\s*-\s/.test(lines[i])){ indent=ind; insertAt=i+1; }
+    else if(indent!=null && ind>indent){ insertAt=i+1; }
+    else { break; }
+  }
+  const pad = indent!=null ? " ".repeat(indent) : "  ";
+  lines.splice(insertAt, 0, ...itemLines.map(l=> pad+l));
+  return lines.join("\n");
+}
+
+// ---- blueprint parsing ------------------------------------------------------
+function parseBlueprint(text){
+  // Strip backend/run keys that aren't canonical; js-yaml handles the rest.
+  return window.jsyaml ? window.jsyaml.load(text) : null;
+}
+function provenanceComment(text){
+  const lines = text.split("\n"); const out=[];
+  for(const ln of lines){ if(/^\s*#/.test(ln)) out.push(ln.replace(/^\s*#\s?/,"")); else if(ln.trim()==="") { if(out.length) break; } else break; }
+  return out.join("\n").trim();
+}
+
+function render(text){
+  let bp;
+  try{ bp = parseBlueprint(text); }
+  catch(e){ $("#parse-err").style.display="block"; $("#parse-err").textContent = "Could not parse the blueprint YAML: "+e.message; return; }
+  $("#parse-err").style.display="none";
+  if(!bp || typeof bp!=="object"){ return; }
+  renderInitial(bp);
+  renderComponents(bp);
+  const stn=$("#subcell-type"); if(stn) stn.textContent = subcellTargetType(bp);
+}
+
+// ---- initial conditions: SVG preview computed from the blueprint ------------
+function cellsFromInitial(bp){
+  const is = bp.initial_state||{}; const cells=[];
+  // Explicit per-cell list takes precedence (matches the backend resolver), so an
+  // edited layout round-trips. Each cell is {id,type,centroid:[x,y],size}.
+  if(is.cells && is.cells.length){
+    return is.cells.map(c=>{ const ct=c.centroid||[c.x,c.y]; return {x:+(ct[0]||0), y:+(ct[1]||0), type:c.type, size:(c.size!=null?+c.size:1.0)}; });
+  }
+  const emit = (blk, type)=>{
+    if(!blk) return;
+    const [ox,oy]=blk.origin||[0,0]; const [nx,ny]=blk.shape||[1,1];
+    const sp = blk.spacing || 5;
+    // Carry the block's target cell size — the vertex sheet tiles each cell at
+    // this area, so losing it (→ size 1) collapses the mesh to slivers.
+    const sz = (blk.size!=null) ? +blk.size : 1.0;
+    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) cells.push({x:ox+i*sp, y:oy+j*sp, type: blk.type||type, size: sz});
+  };
+  emit(is.block);
+  (is.extra_blocks||[]).forEach(b=>emit(b));
+  // infected_seed: flip a fraction of the main-block cells to the seed type.
+  const seed = is.infected_seed;
+  if(seed && seed.fraction){
+    const main = cells.filter(c=>c.type===(is.block&&is.block.type));
+    const n = Math.round(main.length*seed.fraction);
+    for(let k=0;k<n && k<main.length;k++) main[k].type = seed.type;
+  }
+  return cells;
+}
+// The live editable initial-state model + the blueprint's original parametric
+// block text (so Reset can revert after edits materialize to an explicit list).
+let ICSTATE = null;
+let TEMPLATE_IS_BLOCK = null;
+let NOMINAL_SPACING = null;   // characteristic spacing of the pristine layout (drives the min-gap guard)
+let NOMINAL_SIZE = null;      // characteristic cell target size of the pristine layout (new cells inherit it)
+
+// Median nearest-neighbour distance — the layout's natural cell spacing.
+function _medianNN(cells){
+  if(!cells || cells.length<2) return null;
+  const d=[];
+  for(let i=0;i<cells.length;i++){
+    let m=Infinity;
+    for(let j=0;j<cells.length;j++){ if(i===j) continue;
+      const r=Math.hypot(cells[i].x-cells[j].x, cells[i].y-cells[j].y); if(r<m) m=r; }
+    if(isFinite(m)) d.push(m);
+  }
+  d.sort((a,b)=>a-b);
+  return d.length ? d[Math.floor(d.length/2)] : null;
+}
+// Push (x,y) out until it clears every cell (except `except`) by the min gap — so a
+// new/moved cell never crowds the vertex (tyssue) mesh into slivers.
+function _resolve(x, y, except){
+  const g=ICSTATE.minGap, cells=ICSTATE.cells;
+  for(let it=0; it<10; it++){
+    let near=-1, nd=Infinity;
+    for(let i=0;i<cells.length;i++){ if(i===except) continue;
+      const r=Math.hypot(cells[i].x-x, cells[i].y-y); if(r<nd){ nd=r; near=i; } }
+    if(near<0 || nd>=g) break;
+    let dx=x-cells[near].x, dy=y-cells[near].y, r=Math.hypot(dx,dy);
+    if(r<1e-6){ dx=Math.cos(it); dy=Math.sin(it); r=1; }     // coincident → pick a direction
+    x=cells[near].x + dx/r*g; y=cells[near].y + dy/r*g;
+    x=Math.max(0,Math.min(ICSTATE.W,x)); y=Math.max(0,Math.min(ICSTATE.H,y));
+  }
+  return [x,y];
+}
+// Relax a crowded layout: iterative pairwise repulsion up to the min gap.
+function icTidy(){
+  const g=ICSTATE.minGap, cells=ICSTATE.cells;
+  for(let it=0; it<80; it++){
+    let moved=false;
+    for(let i=0;i<cells.length;i++) for(let j=i+1;j<cells.length;j++){
+      let dx=cells[j].x-cells[i].x, dy=cells[j].y-cells[i].y, r=Math.hypot(dx,dy);
+      if(r<g){
+        if(r<1e-6){ dx=Math.cos(i+j); dy=Math.sin(i+j); r=1; }
+        const push=(g-r)/2+1e-3, ux=dx/r, uy=dy/r;
+        cells[i].x-=ux*push; cells[i].y-=uy*push; cells[j].x+=ux*push; cells[j].y+=uy*push; moved=true;
+      }
+    }
+    cells.forEach(c=>{ c.x=Math.max(0,Math.min(ICSTATE.W,c.x)); c.y=Math.max(0,Math.min(ICSTATE.H,c.y)); });
+    if(!moved) break;
+  }
+  icCommit();
+}
+
+function renderInitial(bp){
+  const d = bp.domain||{}; const ext = d.extent_um||[50,50];
+  const W=+ext[0], H=+ext[1];
+  const cells = cellsFromInitial(bp).map(c=>({x:+c.x, y:+c.y, type:c.type, size:(c.size!=null?+c.size:1.0)}));
+  const declared = (bp.cell_types||[]).map(t=>t.name);
+  const allTypes = declared.concat(cells.map(c=>c.type)).filter((v,i,a)=>a.indexOf(v)===i);
+  const colors = typeColors(allTypes);
+  const S=320, pad=8, sc=(S-2*pad)/Math.max(W,H);
+  const r = Math.max(3, Math.min(10, (cells.length>1 ? (sc*(minSpacing(cells)||5)*0.42) : 8)));
+  const isExplicit = !!(bp.initial_state && bp.initial_state.cells && bp.initial_state.cells.length);
+  // Stash the parametric original (for Reset) + its natural spacing (for the guard),
+  // captured while the layout is still pristine so crowding can't shrink the gap.
+  const _sizes = cells.map(c=>c.size).filter(s=>s!=null).sort((a,b)=>a-b);
+  const _medSize = _sizes.length ? _sizes[Math.floor(_sizes.length/2)] : null;
+  if(!isExplicit){
+    const blk = extractTopBlock($("#bp").value, "initial_state"); if(blk) TEMPLATE_IS_BLOCK = blk;
+    const nn = _medianNN(cells); if(nn) NOMINAL_SPACING = nn;
+    if(_medSize) NOMINAL_SIZE = _medSize;
+  }
+  // Keep new/moved cells at ~0.8× the layout's native spacing so the vertex mesh
+  // stays well-conditioned (crowded centroids → sliver polygons).
+  const minGap = (NOMINAL_SPACING || _medianNN(cells) || Math.max(3, Math.min(W,H)/12)) * 0.8;
+  // New cells inherit the layout's target cell size (the vertex tiles at this area).
+  const cellSize = _medSize || NOMINAL_SIZE || 1.0;
+  const prevActive = ICSTATE && ICSTATE.active, prevTool = ICSTATE && ICSTATE.tool;
+  ICSTATE = {cells, types:allTypes, colors, W, H, S, pad, sc, r, isExplicit, minGap, cellSize,
+             active:(prevActive && allTypes.includes(prevActive))?prevActive:(allTypes[0]||"H"),
+             tool:(prevTool==="erase")?"erase":"paint"};
+  icDraw(); icPalette(); icMeta();
+}
+
+function icDraw(){
+  const {cells,colors,S,pad,sc,r}=ICSTATE;
+  let svg = `<svg id="ic-canvas" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" style="touch-action:none;cursor:crosshair" role="img" aria-label="editable initial cell layout">`;
+  svg += `<rect id="ic-bg" x="${pad}" y="${pad}" width="${S-2*pad}" height="${S-2*pad}" fill="var(--bg)" stroke="var(--line)"/>`;
+  // y flips so origin is bottom-left (matches the sim's coordinate sense)
+  cells.forEach((c,i)=>{
+    const cx = pad + c.x*sc, cy = S - pad - c.y*sc;
+    svg += `<circle class="ic-cell" data-i="${i}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${colors[c.type]||"#999"}" fill-opacity="0.9" stroke="rgba(0,0,0,.3)" stroke-width="0.6"/>`;
+  });
+  svg += `</svg>`;
+  $("#ic-svg").innerHTML = svg;
+  icWire();
+}
+
+function icWire(){
+  const svg = $("#ic-canvas"); if(!svg) return;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const toDomain=(ev)=>{
+    const rect=svg.getBoundingClientRect();
+    const sx=(ev.clientX-rect.left)*(ICSTATE.S/rect.width);
+    const sy=(ev.clientY-rect.top)*(ICSTATE.S/rect.height);
+    return {x:clamp((sx-ICSTATE.pad)/ICSTATE.sc,0,ICSTATE.W), y:clamp((ICSTATE.S-ICSTATE.pad-sy)/ICSTATE.sc,0,ICSTATE.H)};
+  };
+  let drag=null;
+  svg.addEventListener("pointerdown",(ev)=>{
+    const t=ev.target;
+    if(t.classList && t.classList.contains("ic-cell")){
+      const i=+t.dataset.i;
+      if(ICSTATE.tool==="erase"){ ICSTATE.cells.splice(i,1); icCommit(); return; }
+      drag={i, moved:false, x0:ev.clientX, y0:ev.clientY};
+      try{ svg.setPointerCapture(ev.pointerId); }catch(e){}
+    } else if(ICSTATE.tool!=="erase"){      // click empty → add a cell of the active type
+      const p=toDomain(ev);
+      const [ax,ay]=_resolve(p.x, p.y, -1);   // keep it off its neighbours (vertex-safe)
+      ICSTATE.cells.push({x:ax, y:ay, type:ICSTATE.active, size:ICSTATE.cellSize});
+      icCommit();
+    }
+  });
+  svg.addEventListener("pointermove",(ev)=>{
+    if(!drag) return;
+    if(Math.abs(ev.clientX-drag.x0)+Math.abs(ev.clientY-drag.y0)>2) drag.moved=true;
+    const p=toDomain(ev), c=ICSTATE.cells[drag.i]; if(!c) return;
+    c.x=p.x; c.y=p.y;
+    const circ=svg.querySelector('.ic-cell[data-i="'+drag.i+'"]');
+    if(circ){ circ.setAttribute("cx",(ICSTATE.pad+c.x*ICSTATE.sc).toFixed(1)); circ.setAttribute("cy",(ICSTATE.S-ICSTATE.pad-c.y*ICSTATE.sc).toFixed(1)); }
+  });
+  const end=()=>{ if(!drag) return; const d=drag; drag=null;
+    const c=ICSTATE.cells[d.i];
+    if(!d.moved && ICSTATE.tool==="paint"){ if(c) c.type=ICSTATE.active; }
+    else if(d.moved && c){ const [nx,ny]=_resolve(c.x, c.y, d.i); c.x=nx; c.y=ny; }  // settle clear of neighbours
+    icCommit();
+  };
+  svg.addEventListener("pointerup",end);
+  svg.addEventListener("pointercancel",end);
+}
+
+function icPalette(){
+  const {types,colors,active,tool}=ICSTATE;
+  let h=`<div class="ic-tools"><span class="ic-tools-lbl">Add / paint:</span>`;
+  h+=types.map(t=>`<button type="button" class="ic-sw${(t===active&&tool==='paint')?' sel':''}" data-type="${esc(t)}" title="Click the canvas to add a ${esc(t)} cell; click a cell to repaint it ${esc(t)}"><span class="dot" style="background:${colors[t]||'#999'}"></span>${esc(t)}</button>`).join("");
+  h+=`<button type="button" class="ic-sw ic-erase${tool==='erase'?' sel':''}" data-tool="erase" title="Click a cell to remove it">🗑 Erase</button>`;
+  h+=`<button type="button" class="ic-sw" data-tool="tidy" title="Relax crowded cells to a vertex-safe spacing">✦ Tidy</button>`;
+  h+=`<button type="button" class="ic-sw" data-tool="reset" title="Revert the layout to the blueprint's original initial_state">↺ Reset</button>`;
+  h+=`</div><div class="ic-edithint muted">Click empty to <b>add</b> · <b>drag</b> to move · click a cell to <b>repaint</b> · <b>Erase</b> then click to remove. New/moved cells keep a minimum spacing so the vertex mesh stays valid; <b>Tidy</b> relaxes a crowded layout.</div>`;
+  const host=$("#ic-edit"); host.innerHTML=h;
+  host.querySelectorAll('.ic-sw[data-type]').forEach(b=> b.addEventListener("click", ()=>{ ICSTATE.active=b.dataset.type; ICSTATE.tool="paint"; icPalette(); }));
+  const eb=host.querySelector('[data-tool="erase"]'); if(eb) eb.addEventListener("click", ()=>{ ICSTATE.tool = ICSTATE.tool==="erase"?"paint":"erase"; icPalette(); });
+  const tb=host.querySelector('[data-tool="tidy"]'); if(tb) tb.addEventListener("click", icTidy);
+  const rb=host.querySelector('[data-tool="reset"]'); if(rb) rb.addEventListener("click", icReset);
+}
+
+function icMeta(){
+  const {cells,colors,W,H,isExplicit}=ICSTATE;
+  const counts={}; cells.forEach(c=>counts[c.type]=(counts[c.type]||0)+1);
+  $("#ic-legend").innerHTML = Object.keys(counts).map(t=>
+    `<span class="chip"><span class="dot" style="background:${colors[t]||"#999"}"></span>${esc(t)} <span class="muted">· ${counts[t]}</span></span>`).join("");
+  $("#ic-desc").innerHTML = `<b>${cells.length}</b> cell${cells.length===1?"":"s"} on a ${esc(W+"×"+H)} µm patch — edit directly on the canvas.`;
+  $("#ic-info").innerHTML = isExplicit
+    ? "Edited layout — written to <code>initial_state.cells</code> in the YAML; the exact starting state every engine is handed when you Run."
+    : "Computed from <code>domain</code> + <code>initial_state</code> in your browser. Edit it (add / move / remove cells) and it is written to <code>initial_state.cells</code> — the same start state every engine runs.";
+}
+
+function icCommit(){
+  ICSTATE.isExplicit = true;
+  icWriteYaml();                 // persist to the #bp YAML (what Run posts) — setting .value doesn't re-fire input
+  icDraw(); icPalette(); icMeta();
+}
+
+function icSerializeCells(cells){
+  const rnd=(v)=>{ const n=Math.round(v*100)/100; return String(n); };
+  const rows = cells.map((c,i)=>`    - {id: ${i+1}, type: ${c.type}, centroid: [${rnd(c.x)}, ${rnd(c.y)}], size: ${c.size!=null?c.size:1.0}}`);
+  return "initial_state:\n  cells:\n" + rows.join("\n") + "\n";
+}
+function icWriteYaml(){ $("#bp").value = replaceTopBlock($("#bp").value, "initial_state", icSerializeCells(ICSTATE.cells)); }
+function icReset(){
+  if(!TEMPLATE_IS_BLOCK) return;
+  $("#bp").value = replaceTopBlock($("#bp").value, "initial_state", TEMPLATE_IS_BLOCK);
+  render($("#bp").value);
+}
+
+// Replace / extract a top-level YAML block (``key:`` + its indented body), leaving
+// everything else — and its comments — untouched.
+function extractTopBlock(text, key){
+  const lines=text.split("\n"); const re=new RegExp("^"+key+":"); const out=[];
+  for(let i=0;i<lines.length;i++){
+    if(re.test(lines[i])){
+      out.push(lines[i]); i++;
+      while(i<lines.length && (lines[i]==="" || /^\s/.test(lines[i]))){ out.push(lines[i]); i++; }
+      while(out.length && out[out.length-1]==="") out.pop();
+      return out.join("\n")+"\n";
+    }
+  }
+  return null;
+}
+function replaceTopBlock(text, key, newBlock){
+  const lines=text.split("\n"); const re=new RegExp("^"+key+":"); const out=[]; let i=0, done=false;
+  while(i<lines.length){
+    if(!done && re.test(lines[i])){
+      i++;                                               // skip the key line
+      while(i<lines.length && (lines[i]==="" || /^\s/.test(lines[i]))) i++;   // skip its body
+      out.push(...newBlock.replace(/\n+$/,"").split("\n"));
+      done=true;
+    } else { out.push(lines[i]); i++; }
+  }
+  if(!done){ if(out.length && out[out.length-1].trim()!=="") out.push(""); out.push(...newBlock.replace(/\n+$/,"").split("\n")); }
+  return out.join("\n");
+}
+function minSpacing(cells){ return cells.reduce((m,c)=>c.spacing?Math.min(m,c.spacing):m, 5); }
+
+// ---- model components --------------------------------------------------------
+function comp(k, tag, title, what, countTxt, bodyHtml, open){
+  return `<details class="comp" data-k="${k}"${open?" open":""}>`
+    + `<summary><span class="comp-title">${esc(title)}</span><span class="comp-tag">${esc(tag)}</span>`
+    + (countTxt?`<span class="comp-count">${esc(countTxt)}</span>`:"") + `</summary>`
+    + (what?`<div class="comp-what">${what}</div>`:"")
+    + (bodyHtml?`<div class="comp-body">${bodyHtml}</div>`:"")
+    + `</details>`;
+}
+function kvTable(rows){ return `<table class="kv">`+rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")+`</table>`; }
+
+function renderComponents(bp){
+  const out=[]; const types=(bp.cell_types||[]); const colors=typeColors(types.map(t=>t.name));
+  // Cell types & adhesion
+  if(types.length){
+    const chips = types.map(t=>`<span class="chip"><span class="dot" style="background:${colors[t.name]||"#999"}"></span><code>${esc(t.name)}</code> <span class="muted">· target</span> ${ein(t.target_size??"", {t:"scoped",scope:t.name,key:"target_size"}, "sm")}</span>`).join("");
+    let adh="";
+    if((bp.adhesion||[]).length){
+      adh = `<div style="margin-top:10px"><div class="comp-tag">adhesion (contact energies)</div>`
+        + kvTable(bp.adhesion.map(a=>[`${a.a} ↔ ${a.b}`, `strength ${ein(a.strength??"", {t:"adhesion", a:a.a, b:a.b}, "sm")}`])) + `</div>`;
+    }
+    out.push(comp("cells","cell types","Cell types & adhesion",
+      "The agents on the sheet and how strongly each pair sticks. Adhesion drives sorting and tissue shape — identical on every engine.",
+      `${types.length} type${types.length===1?"":"s"}`, chips+adh));
+  }
+  // Fields
+  if((bp.fields||[]).length){
+    const body = bp.fields.map(f=>{
+      const sec = (f.secretion||[]).map(s=>`<code>${esc(s.type)}</code>@${esc(fmt(s.rate))}`).join(", ")||"—";
+      const upt = (f.uptake||[]).map(s=>`<code>${esc(s.type)}</code>@${esc(fmt(s.rate))}`).join(", ")||"—";
+      return `<div class="fblock"><div class="erow"><b>${esc(f.name)}</b>`
+        + `<button class="xbtn" data-del='${escA(JSON.stringify("name: "+f.name))}' title="Delete field ${esc(f.name)}">✕</button></div>`+kvTable([
+        ["D (diffusion)", ein(f.D, {t:"scoped",scope:f.name,key:"D"})], ["decay", ein(f.decay, {t:"scoped",scope:f.name,key:"decay"})],
+        ["secreted by", sec], ["taken up by", upt],
+        ["dynamics", f.dynamics?`dt ${esc(fmt(f.dynamics.dt))}, ${esc(String(f.dynamics.substeps))} substeps`:"—"],
+      ])+`</div>`;
+    }).join("") + `<button class="addbtn" data-add="field">+ add field</button>`;
+    out.push(comp("fields","reaction–diffusion","Fields",
+      "Chemical fields on the shared grid — they diffuse, decay, are secreted/taken up by cells, and feed the rules below. Edit, add, or delete them.",
+      `${bp.fields.length}: ${bp.fields.map(f=>f.name).join(", ")}`, body));
+  }
+  // Rules
+  if((bp.rules||[]).length){
+    const rows = bp.rules.map(r=>{
+      const lbl = r.type==="transition" ? `${r.from} → ${r.to}` : (r.type==="kill" ? `kill ${r.target||r.to||""}` : (r.kind||r.type||"rule"));
+      const expr = r.rate_expr||r.rate||"";
+      const needle = expr || ("from: "+(r.from||""));
+      return `<div class="erow"><span class="erow-lbl">${esc(lbl)}</span>`
+        + ein(expr, {t:"expr", old:expr}, "expr")
+        + `<button class="xbtn" data-del='${escA(JSON.stringify(needle))}' title="Delete this rule">✕</button></div>`;
+    }).join("");
+    const body = rows + `<button class="addbtn" data-add="rule">+ add rule</button>`;
+    out.push(comp("rules","cell-state rules","Rules",
+      "Per-cell state changes — transitions (H→I), killing, recovery — each fired at a rate given by an <b>expression</b> over fields and neighbours. These rate expressions ARE the cell-state equations — edit, add, or delete them.",
+      `${bp.rules.length} rule${bp.rules.length===1?"":"s"}`, body));
+  }
+  // Systemic ODE
+  if(bp.systemic_ode){
+    const ode=bp.systemic_ode; const cp=ode.coupling||{}; const pr=ode.params||{};
+    const rows=[["model_ref", `<code>${esc(ode.model_ref||"—")}</code>`]];
+    Object.entries(cp).forEach(([k,v])=> rows.push(["coupling."+k, typeof v==="number"?ein(v,{t:"kv",key:k}):esc(String(v))]));
+    Object.entries(pr.hill_exponents||{}).forEach(([k,v])=> rows.push(["hill."+k, ein(v,{t:"kv",key:k})]));
+    const states=(pr.spatialized_states||[]).concat(pr.integrated_states||[]);
+    const chips = states.length?`<div class="comp-tag" style="margin-top:10px">states · ${states.length}</div><div style="margin-top:4px">${states.slice(0,28).map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>`:"";
+    const note = `<div class="info" style="margin-top:8px">The full ODE system is the referenced <code>${esc(ode.model_ref||"model")}</code> model (Antimony/CVODE) — its equations live in that model, not inline. The knobs above are how it couples into the tissue; to change the <b>cell-state</b> equations, edit the Rules' <code>rate_expr</code>s above.</div>`;
+    out.push(comp("ode","systemic ODE","Systemic ODE",
+      "A well-mixed compartment model running alongside the tissue (a Price-2015 immune ODE) — its state modulates recruitment and rates.",
+      ode.model_ref?("ref: "+ode.model_ref):"", kvTable(rows)+chips+note));
+  }
+  // Immune
+  if(bp.immune){
+    const im=bp.immune; const t=im.types||im.cell_types||[];
+    out.push(comp("immune","recruitment","Immune recruitment",
+      "Immune cells (NK, CD8, macrophage…) are recruited onto the patch over time and act through the rules — killing infected cells.",
+      Array.isArray(t)?`${t.length} type(s)`:"", kvTable(Object.entries(im).filter(([k])=>k!=="types").map(([k,v])=>[k, typeof v==="object"?esc(JSON.stringify(v)):fmt(v)]))));
+  }
+  // Mechanics mapping
+  const mm = bp.mechanics_mapping || (bp.const?{const:bp.const}:null);
+  if(mm){
+    const c = mm.const||{};
+    out.push(comp("mech","constants","Mechanics mapping & constants",
+      "The named constants the rule expressions reference (rate coefficients, thresholds). These are the knobs the biology is written in — editable.",
+      `${Object.keys(c).length} constant(s)`, kvTable(Object.entries(c).map(([k,v])=>[k, ein(v,{t:"kv",key:k})]))));
+  }
+  // Domain (always, last)
+  const d=bp.domain||{};
+  out.push(comp("domain","grid","Domain",
+    "The simulation patch every component shares — editable.", "",
+    kvTable([
+      ["extent_um", ein(JSON.stringify(d.extent_um||[]), {t:"arr", key:"extent_um"}, "expr")],
+      ["grid_resolution_um", ein(d.grid_resolution_um??1, {t:"kv", key:"grid_resolution_um"}, "sm")],
+      ["boundary", ein(d.boundary||"noflux", {t:"kv", key:"boundary"})],
+    ])));
+  $("#components").innerHTML = out.join("") || "<div class='muted'>No components parsed.</div>";
+}
+
+// ---- view toggle ------------------------------------------------------------
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("sel"));
+  t.classList.add("sel");
+  const v=t.dataset.v;
+  $("#view-structured").style.display = v==="structured"?"":"none";
+  $("#view-yaml").style.display = v==="yaml"?"":"none";
+  if(v==="structured") render($("#bp").value);
+}));
+
+// ---- templates --------------------------------------------------------------
+async function applyTemplate(){
+  const t = TEMPLATES[$("#tpl").value];
+  $("#bp").value = t.yaml;
+  $("#bp").readOnly = false;   // every draft model is editable — nothing is read-only
+  $("#tplhint").textContent = t.hint;
+  if(t.fetch){
+    try{ const r = await fetch(t.fetch);
+         if(r.ok) $("#bp").value = await r.text();
+         else $("#bp").value = "# could not load "+t.fetch+" (HTTP "+r.status+")\n"; }
+    catch(e){ $("#bp").value = "# could not load "+t.fetch+" ("+e+")\n"; }
+  }
+  render($("#bp").value);
+  await actorLift();            // prefill the Actors panel from this blueprint's roster
+}
+$("#tpl").addEventListener("change", applyTemplate);
+// Defined with the other actor helpers below (hoisted); runs on each blueprint load.
+
+// re-render structured view as the YAML is edited (debounced)
+let _t=null;
+$("#bp").addEventListener("input", ()=>{ clearTimeout(_t); _t=setTimeout(()=>render($("#bp").value), 300); });
+
+// inline editing: a change in a structured value patches the YAML in place.
+$("#components").addEventListener("change", (e)=>{
+  const inp = e.target.closest(".ein"); if(!inp) return;
+  let a; try{ a=JSON.parse(inp.dataset.a); }catch(err){ return; }
+  const patched = applyPatch($("#bp").value, a, inp.value.trim());
+  if(patched==null){ inp.style.borderColor="var(--err)"; inp.title="Could not locate this value in the YAML — edit it in the Raw YAML view."; return; }
+  rerender(patched);
+});
+function rerender(newText){
+  const openKeys = [...document.querySelectorAll("#components .comp[open]")].map(d=>d.dataset.k);
+  $("#bp").value = newText; render(newText);
+  openKeys.forEach(k=>{ const d=document.querySelector('#components .comp[data-k="'+k+'"]'); if(d) d.open=true; });
+}
+// structural tooling: add / delete rules + fields (text ops, comments preserved).
+$("#components").addEventListener("click",(e)=>{
+  const del = e.target.closest(".xbtn"), add = e.target.closest(".addbtn");
+  if(!del && !add) return;
+  const text = $("#bp").value; let out = null;
+  if(del){ try{ out = deleteItemContaining(text, JSON.parse(del.dataset.del)); }catch(err){} }
+  else {
+    const bp = parseBlueprint(text) || {}; const types = (bp.cell_types||[]).map(t=>t.name);
+    if(add.dataset.add==="rule") out = addListItem(text, "rules", ['- {type: transition, from: '+(types[0]||"H")+', to: '+(types[1]||types[0]||"I")+', rate_expr: "0.0"}']);
+    else if(add.dataset.add==="field") out = addListItem(text, "fields", ["- name: new_field", "  D: 0.1", "  decay: 0.01", "  dynamics: {dt: 0.2, substeps: 5}"]);
+  }
+  if(out!=null) rerender(out);
+});
+// The initial blueprint load runs at the end of the script (after the actor state
+// is declared) so applyTemplate's actorLift() can prefill the Actors panel.
+renderSavedRuns();
+
+(async function checkBackend(){
+  try{ const r = await fetch(`${API}/analysis-viewers`, {method:"GET"}); if(r.ok) return; }catch(e){}
+  $("#nobackend").style.display = "block";
+  const run = $("#run"); run.disabled = true; run.textContent = "Run (live server only)";
+})();
+
+// multi-select: each tile toggles independently; Run launches every selected one.
+document.querySelectorAll(".engine").forEach(el => el.addEventListener("click", () => {
+  el.classList.toggle("sel");
+}));
+// subcellular layer: single-select tiles (one intracellular model at a time), same look as the engine tiles
+document.querySelectorAll("#subcells .subtile").forEach(el => el.addEventListener("click", () => {
+  document.querySelectorAll("#subcells .subtile").forEach(x => x.classList.remove("sel"));
+  el.classList.add("sel");
+}));
+function currentSubcell(){ const s = document.querySelector("#subcells .subtile.sel"); return s ? (s.dataset.s || "") : ""; }
+
+function setStatus(msg, cls){ const s=$("#status"); s.className="show "+(cls||""); s.innerHTML=msg; }
+
+$("#copy").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText($("#bp").value); $("#copy").textContent="Copied ✓";
+       setTimeout(()=>$("#copy").textContent="Copy spec",1200); }
+  catch(e){ $("#copy").textContent="Copy failed"; }
+});
+$("#download").addEventListener("click", () => {
+  const blob = new Blob([$("#bp").value], {type:"text/yaml"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = ($("#tpl").value||"blueprint") + ".yaml";
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+// Per-engine job: stand-alone modules run blueprint_pipeline (backend override +
+// spatial video); "tri" runs the coupled tri_coupled composite, whose output is the
+// 3-paradigm overlay it writes to assets/<overlay_out>.html.
+function jobFor(eng, overridesBase){
+  const sub = currentSubcell();
+  // Tri-coupled + Smoldyn subcellular IS the particle_consensus composite: Smoldyn
+  // molecules confined inside each cell of the consensus tissue. Reached via the two
+  // tile selections, not a separate mechanics tile.
+  if(eng==="divergence"){
+    const out = `studio_divergence_${Date.now()}`;
+    return {composite: DIV_COMPOSITE, emit_paths:["cpm_vs_coupled_drift"],
+      overrides:{...overridesBase, overlay_out: out, munk_squish: 0.8},
+      art:{href:`${out}.html`, label:"▶ View divergence (3×2) ↗", dlname:"divergence-compare.html"}};
+  }
+  if(eng==="tri" && sub==="particle"){
+    const out = `studio_pcons_${Date.now()}`;
+    return {composite: PCONS_COMPOSITE, emit_paths:["confined_fraction","n_particles"],
+      overrides:{...overridesBase, overlay_out: out, seed_per_cell: 40, munk_squish: 0.8},
+      art:{href:`${out}.html`, label:"▶ View particles-in-tissue ↗", dlname:"particle-consensus.html"}};
+  }
+  if(eng==="tri"){
+    const out = `studio_tri_${Date.now()}`;
+    return {composite: TRI_COMPOSITE, emit_paths:["consensus_spread"],
+      overrides:{...overridesBase, overlay_out: out, munk_squish: 0.8},
+      art:{href:`${out}.html`, label:"▶ View tri-coupled overlay ↗", dlname:"tri-coupled-overlay.html"}};
+  }
+  const out = `studio_${Date.now()}_${eng}`;
+  return {composite: COMPOSITE, emit_paths:["cell_counts"],
+    overrides:{...overridesBase, backend: eng, video_out: out},
+    art:{href:`_studio_runs/${out}.html`, label:"▶ View video ↗", dlname:`${eng}-playback.html`}};
+}
+
+async function pollRun(runId, el, eng, art){
+  for(let i=0;i<120;i++){
+    await new Promise(r=>setTimeout(r,2500));
+    try{
+      const d = await (await fetch(`${API}/simulations`)).json();
+      const row = (d.simulations||[]).find(r => [r.id,r.run_id,r.simulation_id,r.database_id].map(String).includes(String(runId)));
+      const st = row && (row.status||row.state||"").toLowerCase();
+      if(st && /complete|done|finished|success/.test(st)){
+        el.className="result ok";
+        const dl = `${API}/simulation-run-download?run_id=${encodeURIComponent(runId)}`;
+        _cardBody(el, `✓ <b>${eng}</b> run complete <span class="muted">(${runId})</span>`
+          + `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">`
+          + (art ? `<a class="btn-mini" href="${art.href}" target="_blank" rel="noopener">${art.label}</a>` : "")
+          + (art ? `<a class="btn-mini" href="${art.href}" download="${art.dlname}">Download ⬇</a>` : "")
+          + `<a class="btn-mini" href="${SPA}/#simulations" target="_blank" rel="noopener">View results ↗</a>`
+          + `<a class="btn-mini" href="${dl}" download>Download results ⬇</a>`
+          + `</div>`);
+        return true;
+      }
+      if(st && /fail|error/.test(st)){
+        el.className="result err"; _cardBody(el, `✗ <b>${eng}</b> run ${st} — see the Simulations DB. <span class="muted">(${runId})</span>`);
+        return false;
+      }
+      if(st) _cardBody(el, `⏳ <b>${eng}</b> — ${st}… <span class="muted">(${runId})</span>`);
+    }catch(e){}
+  }
+  _cardBody(el, `⏳ <b>${eng}</b> still running — follow it in the <a href="#simulations">Simulations DB</a>.`);
+  return false;
+}
+
+// ---- subcellular layer ------------------------------------------------------
+// The per-cell intracellular model attaches to one epithelial cell type (prefer H)
+// and couples to a diffusing field (prefer virus). The pipeline composite auto-wires
+// a `subcellular:` section when present, so we inject it into the posted blueprint
+// at run time without touching the editor's YAML.
+function subcellTargetType(bp){
+  const types=(bp.cell_types||[]).map(t=>t.name);
+  return types.includes("H")?"H":(types[0]||"H");
+}
+function subcellDriveField(bp){
+  const f=(bp.fields||[]).map(x=>x.name);
+  return f.includes("virus")?"virus":(f[0]||null);
+}
+function subcellSection(kind, type, fld){
+  if(kind==="ode"){
+    // per-cell growth ODE (tellurium): S grows, faster where the field is high; the
+    // cell divides when S crosses a threshold. Autonomous if the blueprint has no field.
+    const src = "model g\n  species S;\n  S = 25;\n" + (fld?"  v = 0;\n":"")
+      + "  mu := 0.05;\n  J0: -> S; " + (fld?"mu*(1+5*v)*S":"mu*S") + ";\nend\n";
+    const coupling = {const:{divide_at:80.0},
+      inputs: fld?{v:`field.${fld}@centroid`}:{},
+      outputs:{divide_when:{var:"S", gt:"const.divide_at"}}};
+    return {[type]:{module:"tellurium", division:"split", model:{source:src}, params:{}, coupling}};
+  }
+  if(kind==="boolean"){
+    // per-cell MaBoSS network: a field-driven Signal → Stress → Apoptosis; the cell
+    // dies when Apoptosis turns on. Autonomous (quiescent) if there is no field.
+    const inputs = fld?{Signal:`field.${fld}@centroid`}:{};
+    return {[type]:{module:"maboss", division:"split",
+      model:{source:"Signal, Signal\nStress, Signal\nApoptosis, Stress\n"}, params:{seed:1},
+      coupling:{const:{die_at:0.5}, inputs, outputs:{die_when:{var:"Apoptosis", gt:"const.die_at"}}}}};
+  }
+  if(kind==="particle"){
+    // per-cell Smoldyn stochastic reactions: one bimolecular A + B <-> C. The field
+    // feeds species A; amounts (A/B/C molecule counts) read back as scalars.
+    const inputs = fld?{A:`field.${fld}@centroid`}:{};
+    return {[type]:{module:"smoldyn", division:"split",
+      model:{source:{species:["A","B","C"], reactions:[{subs:["A","B"], prds:["C"], kf:0.1, kb:0.0}]}},
+      params:{}, coupling:{inputs, outputs:{}}}};
+  }
+  return null;
+}
+function withSubcellular(text, kind){
+  if(!kind || !window.jsyaml) return text;
+  let bp; try{ bp=parseBlueprint(text); }catch(e){ return text; }
+  const sec=subcellSection(kind, subcellTargetType(bp), subcellDriveField(bp));
+  if(!sec) return text;
+  const block="subcellular:\n" + window.jsyaml.dump(sec, {lineWidth:-1}).replace(/^(?=.)/gm,"  ");
+  return replaceTopBlock(text, "subcellular", block);
+}
+
+// Dismissable run cards: a persistent ✕ that removes the card and, if the run is
+// still live, cancels it (SIGTERMs the detached run via the workbench stop route).
+function _cardBody(el, html){
+  if(!el.querySelector(".run-x")){
+    el.innerHTML = '<button type="button" class="run-x" title="Dismiss — cancels the run if it is still live" onclick="_dismissRun(this)">✕</button><span class="run-body"></span>';
+  }
+  el.querySelector(".run-body").innerHTML = html;
+}
+async function _dismissRun(btn){
+  const el = btn.closest(".result"); if(!el) return;
+  const rid = el.dataset.runid || "";
+  el.style.opacity = "0.5"; btn.disabled = true;
+  if(rid && !/^\(/.test(rid)){
+    try{ await fetch(`${API}/composite-run/${encodeURIComponent(rid)}/stop`, {method:"POST"}); }catch(e){}
+  }
+  el.remove();
+}
+window._dismissRun = _dismissRun;
+
+// Saved runs: a durable record (localStorage, survives reloads) of every run launched
+// from this Studio, with its artifact link, so old runs are findable. Live status is
+// refreshed from the workbench Simulations DB on render. Artifact files live on disk
+// under reports/assets/, so the relative links keep resolving after a reload.
+// The Saved-runs panel IS the Simulations DB (durable, cross-reload, cross-browser):
+// every Studio run (label "blueprint-studio <eng> <tpl>") with live status, its spatial
+// artifact (overlay / video — derived from the run's recorded config.overlay_out /
+// video_out, so ALL runs get a View link, not just this session's), a results download
+// (/api/simulation-run-download), and a link into the Simulations DB.
+// Human-readable run duration from started_at → completed_at (unix secs). A
+// still-running run shows elapsed-so-far; an un-started/unknown run shows "".
+function _fmtDur(start, end, status){
+  if(!start) return "";
+  const terminal = /complete|done|finish|success|fail|error|cancel/.test(String(status||"").toLowerCase());
+  const t1 = end || (terminal ? null : Date.now()/1000);
+  if(!t1) return "";
+  let s = Math.max(0, Math.round(t1 - start));
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  const out = h ? `${h}h ${m}m` : m ? `${m}m ${sec}s` : `${sec}s`;
+  return terminal ? out : out+" so far";
+}
+async function renderSavedRuns(){
+  const host=$("#saved-runs"); if(!host) return;
+  let sims=[];
+  try{ const d=await (await fetch(`${API}/simulations`)).json(); sims=d.simulations||[]; }catch(e){ host.innerHTML=""; return; }
+  const stud=sims.filter(s=>String(s.label||"").startsWith("blueprint-studio"))
+                 .sort((a,b)=>(b.started_at||0)-(a.started_at||0));
+  const head=`<label style="margin-top:22px;display:flex;align-items:baseline;gap:8px"><span>Saved runs <span class="muted" style="font-weight:400">— every Studio run, from the Simulations DB</span></span>`
+    + `<button type="button" class="btn-mini" style="margin-left:auto;font-weight:400" onclick="renderSavedRuns()">↻ Refresh</button></label>`;
+  if(!stud.length){ host.innerHTML=head+`<p class="hint">No Studio runs recorded yet — they appear here (and in the Simulations DB) as you Run.</p>`; return; }
+  const ENGNAME={cpm:"CPM",vertex:"Vertex",munk:"Center-based",tri:"Tri-coupled",divergence:"Divergence (3×2)"};
+  const SUBNAME={tellurium:"ODE (tellurium)",maboss:"Boolean (MaBoSS)",smoldyn:"Particle (Smoldyn)"};
+  const MODELNAME={default:"Sego flu-lung",large:"Sego flu-lung (large)",simple:"Minimal sheet",mixed:"Mixed population",infection:"Infection field"};
+  const rows=stud.map((s,i)=>{
+    const rid=String(s.run_id||""); const parts=String(s.label||"").split(/\s+/);
+    const eng=parts[1]||"run"; const tpl=parts.slice(2).join(" ");
+    const st=String(s.status||s.state||"").toLowerCase();
+    const done=/complete|done|finish|success/.test(st), bad=/fail|error|cancel/.test(st);
+    const badge=done?'<span style="color:var(--accent);font-weight:600">✓ complete</span>'
+      :bad?`<span style="color:var(--err);font-weight:600">✗ ${esc(st)}</span>`
+      :st?`<span class="muted">${esc(st)}…</span>`:'<span class="muted">recorded</span>';
+    const when=s.started_at?new Date(s.started_at*1000).toLocaleString():"";
+    const durStr=_fmtDur(s.started_at, s.completed_at, st);
+    const cfg=s.config||{};
+    if(s.spec_id) _specRuns[rid] = {spec_id:s.spec_id, config:cfg};   // reproduce this run's process-bigraph document
+    // Describe what ran: mechanics engine, subcellular layer, and the model (template
+    // + its parsed shape, so an edited/custom blueprint reads differently).
+    let mech = ENGNAME[eng]||eng;
+    if(String(s.spec_id||"").includes("particle_consensus")) mech="Tri-coupled + Smoldyn (consensus)";
+    let sub="None", model=MODELNAME[tpl]||tpl||"custom";
+    try{ const bp = (window.jsyaml && cfg.blueprint) ? window.jsyaml.load(cfg.blueprint) : null;
+      if(bp){
+        const mods=Object.values(bp.subcellular||{}).map(v=>v&&v.module).filter(Boolean);
+        if(mods.length) sub = SUBNAME[mods[0]]||mods[0];
+        const nt=(bp.cell_types||[]).length, nf=(bp.fields||[]).length;
+        const bits=[]; if(nt)bits.push(nt+" cell type"+(nt>1?"s":"")); if(nf)bits.push(nf+" field"+(nf>1?"s":""));
+        if(bits.length) model += " · "+bits.join(", ");
+      }
+    }catch(e){}
+    let artHref="";
+    if(cfg.overlay_out) artHref=`${esc(String(cfg.overlay_out))}.html`;
+    else if(cfg.video_out) artHref=`_studio_runs/${esc(String(cfg.video_out))}.html`;
+    const dl=`${API}/simulation-run-download?run_id=${encodeURIComponent(rid)}`;
+    const gifName = artHref ? artHref.split("/").pop().replace(/\.html$/,"")+".gif" : "render.gif";
+    return `<div class="saved-row">`
+      + `<div style="min-width:0;flex:1"><b>${esc(mech)}</b> ${badge}`
+      + `<div class="muted saved-when">Subcellular: ${esc(sub)} · Model: ${esc(model)} · ${esc(when)}${durStr?` · ⏱ ${esc(durStr)}`:""}</div></div>`
+      + `<span class="saved-links">`
+      + (done&&artHref?`<a class="btn-mini" href="${artHref}" target="_blank" rel="noopener" title="Open the rendered view">▶ View</a>`:"")
+      + (done&&artHref?`<button type="button" class="btn-mini" data-href="${artHref}" data-name="${esc(gifName)}" title="Download the animation (GIF)" onclick="_downloadGif(this)">⬇ GIF</button>`:"")
+      + (done?`<a class="btn-mini" href="${dl}" download title="Download the results data (.db bundle)">⬇ .db</a>`:"")
+      + `<a class="btn-mini" href="${SPA}/#simulations" target="_blank" rel="noopener" title="Open this run in the Simulations DB">Sims ↗</a>`
+      + (s.spec_id?`<button type="button" class="btn-mini" data-rid="${escA(rid)}" data-slot="sv${i}" onclick="_specForRun(this)" title="View the exact process-bigraph document this run executed">⬓ Spec</button>`:"")
+      + `<button type="button" class="btn-mini danger" data-rid="${esc(rid)}" title="Delete this run from the Simulations DB" onclick="_deleteSavedRun(this)">🗑</button>`
+      + `</span>`
+      + (s.spec_id?`<div id="spec-out-sv${i}" style="flex-basis:100%" data-open="0"></div>`:"")
+      + `</div>`;
+  }).join("");
+  host.innerHTML=head+`<div class="saved-list">${rows}</div>`;
+}
+
+// Delete a run out of the Simulations DB (row + tombstone + artifacts) from the
+// saved-runs list. Confirms first; the POST route also stops a still-live run.
+async function _deleteSavedRun(btn){
+  const rid = btn.dataset.rid || ""; if(!rid) return;
+  if(!confirm("Delete this run from the Simulations DB?\n\nThis removes its record and artifacts and cannot be undone.")) return;
+  btn.disabled = true; const prev = btn.textContent; btn.textContent = "deleting…";
+  try{
+    const r = await fetch(`${API}/composite-run/${encodeURIComponent(rid)}/delete`, {method:"POST"});
+    if(!r.ok){ const d = await r.json().catch(()=>({}));
+      alert("Delete failed: " + (d.error || d.outcome || r.statusText));
+      btn.disabled = false; btn.textContent = prev; return; }
+  }catch(e){ alert("Delete failed: " + e); btn.disabled = false; btn.textContent = prev; return; }
+  renderSavedRuns();   // re-read the DB — the row is gone
+}
+window._deleteSavedRun = _deleteSavedRun;
+
+// ---- Process-bigraph spec ---------------------------------------------------
+// The exact composite DOCUMENT a run is built from — process-bigraph JSON (node
+// specs + initial state), viewable + copyable + downloadable for reproducibility.
+// Built on demand via the plugin's /spec route, which assembles the document
+// WITHOUT running it. Surfaced in two places: a "Process-bigraph spec" button next
+// to Run (the CURRENT engine(s) + edited blueprint — what Run would launch), and a
+// per-row "⬓ Spec" toggle in Saved runs (each recorded run reproduced exactly from
+// its stored spec_id + config).
+const _specText = {};          // slot id -> JSON string, for copy/download
+const _specRuns = {};          // run id -> {spec_id, config}
+let _specSlot = 0;
+function _specRender(host, obj){
+  if(obj && obj.error){ host.innerHTML = `<div class="spec-err">✗ ${esc(obj.error)}</div>`; return; }
+  const txt = JSON.stringify(obj.document, null, 2);
+  const slot = "s"+(++_specSlot); _specText[slot] = txt;
+  host.innerHTML =
+    `<div class="spec-cap">${esc(obj.composite||"")} · ${txt.length.toLocaleString()} chars`
+    + ` <button type="button" class="btn-mini" onclick="_specCopy('${slot}',this)">Copy</button>`
+    + ` <button type="button" class="btn-mini" onclick="_specDownload('${slot}')">Download .json</button></div>`
+    + `<pre class="spec-json">${esc(txt)}</pre>`;
+}
+async function _specFetch(composite, overrides){
+  try{
+    const r = await fetch(`${PLUGIN_API}/spec`, {method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({composite, overrides: overrides||{}})});
+    const d = await r.json().catch(()=>({error:"bad response"}));
+    return r.ok ? d : {error: d.error || r.statusText};
+  }catch(e){ return {error:String(e)}; }
+}
+window._specCopy = async (slot, btn)=>{ try{ await navigator.clipboard.writeText(_specText[slot]||""); const p=btn.textContent; btn.textContent="Copied ✓"; setTimeout(()=>btn.textContent=p,1200);}catch(e){ btn.textContent="Copy failed"; } };
+window._specDownload = (slot)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([_specText[slot]||""],{type:"application/json"})); a.download="process-bigraph-spec.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+// Current configuration: the document for what Run would launch now (one per selected engine).
+window._specCurrent = async (btn)=>{
+  const out = document.getElementById("spec-current-out"); if(!out) return;
+  const engines = [...document.querySelectorAll(".engine.sel")].map(e=>e.dataset.e);
+  const engs = engines.length ? engines : ["cpm"];
+  const base = {};
+  const bp = $("#bp").value.trim();
+  if(bp && !/^#\s*(loading|could not load)/i.test(bp)) base.blueprint = withSubcellular($("#bp").value, currentSubcell());
+  btn.disabled = true; const prev = btn.textContent; btn.textContent = "Building…"; out.innerHTML = "";
+  for(const eng of engs){
+    const job = jobFor(eng, base);
+    const block = document.createElement("div"); block.className="spec-sub"; out.appendChild(block);
+    _specRender(block, await _specFetch(job.composite, job.overrides));
+  }
+  btn.disabled = false; btn.textContent = prev;
+};
+// Per-run: reproduce a recorded run's document from its stored spec_id + config.
+window._specForRun = async (btn)=>{
+  const rec = _specRuns[btn.dataset.rid]; const out = document.getElementById("spec-out-"+btn.dataset.slot);
+  if(!out || !rec) return;
+  if(out.dataset.open==="1"){ out.innerHTML=""; out.dataset.open="0"; btn.textContent="⬓ Spec"; return; }
+  btn.disabled = true; btn.textContent = "Building…";
+  _specRender(out, await _specFetch(rec.spec_id, rec.config||{})); out.dataset.open="1";
+  btn.disabled = false; btn.textContent = "⬓ Hide";
+};
+
+// Download the run's animation. The GIF lives as a data: URI inside the rendered
+// artifact HTML (its own "⬇ GIF" link), so fetch that page and extract it.
+async function _downloadGif(btn){
+  const href = btn.dataset.href || ""; if(!href) return;
+  const name = btn.dataset.name || "render.gif";
+  btn.disabled = true; const prev = btn.textContent; btn.textContent = "…";
+  try{
+    const html = await (await fetch(href)).text();
+    const m = html.match(/data:image\/gif;base64,[A-Za-z0-9+/=]+/);
+    if(!m){ alert("This run's render has no GIF."); return; }
+    const a = document.createElement("a"); a.href = m[0]; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }catch(e){ alert("Could not fetch the GIF: " + e); }
+  finally{ btn.disabled = false; btn.textContent = prev; }
+}
+window._downloadGif = _downloadGif;
+
+async function startRun(eng, steps, overridesBase, tpl){
+  const el = document.createElement("div"); el.className="result";
+  _cardBody(el, `⏳ <b>${eng}</b> — starting (${steps} steps)…`);
+  $("#status").appendChild(el);
+  const job = jobFor(eng, overridesBase);
+  try{
+    // Capability-gated run: the plugin's /run route is the replacement for the
+    // core /composite-test-run endpoint — it forwards to access.registry.run(...)
+    // (granted by the plugin's declared `registry:run` capability).
+    const resp = await fetch(`${PLUGIN_API}/run`, {
+      method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({composite: job.composite, steps, overrides: job.overrides,
+                            emit_paths: job.emit_paths, label:`blueprint-studio ${eng} ${tpl}`}),
+    });
+    const data = await resp.json().catch(()=>({}));
+    if(!resp.ok){ el.className="result err"; _cardBody(el, `<b>${eng}</b>: ${data.error||resp.statusText}`); return; }
+    const runId = data.run_id || data.simulation_id || data.database_id || data.id || "(started)";
+    el.dataset.runid = String(runId);
+    _cardBody(el, `⏳ <b>${eng}</b> — running… <span class="muted">(${runId})</span>`);
+    setTimeout(renderSavedRuns, 1500);   // the new run (with its ⬓ Spec) shows up in the Saved-runs list (from the DB)
+    return {runId, el, eng, art: job.art};
+  }catch(e){ el.className="result err"; _cardBody(el, `<b>${eng}</b>: ${e}`); }
+}
+
+$("#run").addEventListener("click", async () => {
+  const tpl = $("#tpl").value;
+  const steps = parseFloat($("#steps").value) || 60;
+  const engines = [...document.querySelectorAll(".engine.sel")].map(e => e.dataset.e);
+  if(!engines.length){ setStatus("Select at least one engine to run.", "err"); return; }
+  const overridesBase = {};
+  const bp = $("#bp").value.trim();
+  if(bp && !/^#\s*(loading|could not load)/i.test(bp)) overridesBase.blueprint = withSubcellular($("#bp").value, currentSubcell());
+  $("#status").className = "show";   // non-blocking: don't clear — the queue accumulates; dismiss cards with ✕
+  // Launch each selected run WITHOUT blocking Run: the pollers update their own cards in the
+  // background, so you can tweak the blueprint / pick another engine and launch again while the
+  // queue below keeps growing. Each card's ✕ cancels + removes it.
+  for(const eng of engines){
+    startRun(eng, steps, overridesBase, tpl).then(r => { if(r) pollRun(r.runId, r.el, r.eng, r.art); });
+  }
+});
+
+// ---- Actors panel -----------------------------------------------------------
+const actors = [];
+let actorCatalog = {templates:[], library:[]};
+let _actorUid = 0;
+const actorOpen = new Set();                 // which actors (by _uid) are expanded
+function actorUid(a){ if(a._uid==null) a._uid = ++_actorUid; return a; }
+const ACTOR_VERBS = ["chemotaxis","secretes","consumes","kills","becomes","recruited"];
+function actorEsc(x){ return String(x).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function actorParam(v){ if(v!=="" && !isNaN(Number(v))) return Number(v); if(v==="true") return true; if(v==="false") return false; return v; }
+function actorMsg(sev,msg){ const d=document.createElement("div"); d.className="ac-diag "+sev; d.textContent=msg; $("#actor-diags").appendChild(d); }
+// Capability params that hold another actor's type name (so a rename can follow them).
+// field verbs use `field` and `recruited` uses `lineage` — neither is a type, so skip.
+const TYPE_REF_PARAMS = { kills: ["target", "to"], becomes: ["to"] };
+// Rename a cell type everywhere it is referenced: kill/transition targets and any
+// adhesion partner keyed by that type, across every actor (self included).
+function renameActorType(oldName, newName){
+  if(!oldName || !newName || oldName===newName) return;
+  actors.forEach(x=>{
+    (x.capabilities||[]).forEach(c=>{
+      (TYPE_REF_PARAMS[c.verb]||[]).forEach(p=>{ if(c[p]===oldName) c[p]=newName; });
+    });
+    if(x.adhesion && Object.prototype.hasOwnProperty.call(x.adhesion, oldName)){
+      const v = x.adhesion[oldName]; delete x.adhesion[oldName]; x.adhesion[newName] = v;
+    }
+  });
+}
+// Deleting an actor: drop every reference to its type from the remaining roster —
+// adhesion partners and kill/transition capabilities that targeted it — so Compile
+// doesn't warn about dangling references. (The compiler also reconciles the
+// environment's preserved initial_state/rules, which live in #bp, not the roster.)
+function removeActorRefs(name){
+  if(!name) return;
+  actors.forEach(x=>{
+    if(x.adhesion && Object.prototype.hasOwnProperty.call(x.adhesion, name)) delete x.adhesion[name];
+    if(x.capabilities) x.capabilities = x.capabilities.filter(c=> !((TYPE_REF_PARAMS[c.verb]||[]).some(p=>c[p]===name)));
+  });
+}
+// Renames applied to the actor roster but not yet to the environment blueprint.
+// The compiler regenerates cell_types + kill/transition rules + adhesion from the
+// actors, but PRESERVES other rules (allee/recovery/resistance/...), initial_state,
+// immune.types and per-type field entries from the environment — so a rename must be
+// replayed into #bp at Compile time or those references dangle.
+let pendingRenames = [];
+function renameInBlueprint(bp, old, nw){
+  if(!bp || typeof bp!=="object" || !old || !nw || old===nw) return;
+  (bp.rules||[]).forEach(r=>{ ["from","to","target","killer"].forEach(k=>{ if(r[k]===old) r[k]=nw; }); });
+  const is = bp.initial_state||{};
+  (is.cells||[]).forEach(c=>{ if(c && c.type===old) c.type=nw; });   // the edited per-cell layout
+  if(is.block && is.block.type===old) is.block.type=nw;
+  (is.extra_blocks||[]).forEach(b=>{ if(b && b.type===old) b.type=nw; });
+  if(is.infected_seed && is.infected_seed.type===old) is.infected_seed.type=nw;
+  if(bp.immune && bp.immune.types) Object.keys(bp.immune.types).forEach(k=>{ if(bp.immune.types[k]===old) bp.immune.types[k]=nw; });
+  (bp.fields||[]).forEach(f=>{ ["chemotaxis","secretion","uptake"].forEach(lk=>{ (f[lk]||[]).forEach(e=>{ if(e && e.type===old) e.type=nw; }); }); });
+  (bp.cell_types||[]).forEach(c=>{ if(c.name===old) c.name=nw; });
+  (bp.adhesion||[]).forEach(r=>{ ["a","b"].forEach(k=>{ if(r[k]===old) r[k]=nw; }); });
+}
+function renderActors(){
+  const box = $("#actor-cards"); box.innerHTML = "";
+  const n = actors.length;
+  const countEl = $("#actor-count"); if(countEl) countEl.textContent = n ? "("+n+")" : "";
+  if(!n){
+    box.innerHTML = '<div class="ac-empty">No actors yet. Choose a starting blueprint above — its cell types load here — or pick one and press <strong>+ Add</strong>.</div>';
+    return;
+  }
+  actors.forEach((a,i)=>{
+    actorUid(a);
+    const open = actorOpen.has(a._uid);
+    const ncap = (a.capabilities||[]).length;
+    const nadh = Object.keys(a.adhesion||{}).length;
+    const adh = Object.entries(a.adhesion||{}).map(([k,v])=>k+": "+v).join(", ") || "none";
+    const caps = (a.capabilities||[]).map((c,j)=>{
+      const {verb,...p} = c;
+      const ps = Object.entries(p).map(([k,v])=>k+"="+(typeof v==="object"?JSON.stringify(v):v)).join(" ");
+      return `<li><span class="cap-verb">${actorEsc(verb)}</span> ${actorEsc(ps)} <button class="xbtn" data-i="${i}" data-j="${j}" data-act="rmcap" title="Remove capability">&times;</button></li>`;
+    }).join("");
+    const card = document.createElement("div");
+    card.className = "actor-card" + (open?" open":"");
+    const summary = `size ${actorEsc(a.size)} &middot; ${ncap} cap${ncap===1?"":"s"}${nadh?" &middot; "+nadh+" adhesion":""}`;
+    let html =
+      `<div class="ac-head" data-i="${i}" data-act="toggle">
+         <span class="ac-chev">${open?"▾":"▸"}</span>
+         <strong class="ac-name">${actorEsc(a.type_name)}</strong>
+         <span class="ac-summary">${summary}</span>
+         <button class="xbtn ac-rm" data-i="${i}" data-act="rm" title="Remove this actor">&times;</button>
+       </div>`;
+    if(open){
+      const adhRows = Object.entries(a.adhesion||{}).map(([k,v])=>
+        `<span class="ac-adh-row"><code class="ac-adh-k">${actorEsc(k)}</code>`
+        + `<input class="ein" type="number" step="1" data-i="${i}" data-act="adhval" data-k="${actorEsc(k)}" value="${actorEsc(v)}">`
+        + `<button class="xbtn" data-i="${i}" data-act="rmadh" data-k="${actorEsc(k)}" title="Remove adhesion">&times;</button></span>`).join("");
+      html +=
+      `<div class="ac-body">
+         <div class="ac-props">
+           <label class="ac-field">Name<input class="ein" data-i="${i}" data-act="name" value="${actorEsc(a.type_name)}"></label>
+           <label class="ac-field ac-field-sm">Size<input class="ein" type="number" min="1" step="1" data-i="${i}" data-act="size" value="${actorEsc(a.size)}"></label>
+           <label class="ac-check"><input type="checkbox" data-i="${i}" data-act="mobile"${a.mobile?" checked":""}> mobile</label>
+         </div>
+         <div class="ac-adh">
+           <div class="ac-fieldlbl">Adhesion <span class="muted" style="font-weight:400">— strength to each neighbour (self · medium · another type)</span></div>
+           <div class="ac-adh-rows">${adhRows||'<span class="ac-nocap">none</span>'}</div>
+           <div class="ac-adh-add">
+             <input class="ein" data-i="${i}" data-act="adhpartner" placeholder="partner e.g. self" size="12">
+             <input class="ein" type="number" step="1" data-i="${i}" data-act="adhstrength" placeholder="strength" style="width:80px">
+             <button class="addbtn" style="margin:0" data-i="${i}" data-act="addadh">Add</button>
+           </div>
+         </div>
+         <ul class="ac-caps">${caps||'<li class="ac-nocap">no capabilities yet</li>'}</ul>
+         <div class="ac-addcap">
+           <span class="ac-addlbl">Add capability:</span>
+           <select data-i="${i}" data-act="verb">${ACTOR_VERBS.map(v=>`<option>${v}</option>`).join("")}</select>
+           <input class="ein" data-i="${i}" data-act="params" placeholder="params e.g. field=ifn rate=0.1" size="24">
+           <button class="addbtn" style="margin:0" data-i="${i}" data-act="addcap">Add</button>
+           <button class="addbtn" style="margin:0" data-i="${i}" data-act="save" title="Save this actor to the library">&#9733; Save</button>
+         </div>
+       </div>`;
+    }
+    card.innerHTML = html;
+    box.appendChild(card);
+  });
+}
+async function actorFetchCatalog(){
+  const r = await fetch(`${PLUGIN_API}/actors`);
+  if(!r.ok) throw new Error("GET /actors "+r.status);
+  actorCatalog = await r.json();
+  const sel = $("#actor-pick");
+  sel.innerHTML = [...(actorCatalog.templates||[]).map(t=>({...t,k:"template"})), ...(actorCatalog.library||[]).map(t=>({...t,k:"library"}))]
+    .map(t=>`<option value="${actorEsc(t.actor)}" data-src="${t.source||t.k}">${actorEsc(t.label||t.actor)} (${t.source||t.k})</option>`).join("");
+}
+async function actorAdd(){
+  $("#actor-diags").innerHTML = "";
+  const id = $("#actor-pick").value;
+  if(!id){ actorMsg("info","Nothing to add yet — no templates or saved actors."); return; }
+  try{
+    const r = await fetch(`${PLUGIN_API}/actors/${encodeURIComponent(id)}`);
+    if(!r.ok) throw new Error("GET /actors/"+id+" "+r.status);
+    const a = await r.json(); actorUid(a); actors.unshift(a); actorOpen.add(a._uid);  // new actor on top, expanded
+    renderActors();
+  }catch(e){ actorMsg("error", e.message); }
+}
+$("#actor-add").onclick = actorAdd;
+$("#actor-cards").addEventListener("click", async ev=>{
+  const b = ev.target.closest("[data-act]"); if(!b || b.tagName==="SELECT" || b.tagName==="INPUT") return;
+  const i = +b.dataset.i, a = actors[i], act = b.dataset.act;
+  if(act==="toggle"){ if(actorOpen.has(a._uid)) actorOpen.delete(a._uid); else actorOpen.add(a._uid); renderActors(); }
+  else if(act==="rm"){ const gone=a.type_name; actorOpen.delete(a._uid); actors.splice(i,1); removeActorRefs(gone); renderActors(); }
+  else if(act==="rmcap"){ a.capabilities.splice(+b.dataset.j,1); renderActors(); }
+  else if(act==="rmadh"){ if(a.adhesion) delete a.adhesion[b.dataset.k]; renderActors(); }
+  else if(act==="addadh"){
+    const card = b.closest(".actor-card");
+    const p = card.querySelector('[data-act="adhpartner"]').value.trim();
+    const s = Number(card.querySelector('[data-act="adhstrength"]').value);
+    if(p && !Number.isNaN(s)){ (a.adhesion = a.adhesion||{})[p] = s; renderActors(); }
+  }
+  else if(act==="addcap"){
+    const card = b.closest(".actor-card");
+    const cap = {verb: card.querySelector('[data-act="verb"]').value};
+    card.querySelector('[data-act="params"]').value.trim().split(/\s+/).filter(Boolean).forEach(kv=>{
+      const k = kv.indexOf("="); if(k>0) cap[kv.slice(0,k)] = actorParam(kv.slice(k+1)); });
+    (a.capabilities = a.capabilities||[]).push(cap); renderActors();
+  }else if(act==="save"){
+    $("#actor-diags").innerHTML = "";
+    try{
+      const {_uid, ...clean} = a;   // drop the UI-only tracking id before saving
+      const r = await fetch(`${PLUGIN_API}/actors/${encodeURIComponent(a.actor)}`,
+        {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(clean)});
+      if(!r.ok) throw new Error("save failed: "+r.status+" "+(await r.text()));
+      actorMsg("info","Saved '"+a.actor+"' to the library.");
+      await actorFetchCatalog();   // the saved actor now appears in the picker
+    }catch(e){ actorMsg("error", e.message); }
+  }
+});
+// Edit an actor's identity / properties in place (fires on blur / Enter).
+$("#actor-cards").addEventListener("change", ev=>{
+  const b = ev.target.closest("[data-act]"); if(!b) return;
+  const i = +b.dataset.i, a = actors[i]; if(!a) return;
+  const act = b.dataset.act;
+  if(act==="name"){ const v=b.value.trim(); if(v && v!==a.type_name){ pendingRenames.push({from:a.type_name, to:v}); renameActorType(a.type_name, v); a.type_name = v; } renderActors(); }
+  else if(act==="size"){ const v=Number(b.value); if(v>0) a.size = v; renderActors(); }
+  else if(act==="mobile"){ a.mobile = b.checked; }
+  else if(act==="adhval"){ const v=Number(b.value); if(!Number.isNaN(v)) (a.adhesion=a.adhesion||{})[b.dataset.k]=v; }
+});
+$("#actor-compile").onclick = async ()=>{
+  $("#actor-diags").innerHTML = "";
+  let env = {};
+  try{ env = (window.jsyaml && $("#bp").value.trim()) ? (window.jsyaml.load($("#bp").value) || {}) : {}; }catch(e){ env = {}; }
+  // Replay actor renames into the environment's preserved sections before compiling.
+  pendingRenames.forEach(({from, to})=>renameInBlueprint(env, from, to));
+  try{
+    const r = await fetch(`${PLUGIN_API}/compile`,
+      {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({actors: actors.map(({_uid, ...a})=>a), environment:env})});
+    if(!r.ok) throw new Error("compile failed: "+r.status+" "+(await r.text()));
+    const res = await r.json();
+    if(res.yaml){ $("#bp").value = res.yaml; render($("#bp").value); pendingRenames = []; }
+    (res.diagnostics||[]).forEach(d=>actorMsg(d.severity||"info", (d.path?d.path+": ":"")+d.message));
+    if(!(res.diagnostics||[]).length) actorMsg("info","Compiled "+actors.length+" actor(s) into the blueprint.");
+  }catch(e){ actorMsg("error", e.message); }
+};
+// Replace the Actors panel with the roster lifted from the current blueprint YAML.
+async function actorLift(){
+  const txt = $("#bp").value;
+  if(!txt.trim() || /^#\s*(loading|could not load)/i.test(txt)) return;
+  let bp; try{ bp = window.jsyaml ? window.jsyaml.load(txt) : null; }catch(e){ return; }
+  if(!bp || typeof bp!=="object") return;
+  try{
+    const r = await fetch(`${PLUGIN_API}/lift`,
+      {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({blueprint: bp})});
+    if(!r.ok) return;
+    const res = await r.json();
+    actors.length = 0; actorOpen.clear();
+    (res.actors||[]).forEach(a=>{ actorUid(a); actors.push(a); });   // full roster, collapsed
+    renderActors();
+  }catch(e){ /* non-fatal: leave the panel as-is */ }
+}
+renderActors();
+actorFetchCatalog().catch(e=>actorMsg("error","load actors: "+e.message));  // populate the picker at load
+applyTemplate();   // load the default blueprint, render it, and lift its roster into the Actors panel
+
+// Open this Studio in its own browser tab (same self-contained page).
+$("#open-tab").onclick = ()=> window.open(location.href, "_blank", "noopener");
+
+// Page mode: the host (#viv-content) flows naturally and scrolls, so report our
+// content height to the hosting panel (panel.js) and let it size the iframe to fit.
+// Harmless in a standalone tab (no parent listener).
+(function(){
+  let _ph=null;
+  function postHeight(){ try{ parent.postMessage({type:"bp-studio-height",
+    height: Math.ceil(document.documentElement.scrollHeight)}, "*"); }catch(e){} }
+  function schedule(){ clearTimeout(_ph); _ph=setTimeout(postHeight, 80); }
+  window.addEventListener("load", schedule);
+  window.addEventListener("resize", schedule);
+  if(window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+  schedule();
+})();
+</script>
+</body>
+</html>

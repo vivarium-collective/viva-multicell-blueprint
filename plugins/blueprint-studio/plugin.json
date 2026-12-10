@@ -1,0 +1,13 @@
+{
+  "js": ["panel.js"],
+  "panels": [
+    {
+      "id": "blueprint-studio",
+      "title": "Blueprint Studio",
+      "icon": "flask",
+      "group": "Extensions",
+      "mode": "page",
+      "entry": "BlueprintStudioPanel"
+    }
+  ]
+}

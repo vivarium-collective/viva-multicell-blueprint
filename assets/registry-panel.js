@@ -33,6 +33,12 @@
   var items = [];               // flat [{address, name, kind, source, module, pkg, description}]
 
   function el(id) { return document.getElementById(id); }
+  // The rail launcher's own icon markup, reused as the dock panel's icon so the
+  // phone bottom-bar tab matches the rail from one source (no copied SVG).
+  function railIcon(toggleId) {
+    var t = el(toggleId), i = t && t.querySelector('.viv-rail-link-icon');
+    return i ? i.innerHTML : '';
+  }
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -287,26 +293,32 @@
     var panel = el(PANEL_ID);
     var layout = document.querySelector('.viv-layout');
     var mainEl = document.querySelector('.viv-main');
-    if (!panel || !layout || !mainEl || !global.VivPanelDock) return;
+    if (!panel || !layout || !mainEl || !global.VivPanelDock || !global.VivSurface) return;
 
     var head = panel.querySelector('.viv-registry-head');
-    ctl = global.VivPanelDock.make({
-      panel: panel, layout: layout, mainEl: mainEl, key: 'registry',
-      label: 'Registry',
-      launcher: el(TOGGLE_ID),
-      docks: ['left', 'right', 'bottom', 'top'],
-      resizeHandle: 'viv-registry-resize-handle',
-      dragHandles: head ? [head] : [],
-      popout: function () {
-        popoutWin = global.VivPanelDock.popout('registry');
-        userToggled();
-        if (ctl) ctl.close();
-        setTimeout(reflectLauncher, 60);
+    // viv-surface owns the mount (panel/layout/mainEl/key/label/launcher). In page/window mode
+    // ctl is null and every ctl use below is guarded.
+    var h = global.VivSurface.register({
+      id: 'registry', group: 'study-tools', defaultMode: 'dock', allowedModes: ['page', 'dock', 'window'],
+      panelSel: '#' + PANEL_ID, launcherSel: '#' + TOGGLE_ID, label: 'Registry',
+      dockOpts: {
+        ghostIcon: railIcon(TOGGLE_ID),          // reuse the rail launcher's icon on the phone bar
+        route: 'modules',                        // auto-open on the Modules/Process page; closes on other panel pages
+        docks: ['left', 'right', 'bottom', 'top'],
+        resizeHandle: 'viv-registry-resize-handle',
+        dragHandles: head ? [head] : [],
+        popout: function () {
+          popoutWin = global.VivPanelDock.popout('registry');
+          userToggled();
+          if (ctl) ctl.close();
+          setTimeout(reflectLauncher, 60);
+        },
+        defaultDock: 'left', defaultSize: { side: 300, bottom: 280 },
+        onOpen: function () { reflectLauncher(); if (!loaded) refreshData(); },
+        onClose: function () { reflectLauncher(); if (initDone && inPopout()) returnInline(); },
       },
-      defaultDock: 'left', defaultSize: { side: 300, bottom: 280 },
-      onOpen: function () { reflectLauncher(); if (!loaded) refreshData(); },
-      onClose: function () { reflectLauncher(); if (initDone && inPopout()) returnInline(); },
     });
+    ctl = h && h.ctl;
 
     global.RegistryPanel = {
       toggle: function () { userToggled(); if (ctl) ctl.toggle(); },
@@ -324,6 +336,7 @@
     var tog = el(TOGGLE_ID);
     if (tog) tog.addEventListener('click', function (ev) {
       ev.preventDefault();
+      if (!ctl) return;
       if (ctl.didDrag && ctl.didDrag()) return;
       userToggled();
       ctl.toggle();
@@ -333,7 +346,7 @@
     try { isPopout = /(?:^|[?&])popout=registry(?:&|$)/.test(global.location.search || ''); } catch (e) { /* ignore */ }
 
     refreshData();
-    if (isPopout) ctl.open();
+    if (isPopout && ctl) ctl.open();
 
     global.addEventListener('hashchange', function () { if (lsGet(K_USERSET, '0') !== '1') applyDefault(); });
 

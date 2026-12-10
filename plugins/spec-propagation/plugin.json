@@ -1,0 +1,13 @@
+{
+  "js": ["panel.js"],
+  "panels": [
+    {
+      "id": "spec-propagation",
+      "title": "Spec Propagation Map",
+      "icon": "git-branch",
+      "group": "Extensions",
+      "side": "left",
+      "entry": "SpecPropagationPanel"
+    }
+  ]
+}
