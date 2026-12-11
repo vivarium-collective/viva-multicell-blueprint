@@ -1,1 +1,1 @@
-{"repo": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "981e2b0ff234b2e3f16411b5c982e9234f4b07ce", "branch": "main", "workspace": "multicell-blueprint", "lockfile": "uv.lock@9f4068b9e2ad", "results": {"runs": []}, "simulator_id": null}
+{"repo": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "2552cc3ae41062155d9becc3012910f0fcce301c", "branch": "main", "workspace": "multicell-blueprint", "lockfile": "uv.lock@1738b4868e15", "results": {"runs": []}, "simulator_id": null}

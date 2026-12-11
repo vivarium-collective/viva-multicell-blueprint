@@ -1270,6 +1270,9 @@ $("#run").addEventListener("click", async () => {
 // ---- Actors panel -----------------------------------------------------------
 const actors = [];
 let actorCatalog = {templates:[], library:[]};
+// false on the published read-only snapshot (no live server): the Actors builder
+// (templates · Add · Compile · Save · Run) is backend-only. Set by actorFetchCatalog.
+let LIVE = true;
 let _actorUid = 0;
 const actorOpen = new Set();                 // which actors (by _uid) are expanded
 function actorUid(a){ if(a._uid==null) a._uid = ++_actorUid; return a; }
@@ -1328,7 +1331,9 @@ function renderActors(){
   const n = actors.length;
   const countEl = $("#actor-count"); if(countEl) countEl.textContent = n ? "("+n+")" : "";
   if(!n){
-    box.innerHTML = '<div class="ac-empty">No actors yet. Choose a starting blueprint above — its cell types load here — or pick one and press <strong>+ Add</strong>.</div>';
+    box.innerHTML = LIVE
+      ? '<div class="ac-empty">No actors yet. Choose a starting blueprint above — its cell types load here — or pick one and press <strong>+ Add</strong>.</div>'
+      : '<div class="ac-empty">📄 Published <strong>read-only</strong> snapshot — the Actors builder (templates · <strong>+ Add</strong> · <strong>Compile</strong> · <strong>Save</strong> · <strong>Run</strong>) needs a live server. Open this workspace with <code>vivarium-workbench serve</code> → Explore → Blueprint Studio to build and run. The committed blueprint is shown below.</div>';
     return;
   }
   actors.forEach((a,i)=>{
@@ -1388,8 +1393,20 @@ function renderActors(){
   });
 }
 async function actorFetchCatalog(){
-  const r = await fetch(`${PLUGIN_API}/actors`);
-  if(!r.ok) throw new Error("GET /actors "+r.status);
+  let r = null;
+  try{ r = await fetch(`${PLUGIN_API}/actors`); }catch(e){ r = null; }
+  if(!r || !r.ok){
+    // Published read-only snapshot: no live server, so the template picker and the
+    // Add / Compile / Save / Run actions (all backend calls) are unavailable.
+    // Degrade gently instead of the raw "GET /actors 404" error, and mark the
+    // panel read-only so the empty-state explains it.
+    LIVE = false;
+    actorCatalog = {templates:[], library:[]};
+    const psel = $("#actor-pick");
+    if(psel) psel.innerHTML = '<option value="">— available on the live server —</option>';
+    renderActors();
+    return;
+  }
   actorCatalog = await r.json();
   const sel = $("#actor-pick");
   sel.innerHTML = [...(actorCatalog.templates||[]).map(t=>({...t,k:"template"})), ...(actorCatalog.library||[]).map(t=>({...t,k:"library"}))]
