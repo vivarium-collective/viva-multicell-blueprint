@@ -1933,7 +1933,7 @@ requires-dist = [
     { name = "typer", marker = "extra == 'cli'" },
     { name = "tyssue", git = "https://github.com/vivarium-collective/vivatyssue.git" },
     { name = "viva-cpm", git = "https://github.com/vivarium-collective/viva-cpm.git?branch=main" },
-    { name = "viva-multicell-blueprint-sim", git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.0" },
+    { name = "viva-multicell-blueprint-sim", git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.1" },
     { name = "viva-munk", git = "https://github.com/vivarium-collective/viva-munk.git?branch=main" },
     { name = "viva-tellurium", specifier = ">=0.2.3" },
     { name = "vivarium-tyssue", git = "https://github.com/vivarium-collective/vivarium-tyssue.git?branch=master" },
@@ -4122,8 +4122,8 @@ dependencies = [
 
 [[package]]
 name = "viva-multicell-blueprint-sim"
-version = "0.2.0"
-source = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.0#17a7d0d4bf213662b965ff30e2902609a411a395" }
+version = "0.2.1"
+source = { git = "https://github.com/vivarium-collective/viva-multicell-blueprint-sim.git?tag=0.2.1#c6e95595f0bea831b509d2863eb55d7fc8a6cf07" }
 dependencies = [
     { name = "cmaboss" },
     { name = "jsonschema", extra = ["format-nongpl"] },
