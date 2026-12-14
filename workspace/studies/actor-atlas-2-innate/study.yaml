@@ -1,0 +1,44 @@
+schema_version: 4
+name: actor-atlas-2-innate
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: 0.1.0
+  registry: git
+created: '2026-12-14'
+status: draft
+phase: Design
+investigation: actor-library-atlas
+title: 'Study 2 - Epithelium + innate: phagocytes added'
+kind: demonstration
+question: How does adding the phagocyte actor change the composite and the run?
+study_card:
+  goal: Compose epithelium + phagocyte; compile and run.
+  mechanism: The phagocyte (M) adds chemotaxis (FieldProcess), kills (RulesProcess), recruitment (ImmuneRecruitmentProcess)
+    and adhesion (CPMBackend) - visible as new processes in the after-bigraph.
+  expected_result: Infected cells are cleared (I->D) by the innate response.
+visualizations:
+- name: Model - actors, JSON, bigraph before/after
+  address: html:model.html
+  config:
+    title: 'Model: composed actors and the bigraph before -> after compilation'
+- name: Run results - trajectory and final tissue
+  address: html:results.html
+  config:
+    title: 'Run: cell-type trajectory and final spatial tissue'
+composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+baseline:
+- name: actor-atlas-2-innate
+  composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+  params: &id001
+    backend: cpm
+    blueprint: workspace/blueprints/atlas_2_innate.yaml
+conditions:
+  baseline:
+    name: actor-atlas-2-innate-baseline
+    composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+    params: *id001
+    description: The composite compiled from the composed actors (CPM backend).
+variants:
+- name: reference
+  params: *id001
+  description: the composed-actor configuration

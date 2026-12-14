@@ -1,0 +1,25 @@
+schema_version: 2
+name: actor-library-atlas
+title: 'The actor library: building and running models by composing a shared cast of cell-type actors'
+created: '2026-12-14'
+status: running
+lead: eran
+studies:
+- actor-atlas-0-library
+- actor-atlas-1-epithelium
+- actor-atlas-2-innate
+- actor-atlas-3-adaptive
+question: One shared actor library (epithelium, phagocyte, cytotoxic lymphocyte) composes into progressively
+  richer models. How does each composition lower, through actors_to_blueprint -> compile, onto an executable
+  CPM composite, and how does the composition change the bigraph and the run?
+hypothesis: An actor is a cell type carrying capabilities (verbs with parameters). Composing a subset
+  and compiling it yields a process-bigraph composite whose processes are determined by the capabilities
+  present. Adding immune actors adds the processes and wiring that implement their behaviour, visible
+  as a change in the before/after bigraph and in the run.
+description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library
+  itself; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8). Every study''s
+  model section shows the composed actors in full detail, their JSON, and the bigraph BEFORE (actor form)
+  and AFTER (executable composite) compilation, drawn by bigraph-viz. Studies 1-3 also run the composite
+  (CPM) and show the results. Honest note: the pruned actor-composition blueprints give a modest result
+  (immune actors clear infected cells I->D; infection does not spread on this small grid) -- the demonstration
+  is of the actor->composite->run pipeline, not a tuned immunology.'

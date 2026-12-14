@@ -1,0 +1,43 @@
+schema_version: 4
+name: actor-atlas-0-library
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: 0.1.0
+  registry: git
+created: '2026-12-14'
+status: draft
+phase: Design
+investigation: actor-library-atlas
+title: 'Study 0 - The actor library: cell-type actors and how they compose'
+kind: demonstration
+question: What is in the actor library, and how does an actor (a cell type carrying capabilities) lower
+  onto an executable composite?
+study_card:
+  goal: Show the three library actors in full - their cell type, capabilities, JSON, and actor-form bigraph
+    - and how actors_to_blueprint -> compile lowers them.
+  mechanism: 'Each actor is a YAML spec: a type_name and a list of capability verbs with parameters. Capabilities
+    lower onto processes (becomes/kills -> RulesProcess, chemotaxis -> FieldProcess, recruited -> ImmuneRecruitmentProcess,
+    adhesion -> CPMBackend).'
+  expected_result: A readable catalogue of the library every downstream study composes from.
+visualizations:
+- name: The actor library
+  address: html:library.html
+  config:
+    title: 'The actor library: cell-type actors and how they compose'
+composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+baseline:
+- name: actor-atlas-0-library
+  composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+  params: &id001
+    backend: cpm
+    blueprint: workspace/blueprints/atlas_1_epithelium.yaml
+conditions:
+  baseline:
+    name: actor-atlas-0-library-baseline
+    composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+    params: *id001
+    description: the epithelium composition, shown as the library baseline
+variants:
+- name: reference
+  params: *id001
+  description: library baseline (epithelium)

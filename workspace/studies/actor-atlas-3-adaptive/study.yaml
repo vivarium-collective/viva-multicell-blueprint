@@ -1,0 +1,45 @@
+schema_version: 4
+name: actor-atlas-3-adaptive
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: 0.1.0
+  registry: git
+created: '2026-12-14'
+status: draft
+phase: Design
+investigation: actor-library-atlas
+title: 'Study 3 - Epithelium + innate + adaptive: CD8 added'
+kind: demonstration
+question: How does adding the cytotoxic lymphocyte actor on top of innate change the composite and the
+  run?
+study_card:
+  goal: Compose epithelium + phagocyte + cytotoxic lymphocyte; compile and run.
+  mechanism: The CD8 actor adds a second killing lineage (kills -> RulesProcess) and its own recruitment,
+    layered on the innate response.
+  expected_result: Infected cells cleared; the fullest immune composition.
+visualizations:
+- name: Model - actors, JSON, bigraph before/after
+  address: html:model.html
+  config:
+    title: 'Model: composed actors and the bigraph before -> after compilation'
+- name: Run results - trajectory and final tissue
+  address: html:results.html
+  config:
+    title: 'Run: cell-type trajectory and final spatial tissue'
+composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+baseline:
+- name: actor-atlas-3-adaptive
+  composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+  params: &id001
+    backend: cpm
+    blueprint: workspace/blueprints/atlas_3_adaptive.yaml
+conditions:
+  baseline:
+    name: actor-atlas-3-adaptive-baseline
+    composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+    params: *id001
+    description: The composite compiled from the composed actors (CPM backend).
+variants:
+- name: reference
+  params: *id001
+  description: the composed-actor configuration
