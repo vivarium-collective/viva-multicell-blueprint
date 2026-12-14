@@ -1,0 +1,45 @@
+schema_version: 4
+name: actor-atlas-1-epithelium
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: 0.1.0
+  registry: git
+created: '2026-12-14'
+status: draft
+phase: Design
+investigation: actor-library-atlas
+title: 'Study 1 - Epithelium only: the base infection model'
+kind: demonstration
+question: What does the simplest composition - epithelium alone, over an infection seed - compile to and
+  run as?
+study_card:
+  goal: Compose only the epithelium actor; compile and run the CPM composite with a seeded infection.
+  mechanism: The epithelium (H) can become infected (I) where virus is present. With no immune actors,
+    nothing clears the infected cells.
+  expected_result: Infected cells persist; no immune response.
+visualizations:
+- name: Model - actors, JSON, bigraph before/after
+  address: html:model.html
+  config:
+    title: 'Model: composed actors and the bigraph before -> after compilation'
+- name: Run results - trajectory and final tissue
+  address: html:results.html
+  config:
+    title: 'Run: cell-type trajectory and final spatial tissue'
+composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+baseline:
+- name: actor-atlas-1-epithelium
+  composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+  params: &id001
+    backend: cpm
+    blueprint: workspace/blueprints/atlas_1_epithelium.yaml
+conditions:
+  baseline:
+    name: actor-atlas-1-epithelium-baseline
+    composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
+    params: *id001
+    description: The composite compiled from the composed actors (CPM backend).
+variants:
+- name: reference
+  params: *id001
+  description: the composed-actor configuration
