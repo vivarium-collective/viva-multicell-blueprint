@@ -4,6 +4,11 @@ title: 'The actor library: building and running models by composing a shared cas
 created: '2026-12-14'
 status: running
 lead: eran
+studies:
+- actor-atlas-0-library
+- actor-atlas-1-epithelium
+- actor-atlas-2-innate
+- actor-atlas-3-adaptive
 question: One shared actor library (epithelium, phagocyte, cytotoxic lymphocyte) composes into progressively
   richer models. How does each composition lower, through actors_to_blueprint -> compile, onto an executable
   CPM composite, and how does the composition change the bigraph and the run?
