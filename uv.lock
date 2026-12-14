@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -122,7 +122,7 @@ wheels = [
 
 [[package]]
 name = "bigraph-schema"
-version = "1.8.3"
+version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -131,9 +131,9 @@ dependencies = [
     { name = "pint" },
     { name = "plum-dispatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ff/4a/2a4ab83a3990fd7aafaca5a38dc542190784ae6629d63bd3f60af172afc2/bigraph_schema-1.8.3.tar.gz", hash = "sha256:2ad25dc69f6f3c61e2f028b7a706703af33dff1709f2c53f9f0441e6c0df0a65", size = 188936, upload-time = "2026-10-25T18:42:50.956Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/e3/21315d20c3f60c31557bfaf9f918375933322269a9bca2bd6b0237e5258f/bigraph_schema-1.9.1.tar.gz", hash = "sha256:a70e20eb540f644bc5f1c993f3bb77dde162cb1b7915af3fc0befb9e0560281d", size = 188897, upload-time = "2026-12-13T18:08:31.579Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/44/c167c5f2e868f13b252398bd8c122bb0bd93b8482a84c4233eeac4884cc1/bigraph_schema-1.8.3-py3-none-any.whl", hash = "sha256:02becc19454260c09a853ffcb1cc32561a3f851ece966c4c7216f1d38e17829d", size = 186489, upload-time = "2026-10-25T18:42:49.439Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/60/76ffb573c8265df4054e239c6a57cbb96fcba02d924196dd27dc60a86cf1/bigraph_schema-1.9.1-py3-none-any.whl", hash = "sha256:a665317b243236093ce950ebd44c30738e9a0224ea107967d6b2b2e9b3776e72", size = 185247, upload-time = "2026-12-13T18:08:30.414Z" },
 ]
 
 [[package]]
@@ -2278,7 +2278,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -3469,8 +3469,8 @@ name = "rrplugins"
 version = "2.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform == 'win32'" },
-    { name = "numpy", marker = "sys_platform == 'win32'" },
+    { name = "matplotlib" },
+    { name = "numpy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/36/1f/1cfaf9b9135ba26ab48131a57f3719a8bf8734c62e175e9c2c1fe9113c50/rrplugins-2.11.0-cp312-cp312-win_amd64.whl", hash = "sha256:a94c14e8e7c440e80ff32164fbef630d5c4a9fadcdf1982d2902b7b3500ace9a", size = 15883988, upload-time = "2026-10-21T20:53:15.553Z" },
@@ -4099,7 +4099,7 @@ xarray = [
 [[package]]
 name = "viva-grammar"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-grammar.git?branch=main#fd5204a16ef08c61da85e1c357fee8610f125ab7" }
+source = { git = "https://github.com/vivarium-collective/viva-grammar.git?branch=main#99cd3f9544c0a25c50c977fcae2515e29afa82a8" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
