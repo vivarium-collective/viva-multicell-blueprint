@@ -64,6 +64,21 @@
   .spec-json{margin:8px 0 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.5;max-height:420px;overflow:auto;white-space:pre;tab-size:2}
   .spec-err{color:var(--err);font-size:12.5px;margin-top:6px}
   .spec-cap{font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}
+  .cohort-sum{font-size:13px;font-weight:600;color:var(--fg);margin:2px 0 6px}
+  .spec-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 8px;padding:7px 10px;border-left:3px solid var(--accent);background:var(--code);border-radius:0 6px 6px 0}
+  .spec-note code{background:transparent;padding:0;font-weight:600}
+  .stage{margin-top:10px}
+  .stage-h{font-size:15px;font-weight:700;margin:20px 0 6px;display:flex;align-items:center;gap:8px;color:var(--fg)}
+  .stage-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;flex:0 0 auto}
+  .stage-sub{font-weight:400;color:var(--muted);font-size:13px}
+  .cap-hint{font-size:12px;color:var(--muted);line-height:1.5}
+  .cap-hint code,.cap-desc code{background:var(--code);padding:1px 5px;border-radius:5px}
+  .cap-desc{font-size:12px;color:var(--muted);margin:3px 0 0 4px;padding:4px 8px;border-left:2px solid var(--line)}
+  .cap-ref{margin:8px 0}
+  .cap-ref summary{cursor:pointer;font-size:13px;color:var(--accent)}
+  .cap-ref-t{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  .cap-ref-t th,.cap-ref-t td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cap-ref-t code{background:var(--code);padding:1px 5px;border-radius:5px}
   #status{margin-top:4px;font-size:13px;display:none}
   #status.show{display:block}
   code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12px}
@@ -175,6 +190,8 @@
   </div>
   <p class="sub">A backend-neutral blueprint — its initial conditions and model components, laid out to read and poke at. Pick a mechanics engine and run it; results land in the Simulations DB.</p>
 
+  <section class="stage" id="stage-actors">
+  <h2 class="stage-h"><span class="stage-n">1</span> Actors <span class="stage-sub">— create from templates, edit capabilities</span></h2>
   <div class="card">
     <label for="tpl">Start from</label>
     <select id="tpl">
@@ -193,6 +210,7 @@
   <div class="card" id="actors-panel">
     <strong>Actors</strong><span id="actor-count" class="ac-count"></span>
     <span class="hint">Each cell type is an actor. Click one to edit its capabilities, then <strong>Compile</strong> to write the blueprint below.</span>
+    <div id="cap-ref-host"></div>
     <div style="margin-top:8px">
       <select id="actor-pick"></select>
       <button class="addbtn" id="actor-add" style="margin-top:0">+ Add</button>
@@ -202,7 +220,11 @@
     <div id="actor-diags"></div>
   </div>
 
-  <!-- ABOUT (always visible, above the view toggle) -->
+  </section>
+
+  <section class="stage" id="stage-assemble">
+  <h2 class="stage-h"><span class="stage-n">2</span> Assemble simulation <span class="stage-sub">— environment + initial state; Compile &#8595; writes the blueprint</span></h2>
+  <!-- view toggle -->
   <div class="tabs">
     <button class="tab sel" data-v="structured">Structured view</button>
     <button class="tab" data-v="yaml">Raw YAML</button>
@@ -239,14 +261,19 @@
         <div style="display:flex;gap:8px">
           <button class="btn-mini" id="copy">Copy spec</button>
           <button class="btn-mini" id="download">Download .yaml</button>
+          <button class="btn-mini" id="bp-json-btn" title="Mirror the current blueprint as JSON (read-only)">&#10216;JSON&#10217;</button>
         </div>
       </div>
       <textarea id="bp" spellcheck="false" style="margin-top:8px"></textarea>
+      <div id="blueprint-json" style="display:none;margin-top:8px"></div>
       <p class="hint">Edit freely — the Structured view updates as you type. Backend/run parameters (<code>tension_scale</code>, <code>rules_seed</code>) are not part of the canonical blueprint — set the engine below.</p>
     </div>
   </div>
 
-  <!-- RUN -->
+  </section>
+
+  <section class="stage" id="stage-compile">
+  <h2 class="stage-h"><span class="stage-n">3</span> Compile <span class="stage-sub">— engine + subcellular; build the executable process-bigraph composite</span></h2>
   <div class="card">
     <label>Mechanics engine</label>
     <div class="engines">
@@ -267,23 +294,38 @@
     </div>
     <p class="hint" id="subcell-hint">A per-cell intracellular model runs inside every <span id="subcell-type">epithelial</span> cell on the same blueprint, coupled to a field and feeding back on the cell (growth / division).</p>
 
-    <label for="steps" style="margin-top:18px">Steps</label>
-    <input type="number" id="steps" value="60" min="1" max="2000" step="1" style="max-width:180px">
-    <p class="hint">Coupled steps (MCS). Keep modest for an interactive run.</p>
     <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="run" id="run">Run ▸</button>
-      <button type="button" class="btn-mini" id="spec-current-btn" onclick="_specCurrent(this)" title="Build the process-bigraph document for the current engine(s) + edited blueprint — the exact spec a run executes, without running it">⬓ Process-bigraph spec</button>
+      <button type="button" class="run" id="spec-current-btn" onclick="_specCurrent(this)" title="Build the process-bigraph composite for the current engine(s) + edited blueprint — the exact document a run executes, without running it">⬓ Compile → executable composite</button>
     </div>
     <div id="spec-current-out"></div>
+  </div>
+  </section>
 
-    <div id="nobackend" style="display:none;margin-top:12px;padding:12px 14px;border-radius:9px;border:1px solid var(--line);background:var(--code);font-size:13px">
+  <section class="stage" id="stage-run">
+  <h2 class="stage-h"><span class="stage-n">4</span> Run <span class="stage-sub">— run the compiled composite</span></h2>
+  <div class="card">
+    <label for="run-name">Name</label>
+    <input type="text" id="run-name" value="studio-run" maxlength="60" style="max-width:360px" placeholder="name this run">
+    <p class="hint">A label for this run in the Simulations DB &amp; the Results list below.</p>
+    <label for="steps">Steps</label>
+    <input type="number" id="steps" value="60" min="1" max="2000" step="1" style="max-width:180px">
+    <p class="hint">Coupled steps (MCS). Keep modest for an interactive run.</p>
+    <div style="margin-top:14px"><button class="run" id="run">Run ▸</button></div>
+    <div id="status"></div>
+  </div>
+  </section>
+
+  <section class="stage" id="stage-results">
+  <h2 class="stage-h"><span class="stage-n">5</span> Results <span class="stage-sub">— spatial playback, metrics, saved runs</span></h2>
+  <div class="card">
+    <div id="nobackend" style="display:none;padding:12px 14px;border-radius:9px;border:1px solid var(--line);background:var(--code);font-size:13px">
       📄 <b>Read-only view.</b> This is the published static snapshot — there is no live server to run on.
       To run a simulation, open this workspace's <b>live</b> workbench
       (<code>vivarium-workbench serve</code>) → Explore → Blueprint Studio.
     </div>
-    <div id="status"></div>
     <div id="saved-runs"></div>
   </div>
+  </section>
 </div>
 
 <script>
@@ -922,6 +964,16 @@ $("#download").addEventListener("click", () => {
   a.download = ($("#tpl").value||"blueprint") + ".yaml";
   a.click(); URL.revokeObjectURL(a.href);
 });
+// Read-only JSON mirror of the current blueprint (parsed from the edited YAML).
+$("#bp-json-btn").addEventListener("click", () => {
+  const host = document.getElementById("blueprint-json");
+  if(host.dataset.open==="1"){ host.style.display="none"; host.innerHTML=""; host.dataset.open="0"; return; }
+  try{
+    const obj = (window.jsyaml ? window.jsyaml.load($("#bp").value || "") : null) || {};
+    jsonPanel(host, obj, {filename:"blueprint.json"});
+  }catch(e){ host.innerHTML = `<div class="spec-err">YAML parse error: ${esc(e.message)}</div>`; }
+  host.style.display="block"; host.dataset.open="1";
+});
 
 // Per-engine job: stand-alone modules run blueprint_pipeline (backend override +
 // spatial video); "tri" runs the coupled tri_coupled composite, whose output is the
@@ -935,24 +987,24 @@ function jobFor(eng, overridesBase){
     const out = `studio_divergence_${Date.now()}`;
     return {composite: DIV_COMPOSITE, emit_paths:["cpm_vs_coupled_drift"],
       overrides:{...overridesBase, overlay_out: out, munk_squish: 0.8},
-      art:{href:`${out}.html`, label:"▶ View divergence (3×2) ↗", dlname:"divergence-compare.html"}};
+      art:{href:`${SPA}/assets/${out}.html`, label:"▶ View divergence (3×2) ↗", dlname:"divergence-compare.html"}};
   }
   if(eng==="tri" && sub==="particle"){
     const out = `studio_pcons_${Date.now()}`;
     return {composite: PCONS_COMPOSITE, emit_paths:["confined_fraction","n_particles"],
       overrides:{...overridesBase, overlay_out: out, seed_per_cell: 40, munk_squish: 0.8},
-      art:{href:`${out}.html`, label:"▶ View particles-in-tissue ↗", dlname:"particle-consensus.html"}};
+      art:{href:`${SPA}/assets/${out}.html`, label:"▶ View particles-in-tissue ↗", dlname:"particle-consensus.html"}};
   }
   if(eng==="tri"){
     const out = `studio_tri_${Date.now()}`;
     return {composite: TRI_COMPOSITE, emit_paths:["consensus_spread"],
       overrides:{...overridesBase, overlay_out: out, munk_squish: 0.8},
-      art:{href:`${out}.html`, label:"▶ View tri-coupled overlay ↗", dlname:"tri-coupled-overlay.html"}};
+      art:{href:`${SPA}/assets/${out}.html`, label:"▶ View tri-coupled overlay ↗", dlname:"tri-coupled-overlay.html"}};
   }
   const out = `studio_${Date.now()}_${eng}`;
   return {composite: COMPOSITE, emit_paths:["cell_counts"],
     overrides:{...overridesBase, backend: eng, video_out: out},
-    art:{href:`_studio_runs/${out}.html`, label:"▶ View video ↗", dlname:`${eng}-playback.html`}};
+    art:{href:`${SPA}/assets/_studio_runs/${out}.html`, label:"▶ View video ↗", dlname:`${eng}-playback.html`}};
 }
 
 async function pollRun(runId, el, eng, art){
@@ -1115,8 +1167,8 @@ async function renderSavedRuns(){
       }
     }catch(e){}
     let artHref="";
-    if(cfg.overlay_out) artHref=`${esc(String(cfg.overlay_out))}.html`;
-    else if(cfg.video_out) artHref=`_studio_runs/${esc(String(cfg.video_out))}.html`;
+    if(cfg.overlay_out) artHref=`${SPA}/assets/${esc(String(cfg.overlay_out))}.html`;
+    else if(cfg.video_out) artHref=`${SPA}/assets/_studio_runs/${esc(String(cfg.video_out))}.html`;
     const dl=`${API}/simulation-run-download?run_id=${encodeURIComponent(rid)}`;
     const gifName = artHref ? artHref.split("/").pop().replace(/\.html$/,"")+".gif" : "render.gif";
     return `<div class="saved-row">`
@@ -1160,18 +1212,61 @@ window._deleteSavedRun = _deleteSavedRun;
 // to Run (the CURRENT engine(s) + edited blueprint — what Run would launch), and a
 // per-row "⬓ Spec" toggle in Saved runs (each recorded run reproduced exactly from
 // its stored spec_id + config).
-const _specText = {};          // slot id -> JSON string, for copy/download
 const _specRuns = {};          // run id -> {spec_id, config}
-let _specSlot = 0;
-function _specRender(host, obj){
-  if(obj && obj.error){ host.innerHTML = `<div class="spec-err">✗ ${esc(obj.error)}</div>`; return; }
-  const txt = JSON.stringify(obj.document, null, 2);
-  const slot = "s"+(++_specSlot); _specText[slot] = txt;
+
+// ---- Reusable JSON panel ----------------------------------------------------
+// Renders ANY object as pretty JSON with Copy + Download .json. One home for the
+// studio's read-only JSON views: the process-bigraph spec, the per-actor view,
+// and the assembled-blueprint mirror.
+const _jsonText = {};          // slot id -> JSON string, for copy/download
+let _jsonSlot = 0;
+function jsonPanel(host, obj, opts){
+  opts = opts || {};
+  const txt = JSON.stringify(obj, null, 2);
+  const slot = "j"+(++_jsonSlot); _jsonText[slot] = txt;
+  const fname = (opts.filename || "data.json").replace(/[^A-Za-z0-9._-]/g, "_");
+  const cap = opts.caption ? esc(opts.caption) + " · " : "";
   host.innerHTML =
-    `<div class="spec-cap">${esc(obj.composite||"")} · ${txt.length.toLocaleString()} chars`
-    + ` <button type="button" class="btn-mini" onclick="_specCopy('${slot}',this)">Copy</button>`
-    + ` <button type="button" class="btn-mini" onclick="_specDownload('${slot}')">Download .json</button></div>`
+    `<div class="spec-cap">${cap}${txt.length.toLocaleString()} chars`
+    + ` <button type="button" class="btn-mini" onclick="_jsonCopy('${slot}',this)">Copy</button>`
+    + ` <button type="button" class="btn-mini" onclick="_jsonDownload('${slot}','${fname}')">Download .json</button></div>`
     + `<pre class="spec-json">${esc(txt)}</pre>`;
+}
+window._jsonCopy = async (slot, btn)=>{ try{ await navigator.clipboard.writeText(_jsonText[slot]||""); const p=btn.textContent; btn.textContent="Copied ✓"; setTimeout(()=>btn.textContent=p,1200);}catch(e){ btn.textContent="Copy failed"; } };
+window._jsonDownload = (slot, fname)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([_jsonText[slot]||""],{type:"application/json"})); a.download=fname||"data.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+
+// Summarize the initial cohort from the composite's config.initial_state (the real
+// placement lives there — one copy per backend, so de-dup by cell id). Returns e.g.
+// "✓ 48 cells placed — H×44 · I×4", or "" if the document carries no placement.
+function _cohortSummary(doc){
+  const byId = {};
+  (function walk(o){
+    if(Array.isArray(o)) return o.forEach(walk);
+    if(o && typeof o === "object"){
+      for(const k in o){
+        if(k === "initial_state" && Array.isArray(o[k])){
+          o[k].forEach(c => { if(c && typeof c === "object" && "id" in c && "type" in c) byId[c.id] = c.type; });
+        } else walk(o[k]);
+      }
+    }
+  })(doc && doc.state ? doc.state : doc);
+  const ids = Object.keys(byId);
+  if(!ids.length) return "";
+  const byType = {};
+  ids.forEach(i => { byType[byId[i]] = (byType[byId[i]] || 0) + 1; });
+  const parts = Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${esc(t)}&times;${n}`).join(" &middot; ");
+  return `<div class="cohort-sum">&#10003; ${ids.length} cells placed &mdash; ${parts}</div>`;
+}
+
+// The process-bigraph spec is the /spec document ({composite, document}); show the
+// initial-cohort summary + a caption (so the empty-looking top-level stores read
+// right), then render the document through the shared panel.
+function _specRender(host, obj){
+  if(obj && obj.error){ host.innerHTML = `<div class="spec-err">&#10007; ${esc(obj.error)}</div>`; return; }
+  host.innerHTML = _cohortSummary(obj.document)
+    + `<div class="spec-note">The top-level stores are the simulation's <b>live state</b> — <code>positions</code>/<code>sizes</code> are seeded from the initial cohort at construction; <code>types</code>/counts fill when the run starts. The full initial placement is under each backend's <code>config.initial_state</code>.</div>`
+    + `<div class="spec-json-host"></div>`;
+  jsonPanel(host.querySelector(".spec-json-host"), obj.document, {filename:"process-bigraph-spec.json", caption: obj.composite||""});
 }
 async function _specFetch(composite, overrides){
   try{
@@ -1181,8 +1276,6 @@ async function _specFetch(composite, overrides){
     return r.ok ? d : {error: d.error || r.statusText};
   }catch(e){ return {error:String(e)}; }
 }
-window._specCopy = async (slot, btn)=>{ try{ await navigator.clipboard.writeText(_specText[slot]||""); const p=btn.textContent; btn.textContent="Copied ✓"; setTimeout(()=>btn.textContent=p,1200);}catch(e){ btn.textContent="Copy failed"; } };
-window._specDownload = (slot)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([_specText[slot]||""],{type:"application/json"})); a.download="process-bigraph-spec.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
 // Current configuration: the document for what Run would launch now (one per selected engine).
 window._specCurrent = async (btn)=>{
   const out = document.getElementById("spec-current-out"); if(!out) return;
@@ -1238,7 +1331,10 @@ async function startRun(eng, steps, overridesBase, tpl){
     const resp = await fetch(`${PLUGIN_API}/run`, {
       method:"POST", headers:{"content-type":"application/json"},
       body: JSON.stringify({composite: job.composite, steps, overrides: job.overrides,
-                            emit_paths: job.emit_paths, label:`blueprint-studio ${eng} ${tpl}`}),
+                            emit_paths: job.emit_paths,
+                            // keep the "blueprint-studio" prefix (the saved-runs list filters on it),
+                            // then the user's run name (default "studio-run"), then the engine.
+                            label:`blueprint-studio ${((document.getElementById("run-name")||{}).value||"").trim() || tpl} ${eng}`}),
     });
     const data = await resp.json().catch(()=>({}));
     if(!resp.ok){ el.className="result err"; _cardBody(el, `<b>${eng}</b>: ${data.error||resp.statusText}`); return; }
@@ -1277,6 +1373,29 @@ let _actorUid = 0;
 const actorOpen = new Set();                 // which actors (by _uid) are expanded
 function actorUid(a){ if(a._uid==null) a._uid = ++_actorUid; return a; }
 const ACTOR_VERBS = ["chemotaxis","secretes","consumes","kills","becomes","recruited"];
+// The capability vocabulary — what each verb does and the parameters it takes.
+// This is the UI-side mirror of actors/compile.py; keep them in step.
+const CAP_SCHEMA = {
+  chemotaxis: {d:"Cell climbs a chemical field's gradient (moves up it).", p:"field=<name> strength=<number>", e:"field=virus strength=5000"},
+  secretes:   {d:"Cell adds to a field — it produces it.",                 p:"field=<name> rate=<number>",      e:"field=ifn rate=1.0"},
+  consumes:   {d:"Cell removes from a field — it takes it up.",            p:"field=<name> rate=<number>",      e:"field=o2 rate=0.1"},
+  kills:      {d:"Cell kills a neighbouring type on contact (this cell is the killer).", p:"target=<type> rate_expr=<expr> [to=<type>, default D]", e:"target=I rate_expr=0.4"},
+  becomes:    {d:"Cell turns into another cell type.",                     p:"to=<type> rate_expr=<expr>",      e:"to=I rate_expr=g_hv * field['virus']"},
+  recruited:  {d:"Cell is recruited from a systemic pool (Compile scaffolds immune + a latent pool + ODE).", p:"lineage=macrophage|nk|cd8", e:"lineage=cd8"},
+};
+function capHint(v){
+  const s = CAP_SCHEMA[v]; if(!s) return "";
+  return `<b>${esc(v)}</b> — ${esc(s.d)}<br><span class="muted">params:</span> <code>${esc(s.p)}</code>`
+       + ` &nbsp; <span class="muted">e.g.</span> <code>${esc(s.e)}</code>`;
+}
+// A field= parameter must name a field that exists in the model; rate/strength are
+// numbers; rate_expr is an expression that may use model globals and field['name'].
+function capRefHtml(){
+  return `<details class="cap-ref"><summary>Capabilities reference — what each verb does</summary>`
+    + `<table class="cap-ref-t"><thead><tr><th>verb</th><th>does</th><th>params</th></tr></thead><tbody>`
+    + ACTOR_VERBS.map(v=>{const s=CAP_SCHEMA[v];return `<tr><td><code>${esc(v)}</code></td><td>${esc(s.d)}</td><td><code>${esc(s.p)}</code></td></tr>`;}).join("")
+    + `</tbody></table><p class="muted" style="margin:6px 0 0">A <code>field=</code> must name a field that exists in the model; <code>rate</code>/<code>strength</code> are numbers; <code>rate_expr</code> is an expression that may use model globals and <code>field['name']</code>.</p></details>`;
+}
 function actorEsc(x){ return String(x).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function actorParam(v){ if(v!=="" && !isNaN(Number(v))) return Number(v); if(v==="true") return true; if(v==="false") return false; return v; }
 function actorMsg(sev,msg){ const d=document.createElement("div"); d.className="ac-diag "+sev; d.textContent=msg; $("#actor-diags").appendChild(d); }
@@ -1345,7 +1464,8 @@ function renderActors(){
     const caps = (a.capabilities||[]).map((c,j)=>{
       const {verb,...p} = c;
       const ps = Object.entries(p).map(([k,v])=>k+"="+(typeof v==="object"?JSON.stringify(v):v)).join(" ");
-      return `<li><span class="cap-verb">${actorEsc(verb)}</span> ${actorEsc(ps)} <button class="xbtn" data-i="${i}" data-j="${j}" data-act="rmcap" title="Remove capability">&times;</button></li>`;
+      const _cs = CAP_SCHEMA[verb] || {d:""};
+      return `<li><span class="cap-verb" data-act="caphelp" data-verb="${actorEsc(verb)}" title="${actorEsc(_cs.d)}" style="cursor:help;text-decoration:underline dotted">${actorEsc(verb)}</span> ${actorEsc(ps)} <button class="xbtn" data-i="${i}" data-j="${j}" data-act="rmcap" title="Remove capability">&times;</button><div class="cap-desc" style="display:none"></div></li>`;
     }).join("");
     const card = document.createElement("div");
     card.className = "actor-card" + (open?" open":"");
@@ -1377,15 +1497,19 @@ function renderActors(){
              <input class="ein" type="number" step="1" data-i="${i}" data-act="adhstrength" placeholder="strength" style="width:80px">
              <button class="addbtn" style="margin:0" data-i="${i}" data-act="addadh">Add</button>
            </div>
+           <div class="ac-help" style="font-size:12px;color:var(--muted);margin-top:4px">partner: <code>self</code> &middot; <code>medium</code> (empty space) &middot; <code>default</code> (any unnamed type) &middot; a cell type (e.g. <code>M</code>, <code>NK</code>) &nbsp;&middot;&nbsp; strength = binding stickiness (higher = stickier)</div>
          </div>
          <ul class="ac-caps">${caps||'<li class="ac-nocap">no capabilities yet</li>'}</ul>
          <div class="ac-addcap">
            <span class="ac-addlbl">Add capability:</span>
            <select data-i="${i}" data-act="verb">${ACTOR_VERBS.map(v=>`<option>${v}</option>`).join("")}</select>
-           <input class="ein" data-i="${i}" data-act="params" placeholder="params e.g. field=ifn rate=0.1" size="24">
+           <input class="ein" data-i="${i}" data-act="params" placeholder="${actorEsc(CAP_SCHEMA[ACTOR_VERBS[0]].p)}" size="28">
            <button class="addbtn" style="margin:0" data-i="${i}" data-act="addcap">Add</button>
            <button class="addbtn" style="margin:0" data-i="${i}" data-act="save" title="Save this actor to the library">&#9733; Save</button>
+           <button class="addbtn" style="margin:0" data-i="${i}" data-act="json" title="View this actor as JSON">&#10216;JSON&#10217;</button>
          </div>
+         <div class="cap-hint" style="margin-top:6px">${capHint(ACTOR_VERBS[0])}</div>
+         <div class="actor-json" style="display:none;margin-top:8px"></div>
        </div>`;
     }
     card.innerHTML = html;
@@ -1430,6 +1554,22 @@ $("#actor-cards").addEventListener("click", async ev=>{
   if(act==="toggle"){ if(actorOpen.has(a._uid)) actorOpen.delete(a._uid); else actorOpen.add(a._uid); renderActors(); }
   else if(act==="rm"){ const gone=a.type_name; actorOpen.delete(a._uid); actors.splice(i,1); removeActorRefs(gone); renderActors(); }
   else if(act==="rmcap"){ a.capabilities.splice(+b.dataset.j,1); renderActors(); }
+  else if(act==="caphelp"){
+    const li = b.closest("li"); const desc = li && li.querySelector(".cap-desc");
+    if(desc){
+      if(desc.dataset.open==="1"){ desc.style.display="none"; desc.dataset.open="0"; }
+      else { desc.innerHTML = capHint(b.dataset.verb); desc.style.display="block"; desc.dataset.open="1"; }
+    }
+  }
+  else if(act==="json"){
+    const host = b.closest(".actor-card").querySelector(".actor-json");
+    if(host.dataset.open==="1"){ host.style.display="none"; host.innerHTML=""; host.dataset.open="0"; }
+    else {
+      const {_uid, ...clean} = a;   // the same shape posted to /compile + save
+      jsonPanel(host, clean, {filename: (a.actor||a.type_name||"actor")+".actor.json"});
+      host.style.display="block"; host.dataset.open="1";
+    }
+  }
   else if(act==="rmadh"){ if(a.adhesion) delete a.adhesion[b.dataset.k]; renderActors(); }
   else if(act==="addadh"){
     const card = b.closest(".actor-card");
@@ -1464,6 +1604,15 @@ $("#actor-cards").addEventListener("change", ev=>{
   else if(act==="size"){ const v=Number(b.value); if(v>0) a.size = v; renderActors(); }
   else if(act==="mobile"){ a.mobile = b.checked; }
   else if(act==="adhval"){ const v=Number(b.value); if(!Number.isNaN(v)) (a.adhesion=a.adhesion||{})[b.dataset.k]=v; }
+  else if(act==="verb"){
+    // Live help: when the verb picker changes, show that verb's meaning + params
+    // and hint its parameter pattern. No re-render (that would reset the select).
+    const card = b.closest(".actor-card");
+    const hint = card && card.querySelector(".cap-hint");
+    if(hint) hint.innerHTML = capHint(b.value);
+    const pin = card && card.querySelector('[data-act="params"]');
+    if(pin && CAP_SCHEMA[b.value]) pin.placeholder = CAP_SCHEMA[b.value].p;
+  }
 });
 $("#actor-compile").onclick = async ()=>{
   $("#actor-diags").innerHTML = "";
@@ -1498,6 +1647,7 @@ async function actorLift(){
   }catch(e){ /* non-fatal: leave the panel as-is */ }
 }
 renderActors();
+{ const _cr = document.getElementById("cap-ref-host"); if(_cr) _cr.innerHTML = capRefHtml(); }
 actorFetchCatalog().catch(e=>actorMsg("error","load actors: "+e.message));  // populate the picker at load
 applyTemplate();   // load the default blueprint, render it, and lift its roster into the Actors panel
 
