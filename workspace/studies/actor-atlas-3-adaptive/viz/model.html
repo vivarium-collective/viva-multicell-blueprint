@@ -104,829 +104,1479 @@ table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font
 ]</pre>
 <h2>Bigraph transformation &mdash; before &rarr; after compilation</h2>
 <p class="sub">Left: the abstract <b>actor form</b> (cell types carrying capabilities). Right: the <b>executable composite</b> after <span class="mono">compile(cpm)</span> &mdash; process nodes (&#9643;) over shared stores (&#9675;), drawn by bigraph-viz.</p>
-<div class="pair"><figure class="fig"><figcaption><span class="lbl before">actor form &middot; before</span></figcaption><svg width="967pt" height="524pt"
- viewBox="0.00 0.00 967.00 524.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1.38889 1.38889) rotate(0) translate(4 373.04)">
+<div class="pair"><figure class="fig"><figcaption><span class="lbl before">actor form &middot; before</span></figcaption><svg width="3981pt" height="646pt"
+ viewBox="0.00 0.00 3981.00 646.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1.38889 1.38889) rotate(0) translate(4 460.88)">
 <title>bigraph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-373.04 691.95,-373.04 691.95,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-460.88 2862.62,-460.88 2862.62,4 -4,4"/>
 <!-- (&#39;tissue&#39;,) -->
 <g id="node1" class="node">
 <title>(&#39;tissue&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="341" cy="-351.04" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="327.88" y="-346.91" font-family="Times,serif" font-size="12.00">tissue</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="939.22" cy="-438.88" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="926.09" y="-434.75" font-family="Times,serif" font-size="12.00">tissue</text>
 </g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;H&#39;) -->
 <g id="node2" class="node">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="187" cy="-238.92" rx="27.61" ry="27.61"/>
-<text xml:space="preserve" text-anchor="start" x="162.25" y="-234.79" font-family="Times,serif" font-size="12.00">epithelium</text>
+<title>(&#39;tissue&#39;, &#39;H&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="171.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="166.72" y="-351.9" font-family="Times,serif" font-size="12.00">H</text>
 </g>
-<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;) -->
+<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;) -->
 <g id="edge1" class="edge">
-<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M326.23,-339.48C299.21,-320.15 241.63,-278.98 209.63,-256.1"/>
+<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M920.61,-435.92C815.35,-424.84 295.44,-370.1 189.92,-359"/>
 </g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;) -->
-<g id="node6" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="341" cy="-238.92" rx="27.2" ry="27.2"/>
-<text xml:space="preserve" text-anchor="start" x="316.62" y="-234.79" font-family="Times,serif" font-size="12.00">phagocyte</text>
-</g>
-<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;) -->
-<g id="edge5" class="edge">
-<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M341,-332.35C341,-314.71 341,-287.4 341,-267.03"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;) -->
-<g id="node18" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="562" cy="-238.92" rx="58.12" ry="58.12"/>
-<text xml:space="preserve" text-anchor="start" x="509.5" y="-234.79" font-family="Times,serif" font-size="12.00">cytotoxic_lymphocyte</text>
-</g>
-<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;) -->
-<g id="edge17" class="edge">
-<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M357.25,-341.94C388.95,-326.15 460.26,-290.61 509.74,-265.96"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;) -->
-<g id="node3" class="node">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="79" cy="-115.12" rx="23.07" ry="23.07"/>
-<text xml:space="preserve" text-anchor="start" x="58.38" y="-111" font-family="Times,serif" font-size="12.00">becomes</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;) -->
-<g id="edge2" class="edge">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M168.68,-217.25C147.74,-193.64 113.83,-155.4 94.26,-133.33"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;to&#39;) -->
-<g id="node4" class="node">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;to&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="18" cy="-24.72" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="13.5" y="-20.6" font-family="Times,serif" font-size="12.00">to</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;to&#39;) -->
-<g id="edge3" class="edge">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;to&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M66.06,-95.37C54.8,-79.05 38.7,-55.71 28.29,-40.64"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;) -->
-<g id="node5" class="node">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="79" cy="-24.72" rx="24.72" ry="24.72"/>
-<text xml:space="preserve" text-anchor="start" x="56.88" y="-20.6" font-family="Times,serif" font-size="12.00">rate_expr</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;) -->
-<g id="edge4" class="edge">
-<title>(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;epithelium&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M79,-91.36C79,-78.77 79,-63.13 79,-50.27"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;) -->
-<g id="node7" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="197" cy="-115.12" rx="29.67" ry="29.67"/>
-<text xml:space="preserve" text-anchor="start" x="170.38" y="-111" font-family="Times,serif" font-size="12.00">chemotaxis</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;) -->
-<g id="edge6" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M320.06,-220.21C293.38,-197.64 247.44,-158.78 219.87,-135.46"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;) -->
-<g id="node10" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="312" cy="-115.12" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="302.25" y="-111" font-family="Times,serif" font-size="12.00">kills</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;) -->
-<g id="edge9" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M334.71,-211.49C329.08,-187.84 320.98,-153.85 316.13,-133.48"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;) -->
-<g id="node13" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="371" cy="-115.12" rx="23.07" ry="23.07"/>
-<text xml:space="preserve" text-anchor="start" x="350.38" y="-111" font-family="Times,serif" font-size="12.00">recruited</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;) -->
-<g id="edge12" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M347.51,-211.49C352.89,-189.66 360.43,-159.02 365.51,-138.41"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;) -->
-<g id="node15" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="436" cy="-115.12" rx="23.49" ry="23.49"/>
-<text xml:space="preserve" text-anchor="start" x="415" y="-111" font-family="Times,serif" font-size="12.00">adhesion</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;) -->
-<g id="edge14" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M357.77,-216.42C375.88,-193.2 404.43,-156.59 421.58,-134.61"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;field&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;M&#39;) -->
 <g id="node8" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;field&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="140" cy="-24.72" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="129.5" y="-20.6" font-family="Times,serif" font-size="12.00">field</text>
+<title>(&#39;tissue&#39;, &#39;M&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="585.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="579.97" y="-351.9" font-family="Times,serif" font-size="12.00">M</text>
 </g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;field&#39;) -->
+<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;) -->
 <g id="edge7" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;field&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M181.12,-89.5C171.04,-73.86 158.32,-54.14 149.72,-40.8"/>
+<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M921.18,-433.76C860.45,-419.89 663.89,-375 603.22,-361.14"/>
 </g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;) -->
-<g id="node9" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="197" cy="-24.72" rx="21.01" ry="21.01"/>
-<text xml:space="preserve" text-anchor="start" x="178.25" y="-20.6" font-family="Times,serif" font-size="12.00">strength</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;) -->
-<g id="edge8" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M197,-84.69C197,-72.23 197,-58.01 197,-46.65"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;target&#39;) -->
-<g id="node11" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="254" cy="-24.72" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="240.88" y="-20.6" font-family="Times,serif" font-size="12.00">target</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;target&#39;) -->
-<g id="edge10" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M302.16,-99.12C291.5,-82.87 274.57,-57.08 263.89,-40.79"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
-<g id="node12" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="315" cy="-24.72" rx="24.72" ry="24.72"/>
-<text xml:space="preserve" text-anchor="start" x="292.88" y="-20.6" font-family="Times,serif" font-size="12.00">rate_expr</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
-<g id="edge11" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M312.61,-96.23C313.06,-83.01 313.67,-64.86 314.17,-50.28"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
-<g id="node14" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="377" cy="-24.72" rx="18.95" ry="18.95"/>
-<text xml:space="preserve" text-anchor="start" x="360.12" y="-20.6" font-family="Times,serif" font-size="12.00">lineage</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
-<g id="edge13" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M372.55,-91.36C373.53,-76.83 374.79,-58.22 375.72,-44.53"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;self&#39;) -->
-<g id="node16" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;self&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="432" cy="-24.72" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="423.75" y="-20.6" font-family="Times,serif" font-size="12.00">self</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;self&#39;) -->
-<g id="edge15" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;self&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M434.95,-90.9C434.28,-76.06 433.42,-57.12 432.8,-43.49"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;medium&#39;) -->
-<g id="node17" class="node">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;medium&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="489" cy="-24.72" rx="21.43" ry="21.43"/>
-<text xml:space="preserve" text-anchor="start" x="469.88" y="-20.6" font-family="Times,serif" font-size="12.00">medium</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;medium&#39;) -->
-<g id="edge16" class="edge">
-<title>(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;phagocyte&#39;, &#39;adhesion&#39;, &#39;medium&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M448.03,-94.06C457.01,-79.09 469.18,-58.78 477.92,-44.2"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;) -->
-<g id="node19" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="562" cy="-115.12" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="552.25" y="-111" font-family="Times,serif" font-size="12.00">kills</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;) -->
-<g id="edge18" class="edge">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M562,-179.87C562,-163.21 562,-146.26 562,-134.03"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;) -->
-<g id="node22" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="653" cy="-115.12" rx="23.07" ry="23.07"/>
-<text xml:space="preserve" text-anchor="start" x="632.38" y="-111" font-family="Times,serif" font-size="12.00">recruited</text>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;) -->
-<g id="edge21" class="edge">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M596.66,-191.52C611.43,-171.76 627.81,-149.83 639.09,-134.74"/>
-</g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;) -->
 <g id="node20" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="546" cy="-24.72" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="532.88" y="-20.6" font-family="Times,serif" font-size="12.00">target</text>
+<title>(&#39;tissue&#39;, &#39;CD8&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="939.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="927.59" y="-351.9" font-family="Times,serif" font-size="12.00">CD8</text>
 </g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;) -->
 <g id="edge19" class="edge">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M558.84,-96.66C556.03,-81.16 551.96,-58.64 549.15,-43.15"/>
+<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M939.22,-419.93C939.22,-406.54 939.22,-388.31 939.22,-374.92"/>
 </g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;I&#39;) -->
+<g id="node29" class="node">
+<title>(&#39;tissue&#39;, &#39;I&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1113.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="1111.34" y="-351.9" font-family="Times,serif" font-size="12.00">I</text>
+</g>
+<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;) -->
+<g id="edge28" class="edge">
+<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M955.9,-430.12C989.16,-414.67 1063.37,-380.19 1096.58,-364.76"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;D&#39;) -->
+<g id="node32" class="node">
+<title>(&#39;tissue&#39;, &#39;D&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1301.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="1296.72" y="-351.9" font-family="Times,serif" font-size="12.00">D</text>
+</g>
+<!-- (&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;) -->
+<g id="edge31" class="edge">
+<title>(&#39;tissue&#39;,)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M957.17,-433.87C1018.8,-420.1 1221.36,-374.86 1283.16,-361.06"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;type&#39;) -->
+<g id="node3" class="node">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="36.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="26.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="18.59" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: H</text>
+<text xml:space="preserve" text-anchor="start" x="12.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;type&#39;) -->
+<g id="edge2" class="edge">
+<title>(&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M155.67,-345.73C136.98,-334.18 105.15,-313.27 81.22,-291.18 73.08,-283.67 65.04,-274.7 58.06,-266.26"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;size&#39;) -->
+<g id="node4" class="node">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;size&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="130.22" cy="-236.4" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="121.22" y="-247.53" font-family="Times,serif" font-size="12.00">size</text>
+<text xml:space="preserve" text-anchor="start" x="111.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="104.34" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;size&#39;) -->
+<g id="edge3" class="edge">
+<title>(&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;size&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M165.34,-338.18C159.63,-321.79 150.76,-296.32 143.36,-275.1"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;) -->
+<g id="node5" class="node">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="211.22" cy="-236.4" rx="23.07" ry="23.07"/>
+<text xml:space="preserve" text-anchor="start" x="190.59" y="-232.28" font-family="Times,serif" font-size="12.00">becomes</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;) -->
+<g id="edge4" class="edge">
+<title>(&#39;tissue&#39;, &#39;H&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M176.95,-338.18C184.03,-317.34 196.11,-281.84 203.87,-259.02"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;to&#39;) -->
+<g id="node6" class="node">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;to&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="84.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="79.72" y="-83.94" font-family="Times,serif" font-size="12.00">to</text>
+<text xml:space="preserve" text-anchor="start" x="68.84" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: I</text>
+<text xml:space="preserve" text-anchor="start" x="60.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;to&#39;) -->
+<g id="edge5" class="edge">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;to&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M201.45,-214.65C195.86,-204.07 188.17,-191.39 179.22,-181.62 160.72,-161.43 147.95,-165.6 129.22,-145.62 118.25,-133.92 108.46,-119.17 100.84,-106.08"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;) -->
+<g id="node7" class="node">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="211.22" cy="-72.81" rx="72.81" ry="72.81"/>
+<text xml:space="preserve" text-anchor="start" x="189.09" y="-83.94" font-family="Times,serif" font-size="12.00">rate_expr</text>
+<text xml:space="preserve" text-anchor="start" x="162.09" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.2 * field[&#39;virus&#39;]</text>
+<text xml:space="preserve" text-anchor="start" x="187.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;) -->
+<g id="edge6" class="edge">
+<title>(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;H&#39;, &#39;becomes&#39;, &#39;rate_expr&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M211.22,-212.59C211.22,-195.28 211.22,-170.46 211.22,-146.58"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;type&#39;) -->
+<g id="node9" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="370.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="360.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="351.84" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: M</text>
+<text xml:space="preserve" text-anchor="start" x="346.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;type&#39;) -->
+<g id="edge8" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M566.89,-351.39C534.06,-344.21 464.09,-325.82 415.22,-291.18 406.08,-284.7 397.7,-275.94 390.71,-267.36"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;size&#39;) -->
+<g id="node10" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;size&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="464.22" cy="-236.4" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="455.22" y="-247.53" font-family="Times,serif" font-size="12.00">size</text>
+<text xml:space="preserve" text-anchor="start" x="445.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="438.34" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;size&#39;) -->
+<g id="edge9" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;size&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M571.29,-343.44C556.49,-330.96 532.6,-310.31 513.22,-291.18 505.67,-283.73 497.79,-275.38 490.62,-267.52"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;) -->
+<g id="node11" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="552.22" cy="-236.4" rx="29.67" ry="29.67"/>
+<text xml:space="preserve" text-anchor="start" x="525.59" y="-232.28" font-family="Times,serif" font-size="12.00">chemotaxis</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;) -->
+<g id="edge10" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M580.35,-337.67C575.04,-318.76 566.47,-288.2 560.18,-265.78"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;) -->
+<g id="node14" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="618.22" cy="-236.4" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="608.47" y="-232.28" font-family="Times,serif" font-size="12.00">kills</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;) -->
+<g id="edge13" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M590.09,-337.67C596.36,-315.3 607.2,-276.66 613.44,-254.45"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;) -->
+<g id="node18" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="725.22" cy="-236.4" rx="23.07" ry="23.07"/>
+<text xml:space="preserve" text-anchor="start" x="704.59" y="-232.28" font-family="Times,serif" font-size="12.00">recruited</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;) -->
+<g id="edge17" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M599.15,-343.32C624.74,-321.82 679.18,-276.08 707.41,-252.36"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;field&#39;) -->
+<g id="node12" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;field&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="339.22" cy="-72.81" rx="37.28" ry="37.28"/>
+<text xml:space="preserve" text-anchor="start" x="328.72" y="-83.94" font-family="Times,serif" font-size="12.00">field</text>
+<text xml:space="preserve" text-anchor="start" x="315.22" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: virus</text>
+<text xml:space="preserve" text-anchor="start" x="315.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;field&#39;) -->
+<g id="edge11" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;field&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M538.25,-209.13C531.82,-199.23 523.34,-188.68 513.22,-181.62 464.74,-147.83 432.7,-180.8 385.22,-145.62 372.13,-135.93 361.8,-121.3 354.27,-107.78"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;) -->
+<g id="node13" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="434.22" cy="-72.81" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="415.47" y="-83.94" font-family="Times,serif" font-size="12.00">strength</text>
+<text xml:space="preserve" text-anchor="start" x="409.84" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 5000</text>
+<text xml:space="preserve" text-anchor="start" x="408.34" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;) -->
+<g id="edge12" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;chemotaxis&#39;, &#39;strength&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M535.09,-211.05C528.4,-201.74 520.58,-191.09 513.22,-181.62 500.43,-165.18 495.77,-162.24 483.22,-145.62 473.94,-133.34 464.28,-119.44 456.01,-107.17"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<g id="node15" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="528.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="515.09" y="-83.94" font-family="Times,serif" font-size="12.00">target</text>
+<text xml:space="preserve" text-anchor="start" x="512.84" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: I</text>
+<text xml:space="preserve" text-anchor="start" x="504.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<g id="edge14" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M610.45,-219.26C605.19,-208.51 597.99,-194.11 591.22,-181.62 576.95,-155.33 559.76,-126.05 546.94,-104.65"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;to&#39;) -->
+<g id="node16" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;to&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="618.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="613.72" y="-83.94" font-family="Times,serif" font-size="12.00">to</text>
+<text xml:space="preserve" text-anchor="start" x="600.59" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: D</text>
+<text xml:space="preserve" text-anchor="start" x="594.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;to&#39;) -->
+<g id="edge15" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;to&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M618.22,-217.49C618.22,-191.61 618.22,-143.19 618.22,-109.76"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<g id="node17" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="708.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="686.09" y="-83.94" font-family="Times,serif" font-size="12.00">rate_expr</text>
+<text xml:space="preserve" text-anchor="start" x="687.97" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.3</text>
+<text xml:space="preserve" text-anchor="start" x="684.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<g id="edge16" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M627.01,-219.61C641.7,-193.25 671.48,-139.77 690.61,-105.43"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<g id="node19" class="node">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="820.22" cy="-72.81" rx="57.96" ry="57.96"/>
+<text xml:space="preserve" text-anchor="start" x="803.34" y="-83.94" font-family="Times,serif" font-size="12.00">lineage</text>
+<text xml:space="preserve" text-anchor="start" x="781.59" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: macrophage</text>
+<text xml:space="preserve" text-anchor="start" x="796.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<g id="edge18" class="edge">
+<title>(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;M&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M736.87,-215.59C750.24,-192.83 772.69,-154.65 790.92,-123.64"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;type&#39;) -->
 <g id="node21" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="607" cy="-24.72" rx="24.72" ry="24.72"/>
-<text xml:space="preserve" text-anchor="start" x="584.88" y="-20.6" font-family="Times,serif" font-size="12.00">rate_expr</text>
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="806.22" cy="-236.4" rx="36.75" ry="36.75"/>
+<text xml:space="preserve" text-anchor="start" x="796.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="782.59" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: CD8</text>
+<text xml:space="preserve" text-anchor="start" x="782.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
 </g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;type&#39;) -->
 <g id="edge20" class="edge">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M570.05,-98.32C577.22,-84.21 587.81,-63.42 595.81,-47.7"/>
+<title>(&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M923.94,-345.38C905.91,-333.65 875.42,-312.72 852.22,-291.18 844.11,-283.66 836.02,-274.78 828.94,-266.42"/>
 </g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;size&#39;) -->
+<g id="node22" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;size&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="901.22" cy="-236.4" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="892.22" y="-247.53" font-family="Times,serif" font-size="12.00">size</text>
+<text xml:space="preserve" text-anchor="start" x="882.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="875.34" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;size&#39;) -->
+<g id="edge21" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;size&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M933.69,-337.92C928.42,-321.61 920.3,-296.48 913.5,-275.43"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;) -->
 <g id="node23" class="node">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="669" cy="-24.72" rx="18.95" ry="18.95"/>
-<text xml:space="preserve" text-anchor="start" x="652.12" y="-20.6" font-family="Times,serif" font-size="12.00">lineage</text>
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="977.22" cy="-236.4" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="967.47" y="-232.28" font-family="Times,serif" font-size="12.00">kills</text>
 </g>
-<!-- (&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;) -->
 <g id="edge22" class="edge">
-<title>(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;cytotoxic_lymphocyte&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
-<path fill="none" stroke="black" stroke-width="2" d="M657.04,-91.81C659.7,-77.08 663.16,-58.01 665.67,-44.15"/>
+<title>(&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M944.74,-337.92C951.95,-315.62 964.48,-276.84 971.69,-254.53"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;) -->
+<g id="node27" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1036.22" cy="-236.4" rx="23.07" ry="23.07"/>
+<text xml:space="preserve" text-anchor="start" x="1015.59" y="-232.28" font-family="Times,serif" font-size="12.00">recruited</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;) -->
+<g id="edge26" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M953.19,-343.22C967.11,-331.05 988.59,-311.09 1004.22,-291.18 1012.34,-280.84 1019.93,-268.26 1025.68,-257.87"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<g id="node24" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="932.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="919.09" y="-83.94" font-family="Times,serif" font-size="12.00">target</text>
+<text xml:space="preserve" text-anchor="start" x="916.84" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: I</text>
+<text xml:space="preserve" text-anchor="start" x="908.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;target&#39;) -->
+<g id="edge23" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;target&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M972.4,-218.11C965.15,-192.05 951.26,-142.2 941.87,-108.48"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;to&#39;) -->
+<g id="node25" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;to&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1022.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1017.72" y="-83.94" font-family="Times,serif" font-size="12.00">to</text>
+<text xml:space="preserve" text-anchor="start" x="1004.59" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: D</text>
+<text xml:space="preserve" text-anchor="start" x="998.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;to&#39;) -->
+<g id="edge24" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;to&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M982.03,-218.11C989.29,-192.05 1003.17,-142.2 1012.56,-108.48"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<g id="node26" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1112.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1090.09" y="-83.94" font-family="Times,serif" font-size="12.00">rate_expr</text>
+<text xml:space="preserve" text-anchor="start" x="1091.97" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.4</text>
+<text xml:space="preserve" text-anchor="start" x="1088.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;rate_expr&#39;) -->
+<g id="edge25" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;kills&#39;, &#39;rate_expr&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M982.82,-218.33C987.23,-206.9 994.3,-192.09 1004.22,-181.62 1026.4,-158.21 1043.96,-167.96 1067.22,-145.62 1078.89,-134.41 1088.84,-119.58 1096.39,-106.3"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<g id="node28" class="node">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1202.22" cy="-72.81" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1185.34" y="-83.94" font-family="Times,serif" font-size="12.00">lineage</text>
+<text xml:space="preserve" text-anchor="start" x="1180.84" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: cd8</text>
+<text xml:space="preserve" text-anchor="start" x="1178.97" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;, &#39;lineage&#39;) -->
+<g id="edge27" class="edge">
+<title>(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;CD8&#39;, &#39;recruited&#39;, &#39;lineage&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1044.94,-213.98C1050.29,-203.08 1058.08,-190.32 1068.22,-181.62 1100.6,-153.83 1124.52,-173.03 1157.22,-145.62 1169.73,-135.13 1179.86,-120.24 1187.31,-106.73"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;I&#39;, &#39;type&#39;) -->
+<g id="node30" class="node">
+<title>(&#39;tissue&#39;, &#39;I&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1113.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1103.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="1097.84" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: I</text>
+<text xml:space="preserve" text-anchor="start" x="1089.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;I&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;, &#39;type&#39;) -->
+<g id="edge29" class="edge">
+<title>(&#39;tissue&#39;, &#39;I&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1113.22,-337.16C1113.22,-320.32 1113.22,-294.6 1113.22,-273.48"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;I&#39;, &#39;size&#39;) -->
+<g id="node31" class="node">
+<title>(&#39;tissue&#39;, &#39;I&#39;, &#39;size&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1207.22" cy="-236.4" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="1198.22" y="-247.53" font-family="Times,serif" font-size="12.00">size</text>
+<text xml:space="preserve" text-anchor="start" x="1188.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="1181.34" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;I&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;, &#39;size&#39;) -->
+<g id="edge30" class="edge">
+<title>(&#39;tissue&#39;, &#39;I&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;I&#39;, &#39;size&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1124.37,-341.07C1138.57,-323.3 1163.52,-292.08 1182.34,-268.53"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;D&#39;, &#39;type&#39;) -->
+<g id="node33" class="node">
+<title>(&#39;tissue&#39;, &#39;D&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1301.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1291.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="1283.59" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: D</text>
+<text xml:space="preserve" text-anchor="start" x="1277.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;D&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;, &#39;type&#39;) -->
+<g id="edge32" class="edge">
+<title>(&#39;tissue&#39;, &#39;D&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1301.22,-337.16C1301.22,-320.32 1301.22,-294.6 1301.22,-273.48"/>
+</g>
+<!-- (&#39;tissue&#39;, &#39;D&#39;, &#39;size&#39;) -->
+<g id="node34" class="node">
+<title>(&#39;tissue&#39;, &#39;D&#39;, &#39;size&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1395.22" cy="-236.4" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="1386.22" y="-247.53" font-family="Times,serif" font-size="12.00">size</text>
+<text xml:space="preserve" text-anchor="start" x="1376.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="1369.34" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;tissue&#39;, &#39;D&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;, &#39;size&#39;) -->
+<g id="edge33" class="edge">
+<title>(&#39;tissue&#39;, &#39;D&#39;)&#45;&gt;(&#39;tissue&#39;, &#39;D&#39;, &#39;size&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1312.37,-341.07C1326.57,-323.3 1351.52,-292.08 1370.34,-268.53"/>
+</g>
+<!-- (&#39;fields&#39;,) -->
+<g id="node35" class="node">
+<title>(&#39;fields&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2086.22" cy="-438.88" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="2073.47" y="-434.75" font-family="Times,serif" font-size="12.00">fields</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;) -->
+<g id="node36" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1604.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="1592.59" y="-351.9" font-family="Times,serif" font-size="12.00">virus</text>
+</g>
+<!-- (&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;) -->
+<g id="edge34" class="edge">
+<title>(&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2067.91,-434.8C1991.56,-422 1698.93,-372.91 1622.54,-360.1"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;) -->
+<g id="node44" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1983.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="1976.84" y="-351.9" font-family="Times,serif" font-size="12.00">ifn</text>
+</g>
+<!-- (&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;) -->
+<g id="edge42" class="edge">
+<title>(&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2071.9,-426.63C2052.22,-411.19 2017.03,-383.57 1997.42,-368.17"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;) -->
+<g id="node52" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2197.22" cy="-356.03" rx="28.85" ry="28.85"/>
+<text xml:space="preserve" text-anchor="start" x="2171.34" y="-351.9" font-family="Times,serif" font-size="12.00">chemokine</text>
+</g>
+<!-- (&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;) -->
+<g id="edge50" class="edge">
+<title>(&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2100.73,-427.31C2119.3,-413.78 2151.7,-390.18 2173.79,-374.09"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;) -->
+<g id="node60" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2590.22" cy="-356.03" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="2581.22" y="-351.9" font-family="Times,serif" font-size="12.00">il10</text>
+</g>
+<!-- (&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;) -->
+<g id="edge58" class="edge">
+<title>(&#39;fields&#39;,)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2104.75,-434.9C2183.87,-422.21 2492.85,-372.65 2571.78,-359.99"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;type&#39;) -->
+<g id="node37" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1490.22" cy="-236.4" rx="37.28" ry="37.28"/>
+<text xml:space="preserve" text-anchor="start" x="1480.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="1466.22" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: virus</text>
+<text xml:space="preserve" text-anchor="start" x="1466.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;type&#39;) -->
+<g id="edge35" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1590.51,-342.97C1576.48,-330.43 1554.22,-310.04 1536.22,-291.18 1528.75,-283.36 1520.98,-274.56 1514,-266.38"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;) -->
+<g id="node38" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1566.22" cy="-236.4" rx="20.6" ry="20.6"/>
+<text xml:space="preserve" text-anchor="start" x="1547.84" y="-232.28" font-family="Times,serif" font-size="12.00">diffuses</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;) -->
+<g id="edge36" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1598.69,-337.92C1591.73,-316.39 1579.81,-279.48 1572.51,-256.88"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;) -->
+<g id="node42" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1641.22" cy="-236.4" rx="18.13" ry="18.13"/>
+<text xml:space="preserve" text-anchor="start" x="1625.09" y="-232.28" font-family="Times,serif" font-size="12.00">decays</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;) -->
+<g id="edge40" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1609.6,-337.92C1616.61,-315.62 1628.81,-276.84 1635.83,-254.53"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="node39" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1381.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="1376.72" y="-83.94" font-family="Times,serif" font-size="12.00">D</text>
+<text xml:space="preserve" text-anchor="start" x="1355.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.179</text>
+<text xml:space="preserve" text-anchor="start" x="1360.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="edge37" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1559.56,-216.12C1554.71,-204.66 1547.07,-190.64 1536.22,-181.62 1497.62,-149.56 1469.07,-176.11 1429.22,-145.62 1416.59,-135.96 1406.19,-121.99 1398.34,-108.93"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="node40" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1473.22" cy="-72.81" rx="34.98" ry="34.98"/>
+<text xml:space="preserve" text-anchor="start" x="1468.72" y="-83.94" font-family="Times,serif" font-size="12.00">dt</text>
+<text xml:space="preserve" text-anchor="start" x="1452.97" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.2</text>
+<text xml:space="preserve" text-anchor="start" x="1452.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="edge38" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1556.31,-217.42C1550.5,-206.95 1543,-193.51 1536.22,-181.62 1521.17,-155.27 1503.74,-125.49 1491.03,-103.92"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="node41" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1566.22" cy="-72.81" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="1546.34" y="-83.94" font-family="Times,serif" font-size="12.00">substeps</text>
+<text xml:space="preserve" text-anchor="start" x="1549.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 5</text>
+<text xml:space="preserve" text-anchor="start" x="1540.34" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="edge39" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1566.22,-214.94C1566.22,-189.54 1566.22,-145.68 1566.22,-113.58"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="node43" class="node">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1659.22" cy="-72.81" rx="34.98" ry="34.98"/>
+<text xml:space="preserve" text-anchor="start" x="1650.59" y="-83.94" font-family="Times,serif" font-size="12.00">rate</text>
+<text xml:space="preserve" text-anchor="start" x="1638.97" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.0</text>
+<text xml:space="preserve" text-anchor="start" x="1638.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="edge41" class="edge">
+<title>(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;virus&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1643.21,-217.49C1646.13,-191.28 1651.63,-141.95 1655.35,-108.49"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;type&#39;) -->
+<g id="node45" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1870.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="1860.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="1850.72" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: ifn</text>
+<text xml:space="preserve" text-anchor="start" x="1846.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;type&#39;) -->
+<g id="edge43" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1969.47,-343.01C1955.4,-330.5 1933.12,-310.14 1915.22,-291.18 1907.7,-283.21 1899.9,-274.2 1892.95,-265.87"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;) -->
+<g id="node46" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1945.22" cy="-236.4" rx="20.6" ry="20.6"/>
+<text xml:space="preserve" text-anchor="start" x="1926.84" y="-232.28" font-family="Times,serif" font-size="12.00">diffuses</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;) -->
+<g id="edge44" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1977.69,-337.92C1970.73,-316.39 1958.81,-279.48 1951.51,-256.88"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;) -->
+<g id="node50" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2022.22" cy="-236.4" rx="18.13" ry="18.13"/>
+<text xml:space="preserve" text-anchor="start" x="2006.09" y="-232.28" font-family="Times,serif" font-size="12.00">decays</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;) -->
+<g id="edge48" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1988.89,-337.92C1996.28,-315.62 2009.14,-276.84 2016.54,-254.53"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="node47" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1751.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="1746.72" y="-83.94" font-family="Times,serif" font-size="12.00">D</text>
+<text xml:space="preserve" text-anchor="start" x="1725.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 7.794</text>
+<text xml:space="preserve" text-anchor="start" x="1730.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="edge45" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1938.63,-216.04C1933.8,-204.54 1926.17,-190.52 1915.22,-181.62 1873.66,-147.83 1843.25,-177.51 1800.22,-145.62 1787.36,-136.1 1776.75,-122.15 1768.73,-109.07"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="node48" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1848.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="1843.72" y="-83.94" font-family="Times,serif" font-size="12.00">dt</text>
+<text xml:space="preserve" text-anchor="start" x="1822.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.025</text>
+<text xml:space="preserve" text-anchor="start" x="1827.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="edge46" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1935.43,-217.35C1929.66,-206.86 1922.16,-193.41 1915.22,-181.62 1900.34,-156.37 1882.84,-128.26 1869.45,-107.07"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="node49" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1945.22" cy="-72.81" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="1925.34" y="-83.94" font-family="Times,serif" font-size="12.00">substeps</text>
+<text xml:space="preserve" text-anchor="start" x="1926.09" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 40</text>
+<text xml:space="preserve" text-anchor="start" x="1919.34" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="edge47" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M1945.22,-214.94C1945.22,-189.54 1945.22,-145.68 1945.22,-113.58"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="node51" class="node">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2042.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="2033.59" y="-83.94" font-family="Times,serif" font-size="12.00">rate</text>
+<text xml:space="preserve" text-anchor="start" x="2016.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.078</text>
+<text xml:space="preserve" text-anchor="start" x="2021.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="edge49" class="edge">
+<title>(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;ifn&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2024.43,-217.49C2027.55,-192.35 2033.29,-145.94 2037.41,-112.66"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;type&#39;) -->
+<g id="node53" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2151.22" cy="-236.4" rx="54.78" ry="54.78"/>
+<text xml:space="preserve" text-anchor="start" x="2141.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="2114.84" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: chemokine</text>
+<text xml:space="preserve" text-anchor="start" x="2127.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;type&#39;) -->
+<g id="edge51" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2186.78,-328.34C2182.11,-316.41 2176.45,-301.93 2171.03,-288.07"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;) -->
+<g id="node54" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2244.22" cy="-236.4" rx="20.6" ry="20.6"/>
+<text xml:space="preserve" text-anchor="start" x="2225.84" y="-232.28" font-family="Times,serif" font-size="12.00">diffuses</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;) -->
+<g id="edge52" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2207.88,-328.34C2216.66,-306.38 2228.88,-275.79 2236.67,-256.3"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;) -->
+<g id="node58" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2370.22" cy="-236.4" rx="18.13" ry="18.13"/>
+<text xml:space="preserve" text-anchor="start" x="2354.09" y="-232.28" font-family="Times,serif" font-size="12.00">decays</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;) -->
+<g id="edge56" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2221.27,-338.67C2257.48,-314.05 2324.95,-268.18 2355.05,-247.72"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="node55" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2143.22" cy="-72.81" rx="43.11" ry="43.11"/>
+<text xml:space="preserve" text-anchor="start" x="2138.72" y="-83.94" font-family="Times,serif" font-size="12.00">D</text>
+<text xml:space="preserve" text-anchor="start" x="2115.09" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 15.608</text>
+<text xml:space="preserve" text-anchor="start" x="2122.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="edge53" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2234.84,-216.99C2229.36,-206.49 2222.16,-193.16 2215.22,-181.62 2200.36,-156.94 2182.36,-129.98 2168.08,-109.2"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="node56" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2244.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="2239.72" y="-83.94" font-family="Times,serif" font-size="12.00">dt</text>
+<text xml:space="preserve" text-anchor="start" x="2218.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.013</text>
+<text xml:space="preserve" text-anchor="start" x="2223.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="edge54" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2244.22,-214.94C2244.22,-189.37 2244.22,-145.09 2244.22,-112.94"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="node57" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2341.22" cy="-72.81" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="2321.34" y="-83.94" font-family="Times,serif" font-size="12.00">substeps</text>
+<text xml:space="preserve" text-anchor="start" x="2322.09" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 80</text>
+<text xml:space="preserve" text-anchor="start" x="2315.34" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="edge55" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2254.78,-217.8C2270.55,-191.54 2300.52,-141.61 2320.69,-108.01"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="node59" class="node">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2438.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="2429.59" y="-83.94" font-family="Times,serif" font-size="12.00">rate</text>
+<text xml:space="preserve" text-anchor="start" x="2412.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.006</text>
+<text xml:space="preserve" text-anchor="start" x="2417.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="edge57" class="edge">
+<title>(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;chemokine&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2377.24,-218.72C2387.96,-193.24 2408.68,-144.01 2422.97,-110.06"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;type&#39;) -->
+<g id="node61" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;type&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2553.22" cy="-236.4" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="2543.09" y="-247.53" font-family="Times,serif" font-size="12.00">type</text>
+<text xml:space="preserve" text-anchor="start" x="2531.09" y="-231.53" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: il10</text>
+<text xml:space="preserve" text-anchor="start" x="2529.97" y="-216.28" font-family="Times,serif" font-size="10.00" fill="#666666">type: string</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;type&#39;) -->
+<g id="edge59" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;type&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2584.84,-337.92C2579.39,-320.59 2570.8,-293.31 2563.95,-271.53"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;) -->
+<g id="node62" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2628.22" cy="-236.4" rx="20.6" ry="20.6"/>
+<text xml:space="preserve" text-anchor="start" x="2609.84" y="-232.28" font-family="Times,serif" font-size="12.00">diffuses</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;) -->
+<g id="edge60" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2595.74,-337.92C2602.7,-316.39 2614.63,-279.48 2621.93,-256.88"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;) -->
+<g id="node66" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2752.22" cy="-236.4" rx="18.13" ry="18.13"/>
+<text xml:space="preserve" text-anchor="start" x="2736.09" y="-232.28" font-family="Times,serif" font-size="12.00">decays</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;) -->
+<g id="edge64" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2604.88,-344.38C2635.57,-322.1 2706.28,-270.76 2737.24,-248.28"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="node63" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2535.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="2530.72" y="-83.94" font-family="Times,serif" font-size="12.00">D</text>
+<text xml:space="preserve" text-anchor="start" x="2509.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 4.901</text>
+<text xml:space="preserve" text-anchor="start" x="2514.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;D&#39;) -->
+<g id="edge61" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;D&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2618.31,-217.42C2612.5,-206.95 2605,-193.51 2598.22,-181.62 2584.03,-156.77 2567.72,-128.88 2555.25,-107.7"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="node64" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2628.22" cy="-72.81" rx="35.69" ry="35.69"/>
+<text xml:space="preserve" text-anchor="start" x="2623.72" y="-83.94" font-family="Times,serif" font-size="12.00">dt</text>
+<text xml:space="preserve" text-anchor="start" x="2605.34" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.04</text>
+<text xml:space="preserve" text-anchor="start" x="2607.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;dt&#39;) -->
+<g id="edge62" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;dt&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2628.22,-214.94C2628.22,-188.44 2628.22,-141.83 2628.22,-109.46"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="node65" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2722.22" cy="-72.81" rx="39.93" ry="39.93"/>
+<text xml:space="preserve" text-anchor="start" x="2702.34" y="-83.94" font-family="Times,serif" font-size="12.00">substeps</text>
+<text xml:space="preserve" text-anchor="start" x="2703.09" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 25</text>
+<text xml:space="preserve" text-anchor="start" x="2696.34" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: integer</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;substeps&#39;) -->
+<g id="edge63" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;diffuses&#39;, &#39;substeps&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2638.64,-217.49C2653.93,-191.2 2682.76,-141.64 2702.23,-108.18"/>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="node67" class="node">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2819.22" cy="-72.81" rx="39.4" ry="39.4"/>
+<text xml:space="preserve" text-anchor="start" x="2810.59" y="-83.94" font-family="Times,serif" font-size="12.00">rate</text>
+<text xml:space="preserve" text-anchor="start" x="2793.72" y="-67.94" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0.002</text>
+<text xml:space="preserve" text-anchor="start" x="2798.22" y="-52.69" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;, &#39;rate&#39;) -->
+<g id="edge65" class="edge">
+<title>(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;)&#45;&gt;(&#39;fields&#39;, &#39;il10&#39;, &#39;decays&#39;, &#39;rate&#39;)</title>
+<path fill="none" stroke="black" stroke-width="2" d="M2759.14,-218.72C2769.7,-193.24 2790.11,-144.01 2804.19,-110.06"/>
 </g>
 </g>
 </svg>
-</figure><figure class="fig"><figcaption><span class="lbl after">executable composite &middot; after</span></figcaption><svg width="2775pt" height="1048pt"
- viewBox="0.00 0.00 2775.00 1048.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1.38889 1.38889) rotate(0) translate(4 750.29)">
+</figure><figure class="fig"><figcaption><span class="lbl after">executable composite &middot; after</span></figcaption><svg width="5084pt" height="347pt"
+ viewBox="0.00 0.00 5084.00 347.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1.38889 1.38889) rotate(0) translate(4 245.6)">
 <title>bigraph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-750.29 1993.86,-750.29 1993.86,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-245.6 3656.42,-245.6 3656.42,4 -4,4"/>
 <!-- (&#39;positions&#39;,) -->
 <g id="node1" class="node">
 <title>(&#39;positions&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="23.49" cy="-135.48" rx="23.49" ry="23.49"/>
-<text xml:space="preserve" text-anchor="start" x="2.49" y="-131.36" font-family="Times,serif" font-size="12.00">positions</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="67.67" cy="-162.42" rx="23.49" ry="23.49"/>
+<text xml:space="preserve" text-anchor="start" x="46.67" y="-158.3" font-family="Times,serif" font-size="12.00">positions</text>
 </g>
 <!-- (&#39;field&#39;,) -->
-<g id="node2" class="node">
+<g id="node34" class="node">
 <title>(&#39;field&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="117.49,-36 63.49,-36 63.49,0 117.49,0 117.49,-36"/>
-<text xml:space="preserve" text-anchor="start" x="79.99" y="-13.88" font-family="Times,serif" font-size="12.00">field</text>
+<polygon fill="none" stroke="black" stroke-width="2" points="262.67,-36 208.67,-36 208.67,0 262.67,0 262.67,-36"/>
+<text xml:space="preserve" text-anchor="start" x="225.17" y="-13.88" font-family="Times,serif" font-size="12.00">field</text>
 </g>
 <!-- (&#39;positions&#39;,)&#45;&gt;(&#39;field&#39;,) -->
 <g id="edge1" class="edge">
 <title>(&#39;positions&#39;,)&#45;&gt;(&#39;field&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M33.59,-113.35C39.62,-101.09 47.62,-85.47 55.49,-72 60.47,-63.47 66.25,-54.42 71.66,-46.26"/>
-<polygon fill="black" stroke="black" points="74.47,-48.35 77.15,-38.09 68.67,-44.44 74.47,-48.35"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M49.3,-147.07C23.64,-125.32 -17.09,-83.45 8.17,-54 31.97,-26.26 137.89,-20.29 196.44,-19.15"/>
+<polygon fill="black" stroke="black" points="196.36,-22.65 206.31,-19 196.26,-15.65 196.36,-22.65"/>
+<text xml:space="preserve" text-anchor="start" x="8.17" y="-56.25" font-family="Times,serif" font-size="10.00">positions</text>
 </g>
 <!-- (&#39;rules&#39;,) -->
-<g id="node5" class="node">
+<g id="node35" class="node">
 <title>(&#39;rules&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="447.49,-36 393.49,-36 393.49,0 447.49,0 447.49,-36"/>
-<text xml:space="preserve" text-anchor="start" x="409.24" y="-13.88" font-family="Times,serif" font-size="12.00">rules</text>
+<polygon fill="none" stroke="black" stroke-width="2" points="669.67,-36 615.67,-36 615.67,0 669.67,0 669.67,-36"/>
+<text xml:space="preserve" text-anchor="start" x="631.42" y="-13.88" font-family="Times,serif" font-size="12.00">rules</text>
 </g>
 <!-- (&#39;positions&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge4" class="edge">
+<g id="edge3" class="edge">
 <title>(&#39;positions&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M29.31,-111.91C34.06,-98.17 42.2,-81.5 55.49,-72 107.11,-35.08 297.68,-23.56 381.03,-20.24"/>
-<polygon fill="black" stroke="black" points="381.14,-23.74 391,-19.86 380.88,-16.74 381.14,-23.74"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M60.18,-139.23C53.52,-114.92 47.8,-76.4 69.17,-54 78.42,-44.31 475.89,-26.24 603.6,-20.68"/>
+<polygon fill="black" stroke="black" points="603.4,-24.19 613.24,-20.26 603.1,-17.19 603.4,-24.19"/>
+<text xml:space="preserve" text-anchor="start" x="69.17" y="-56.25" font-family="Times,serif" font-size="10.00">positions</text>
 </g>
 <!-- (&#39;mechanics&#39;,) -->
-<g id="node34" class="node">
+<g id="node39" class="node">
 <title>(&#39;mechanics&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="647.84,-36 591.14,-36 591.14,0 647.84,0 647.84,-36"/>
-<text xml:space="preserve" text-anchor="start" x="594.74" y="-13.88" font-family="Times,serif" font-size="12.00">mechanics</text>
+<polygon fill="none" stroke="black" stroke-width="2" points="1143.02,-36 1086.32,-36 1086.32,0 1143.02,0 1143.02,-36"/>
+<text xml:space="preserve" text-anchor="start" x="1089.92" y="-13.88" font-family="Times,serif" font-size="12.00">mechanics</text>
 </g>
 <!-- (&#39;positions&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge40" class="edge">
+<g id="edge48" class="edge">
 <title>(&#39;positions&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M33.17,-101.25C38.07,-90.18 45.23,-78.92 55.49,-72 129.66,-21.96 367.44,-44.64 456.49,-36 503.36,-31.45 557.75,-25.68 590.35,-22.17"/>
-<polygon fill="black" stroke="black" points="30.04,-99.66 29.69,-110.25 36.56,-102.19 30.04,-99.66"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M83.56,-130.7C98.68,-105.08 124.03,-70.23 157.17,-54 183.21,-41.25 649.7,-37.06 678.67,-36 831.78,-30.37 1015.1,-23.03 1085.33,-20.19"/>
+<polygon fill="black" stroke="black" points="80.53,-128.95 78.65,-139.38 86.62,-132.4 80.53,-128.95"/>
+<text xml:space="preserve" text-anchor="start" x="157.17" y="-56.25" font-family="Times,serif" font-size="10.00">positions</text>
+</g>
+<!-- (&#39;sizes&#39;,) -->
+<g id="node2" class="node">
+<title>(&#39;sizes&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1151.67" cy="-162.42" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="1140.42" y="-158.3" font-family="Times,serif" font-size="12.00">sizes</text>
+</g>
+<!-- (&#39;sizes&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
+<g id="edge6" class="edge">
+<title>(&#39;sizes&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1149.38,-143.83C1145.13,-119.18 1133.58,-75.04 1103.67,-54 1069.58,-30.01 787.24,-21.91 682.01,-19.7"/>
+<polygon fill="black" stroke="black" points="682.24,-16.21 672.17,-19.51 682.09,-23.21 682.24,-16.21"/>
+<text xml:space="preserve" text-anchor="start" x="1115.41" y="-56.25" font-family="Times,serif" font-size="10.00">sizes</text>
+</g>
+<!-- (&#39;sizes&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
+<g id="edge50" class="edge">
+<title>(&#39;sizes&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1155.52,-132.51C1157.28,-110.2 1157.07,-79.02 1146.67,-54 1144.09,-47.76 1139.87,-41.93 1135.34,-36.89"/>
+<polygon fill="black" stroke="black" points="1152.04,-132.09 1154.54,-142.39 1159.01,-132.78 1152.04,-132.09"/>
+<text xml:space="preserve" text-anchor="start" x="1150.49" y="-56.25" font-family="Times,serif" font-size="10.00">sizes</text>
 </g>
 <!-- (&#39;types&#39;,) -->
 <g id="node3" class="node">
 <title>(&#39;types&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="700.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="688.11" y="-131.36" font-family="Times,serif" font-size="12.00">types</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="646.67" cy="-162.42" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="634.3" y="-158.3" font-family="Times,serif" font-size="12.00">types</text>
 </g>
 <!-- (&#39;types&#39;,)&#45;&gt;(&#39;field&#39;,) -->
 <g id="edge2" class="edge">
 <title>(&#39;types&#39;,)&#45;&gt;(&#39;field&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M697.88,-116.85C694.74,-102.32 687.94,-82.47 673.49,-72 651.41,-56.01 256.74,-29.59 129.6,-21.46"/>
-<polygon fill="black" stroke="black" points="129.87,-17.97 119.67,-20.83 129.42,-24.95 129.87,-17.97"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M640.87,-144.56C631.45,-119.99 610.28,-74.97 575.67,-54 525.95,-23.88 353.16,-19.36 274.82,-18.9"/>
+<polygon fill="black" stroke="black" points="275.06,-15.4 265.05,-18.87 275.04,-22.4 275.06,-15.4"/>
+<text xml:space="preserve" text-anchor="start" x="589.56" y="-56.25" font-family="Times,serif" font-size="10.00">types</text>
 </g>
 <!-- (&#39;types&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge6" class="edge">
+<g id="edge8" class="edge">
 <title>(&#39;types&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M697.5,-116.98C694.13,-102.74 687.22,-83.21 673.49,-72 641.16,-45.6 522.24,-29.58 459.63,-22.8"/>
-<polygon fill="black" stroke="black" points="460.08,-19.33 449.77,-21.76 459.35,-26.29 460.08,-19.33"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M646.16,-143.7C645.6,-124.4 644.69,-92.63 643.92,-65.25 643.77,-59.62 643.6,-53.61 643.45,-47.85"/>
+<polygon fill="black" stroke="black" points="646.95,-47.98 643.18,-38.08 639.95,-48.17 646.95,-47.98"/>
+<text xml:space="preserve" text-anchor="start" x="643.92" y="-56.25" font-family="Times,serif" font-size="10.00">types</text>
 </g>
 <!-- (&#39;cell_counts&#39;,) -->
-<g id="node14" class="node">
+<g id="node36" class="node">
 <title>(&#39;cell_counts&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="1373.71,-36 1313.26,-36 1313.26,0 1373.71,0 1373.71,-36"/>
-<text xml:space="preserve" text-anchor="start" x="1316.86" y="-13.88" font-family="Times,serif" font-size="12.00">cell_counts</text>
+<polygon fill="none" stroke="black" stroke-width="2" points="2433.9,-36 2373.45,-36 2373.45,0 2433.9,0 2433.9,-36"/>
+<text xml:space="preserve" text-anchor="start" x="2377.05" y="-13.88" font-family="Times,serif" font-size="12.00">cell_counts</text>
 </g>
 <!-- (&#39;types&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge15" class="edge">
+<g id="edge10" class="edge">
 <title>(&#39;types&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M710.8,-119.93C722.27,-105.04 742.28,-82.6 765.49,-72 789.82,-60.88 1171.55,-31.74 1300.96,-22.12"/>
-<polygon fill="black" stroke="black" points="1301.1,-25.62 1310.82,-21.39 1300.59,-18.64 1301.1,-25.62"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M650.83,-144.18C655.65,-127.11 665.01,-101.01 680.67,-83.25 681.2,-82.65 729.16,-54.22 729.92,-54 793.96,-35.9 1861.15,-37.69 1927.67,-36 2087.62,-31.94 2277.7,-24.31 2360.99,-20.82"/>
+<polygon fill="black" stroke="black" points="2361.14,-24.32 2370.98,-20.4 2360.84,-17.32 2361.14,-24.32"/>
+<text xml:space="preserve" text-anchor="start" x="729.92" y="-56.25" font-family="Times,serif" font-size="10.00">types</text>
 </g>
 <!-- (&#39;types&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge42" class="edge">
+<g id="edge53" class="edge">
 <title>(&#39;types&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M691.18,-106.77C686.72,-95.47 680.76,-82.6 673.49,-72 664.57,-59 652.15,-46.54 641.46,-36.98"/>
-<polygon fill="black" stroke="black" points="687.84,-107.82 694.6,-115.98 694.4,-105.39 687.84,-107.82"/>
-</g>
-<!-- (&#39;field_grid&#39;,) -->
-<g id="node4" class="node">
-<title>(&#39;field_grid&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="90.49" cy="-135.48" rx="25.55" ry="25.55"/>
-<text xml:space="preserve" text-anchor="start" x="67.61" y="-131.36" font-family="Times,serif" font-size="12.00">field_grid</text>
-</g>
-<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;field&#39;,) -->
-<g id="edge3" class="edge">
-<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;field&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M90.49,-97.71C90.49,-77.34 90.49,-52.94 90.49,-36.77"/>
-<polygon fill="black" stroke="black" points="86.99,-97.63 90.49,-107.63 93.99,-97.63 86.99,-97.63"/>
-</g>
-<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge10" class="edge">
-<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M98.27,-110.17C103.77,-96.86 112.52,-81.23 125.49,-72 166.05,-43.1 310.9,-27.79 381.39,-21.9"/>
-<polygon fill="black" stroke="black" points="381.65,-25.39 391.33,-21.09 381.08,-18.41 381.65,-25.39"/>
-</g>
-<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge46" class="edge">
-<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M97.9,-110.13C103.32,-96.63 112.1,-80.84 125.49,-72 127.86,-70.43 461.16,-35.52 578.88,-23.23"/>
-<polygon fill="black" stroke="black" points="579.14,-26.73 588.72,-22.21 578.41,-19.76 579.14,-26.73"/>
-</g>
-<!-- (&#39;sizes&#39;,) -->
-<g id="node6" class="node">
-<title>(&#39;sizes&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="646.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="635.24" y="-131.36" font-family="Times,serif" font-size="12.00">sizes</text>
-</g>
-<!-- (&#39;sizes&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge5" class="edge">
-<title>(&#39;sizes&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M643.27,-116.89C639.78,-102.78 632.82,-83.5 619.49,-72 574.35,-33.07 503.6,-22.37 459.75,-19.64"/>
-<polygon fill="black" stroke="black" points="460.08,-16.15 449.92,-19.15 459.73,-23.14 460.08,-16.15"/>
-</g>
-<!-- (&#39;sizes&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge41" class="edge">
-<title>(&#39;sizes&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M639.78,-105.78C634.71,-84.12 627.92,-55.08 623.63,-36.7"/>
-<polygon fill="black" stroke="black" points="636.36,-106.53 642.04,-115.47 643.17,-104.94 636.36,-106.53"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M649.68,-132.46C653.94,-107.39 664.21,-72.37 688.92,-54 720.62,-30.45 994.31,-21.86 1085.36,-19.64"/>
+<polygon fill="black" stroke="black" points="646.27,-131.61 648.29,-142.01 653.19,-132.62 646.27,-131.61"/>
+<text xml:space="preserve" text-anchor="start" x="688.92" y="-56.25" font-family="Times,serif" font-size="10.00">types</text>
 </g>
 <!-- (&#39;shared_surface_by_type&#39;,) -->
-<g id="node7" class="node">
+<g id="node4" class="node">
 <title>(&#39;shared_surface_by_type&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="251.49" cy="-135.48" rx="63.48" ry="63.48"/>
-<text xml:space="preserve" text-anchor="start" x="194.11" y="-131.36" font-family="Times,serif" font-size="12.00">shared_surface_by_type</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1292.67" cy="-162.42" rx="63.48" ry="63.48"/>
+<text xml:space="preserve" text-anchor="start" x="1235.3" y="-158.3" font-family="Times,serif" font-size="12.00">shared_surface_by_type</text>
 </g>
 <!-- (&#39;shared_surface_by_type&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
 <g id="edge7" class="edge">
 <title>(&#39;shared_surface_by_type&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M298.35,-91.31C306.49,-84.54 315.06,-77.86 323.49,-72 342.15,-59.03 364.3,-46.72 382.72,-37.23"/>
-<polygon fill="black" stroke="black" points="384.11,-40.45 391.45,-32.81 380.95,-34.21 384.11,-40.45"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1252.32,-112.3C1231.34,-90.41 1203.8,-66.74 1173.67,-54 1128.78,-35.02 797.07,-23.55 681.92,-20.1"/>
+<polygon fill="black" stroke="black" points="682.14,-16.61 672.04,-19.81 681.93,-23.61 682.14,-16.61"/>
+<text xml:space="preserve" text-anchor="start" x="1192.95" y="-56.25" font-family="Times,serif" font-size="10.00">shared_surface_by_type</text>
 </g>
 <!-- (&#39;shared_surface_by_type&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge43" class="edge">
+<g id="edge52" class="edge">
 <title>(&#39;shared_surface_by_type&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M305.16,-82.78C311.06,-78.69 317.22,-75 323.49,-72 370.7,-49.43 525.53,-29.7 590.44,-22.21"/>
-<polygon fill="black" stroke="black" points="303.29,-79.81 297.33,-88.57 307.45,-85.44 303.29,-79.81"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1321.4,-92.78C1322.97,-78.75 1320.84,-64.94 1311.67,-54 1290.59,-28.84 1193.26,-21.75 1143.76,-19.77"/>
+<polygon fill="black" stroke="black" points="1317.97,-92.1 1319.68,-102.55 1324.86,-93.31 1317.97,-92.1"/>
+<text xml:space="preserve" text-anchor="start" x="1317.66" y="-56.25" font-family="Times,serif" font-size="10.00">shared_surface_by_type</text>
 </g>
 <!-- (&#39;neighbors&#39;,) -->
-<g id="node8" class="node">
+<g id="node5" class="node">
 <title>(&#39;neighbors&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="358.49" cy="-135.48" rx="25.96" ry="25.96"/>
-<text xml:space="preserve" text-anchor="start" x="335.24" y="-131.36" font-family="Times,serif" font-size="12.00">neighbors</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1067.67" cy="-162.42" rx="25.96" ry="25.96"/>
+<text xml:space="preserve" text-anchor="start" x="1044.42" y="-158.3" font-family="Times,serif" font-size="12.00">neighbors</text>
 </g>
 <!-- (&#39;neighbors&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge8" class="edge">
+<g id="edge4" class="edge">
 <title>(&#39;neighbors&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M370.74,-111.67C380.73,-93.06 394.88,-66.69 405.54,-46.84"/>
-<polygon fill="black" stroke="black" points="408.54,-48.65 410.19,-38.19 402.37,-45.34 408.54,-48.65"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1061.22,-136.4C1055.86,-119.69 1046.79,-98.14 1032.67,-83.25 1013.08,-62.59 1002.96,-62.13 975.67,-54 872.83,-23.37 745.15,-18.72 681.93,-18.5"/>
+<polygon fill="black" stroke="black" points="682.05,-15 672.05,-18.51 682.05,-22 682.05,-15"/>
+<text xml:space="preserve" text-anchor="start" x="1009.06" y="-56.25" font-family="Times,serif" font-size="10.00">neighbors</text>
 </g>
 <!-- (&#39;neighbors&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge44" class="edge">
+<g id="edge49" class="edge">
 <title>(&#39;neighbors&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M371.36,-99.94C376.76,-89.6 384.03,-79.12 393.49,-72 452.89,-27.28 544.06,-19.49 590.35,-18.63"/>
-<polygon fill="black" stroke="black" points="368.31,-98.2 367.23,-108.74 374.65,-101.18 368.31,-98.2"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1057.44,-125.67C1053.21,-103.76 1051.62,-75.81 1063.17,-54 1068.08,-44.73 1076.66,-37.46 1085.43,-32.01"/>
+<polygon fill="black" stroke="black" points="1054,-126.35 1059.59,-135.36 1060.84,-124.84 1054,-126.35"/>
+<text xml:space="preserve" text-anchor="start" x="1063.17" y="-56.25" font-family="Times,serif" font-size="10.00">neighbors</text>
 </g>
 <!-- (&#39;alive&#39;,) -->
-<g id="node9" class="node">
+<g id="node6" class="node">
 <title>(&#39;alive&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="420.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="409.24" y="-131.36" font-family="Times,serif" font-size="12.00">alive</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="449.67" cy="-162.42" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="438.42" y="-158.3" font-family="Times,serif" font-size="12.00">alive</text>
 </g>
 <!-- (&#39;alive&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
 <g id="edge9" class="edge">
 <title>(&#39;alive&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M420.49,-116.94C420.49,-98.72 420.49,-69.87 420.49,-48.2"/>
-<polygon fill="black" stroke="black" points="423.99,-48.22 420.49,-38.22 416.99,-48.22 423.99,-48.22"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M439.76,-146.29C426.21,-123.54 406.02,-80.37 428.42,-54 450.47,-28.06 548.09,-21.3 603.65,-19.57"/>
+<polygon fill="black" stroke="black" points="603.41,-23.08 613.31,-19.31 603.22,-16.08 603.41,-23.08"/>
+<text xml:space="preserve" text-anchor="start" x="428.42" y="-56.25" font-family="Times,serif" font-size="10.00">alive</text>
 </g>
 <!-- (&#39;alive&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge45" class="edge">
+<g id="edge55" class="edge">
 <title>(&#39;alive&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M427.05,-106.09C431.13,-94.11 437.55,-80.91 447.49,-72 487.97,-35.71 552.88,-24.26 590.31,-20.66"/>
-<polygon fill="black" stroke="black" points="423.73,-104.99 424.25,-115.57 430.44,-106.97 423.73,-104.99"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M450.78,-132.1C453.43,-107.05 461.53,-72.26 485.42,-54 497.5,-44.77 962.88,-25.19 1085.38,-20.18"/>
+<polygon fill="black" stroke="black" points="447.29,-131.74 449.99,-141.99 454.27,-132.3 447.29,-131.74"/>
+<text xml:space="preserve" text-anchor="start" x="485.42" y="-56.25" font-family="Times,serif" font-size="10.00">alive</text>
+</g>
+<!-- (&#39;field_grid&#39;,) -->
+<g id="node7" class="node">
+<title>(&#39;field_grid&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="299.67" cy="-162.42" rx="25.55" ry="25.55"/>
+<text xml:space="preserve" text-anchor="start" x="276.8" y="-158.3" font-family="Times,serif" font-size="12.00">field_grid</text>
+</g>
+<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;field&#39;,) -->
+<g id="edge32" class="edge">
+<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;field&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M275.7,-133.59C261.63,-115.43 245.1,-90.49 237.17,-65.25 234.33,-56.21 233.79,-45.67 234.04,-36.95"/>
+<polygon fill="black" stroke="black" points="272.85,-135.63 281.83,-141.25 278.32,-131.25 272.85,-135.63"/>
+<text xml:space="preserve" text-anchor="start" x="237.17" y="-56.25" font-family="Times,serif" font-size="10.00">field_grid</text>
+</g>
+<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
+<g id="edge5" class="edge">
+<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M291.76,-137.17C285.53,-112.93 280.9,-76.15 301.17,-54 321.28,-32.04 518.12,-23.04 603.5,-20.14"/>
+<polygon fill="black" stroke="black" points="603.38,-23.65 613.26,-19.82 603.15,-16.65 603.38,-23.65"/>
+<text xml:space="preserve" text-anchor="start" x="301.17" y="-56.25" font-family="Times,serif" font-size="10.00">field_grid</text>
+</g>
+<!-- (&#39;field_grid&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
+<g id="edge26" class="edge">
+<title>(&#39;field_grid&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M309.22,-138.13C321.15,-112.42 344.2,-72.28 378.17,-54 393.62,-45.69 923.01,-25.93 1074.53,-20.44"/>
+<polygon fill="black" stroke="black" points="1074.21,-23.95 1084.08,-20.09 1073.96,-16.96 1074.21,-23.95"/>
+<text xml:space="preserve" text-anchor="start" x="378.17" y="-56.25" font-family="Times,serif" font-size="10.00">field_grid</text>
 </g>
 <!-- (&#39;fates&#39;,) -->
-<g id="node10" class="node">
+<g id="node8" class="node">
 <title>(&#39;fates&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="474.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="463.61" y="-131.36" font-family="Times,serif" font-size="12.00">fates</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="534.67" cy="-162.42" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="523.8" y="-158.3" font-family="Times,serif" font-size="12.00">fates</text>
 </g>
 <!-- (&#39;fates&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge11" class="edge">
+<g id="edge33" class="edge">
 <title>(&#39;fates&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M463.29,-107.56C458.57,-96.48 452.92,-83.55 447.49,-72 441.86,-60.04 435.11,-46.79 429.77,-36.53"/>
-<polygon fill="black" stroke="black" points="459.96,-108.67 467.07,-116.52 466.41,-105.94 459.96,-108.67"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M519.99,-136.26C508.38,-112.69 496.87,-77.66 514.92,-54 526.99,-38.18 581.09,-27.76 614.9,-22.66"/>
+<polygon fill="black" stroke="black" points="516.76,-137.64 524.52,-144.85 522.95,-134.37 516.76,-137.64"/>
+<text xml:space="preserve" text-anchor="start" x="514.92" y="-56.25" font-family="Times,serif" font-size="10.00">fates</text>
 </g>
 <!-- (&#39;fates&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge47" class="edge">
+<g id="edge24" class="edge">
 <title>(&#39;fates&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M478.29,-117.15C482.1,-103.39 489.21,-84.46 501.49,-72 522.68,-50.5 554.15,-36.97 579.26,-28.96"/>
-<polygon fill="black" stroke="black" points="580.26,-32.32 588.84,-26.1 578.26,-25.61 580.26,-32.32"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M531.75,-143.85C528.84,-119.66 527.89,-76.51 552.92,-54 572.28,-36.59 948.75,-23.91 1074.31,-20.15"/>
+<polygon fill="black" stroke="black" points="1074.25,-23.66 1084.14,-19.86 1074.05,-16.66 1074.25,-23.66"/>
+<text xml:space="preserve" text-anchor="start" x="552.92" y="-56.25" font-family="Times,serif" font-size="10.00">fates</text>
 </g>
 <!-- (&#39;scalar&#39;,) -->
-<g id="node11" class="node">
+<g id="node9" class="node">
 <title>(&#39;scalar&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="152.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="138.99" y="-131.36" font-family="Times,serif" font-size="12.00">scalar</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="189.67" cy="-162.42" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="start" x="176.17" y="-158.3" font-family="Times,serif" font-size="12.00">scalar</text>
 </g>
 <!-- (&#39;scalar&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge12" class="edge">
+<g id="edge35" class="edge">
 <title>(&#39;scalar&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M158.63,-105.94C162.64,-93.82 169.12,-80.55 179.49,-72 211.96,-45.22 336.57,-28.32 392.74,-21.92"/>
-<polygon fill="black" stroke="black" points="155.27,-104.99 155.92,-115.56 162,-106.89 155.27,-104.99"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M185.64,-132.74C183.96,-108.11 186.14,-73.58 207.42,-54 237.38,-26.45 523.36,-20.49 614.75,-19.29"/>
+<polygon fill="black" stroke="black" points="182.13,-132.8 186.57,-142.42 189.1,-132.13 182.13,-132.8"/>
+<text xml:space="preserve" text-anchor="start" x="207.42" y="-56.25" font-family="Times,serif" font-size="10.00">scalar</text>
 </g>
 <!-- (&#39;divisions&#39;,) -->
-<g id="node12" class="node">
+<g id="node10" class="node">
 <title>(&#39;divisions&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="533.49" cy="-135.48" rx="23.49" ry="23.49"/>
-<text xml:space="preserve" text-anchor="start" x="512.49" y="-131.36" font-family="Times,serif" font-size="12.00">divisions</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="768.67" cy="-162.42" rx="79.17" ry="79.17"/>
+<text xml:space="preserve" text-anchor="start" x="747.67" y="-173.55" font-family="Times,serif" font-size="12.00">divisions</text>
+<text xml:space="preserve" text-anchor="start" x="751.8" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: []</text>
+<text xml:space="preserve" text-anchor="start" x="715.05" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[list[node]]</text>
 </g>
 <!-- (&#39;divisions&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge13" class="edge">
+<g id="edge34" class="edge">
 <title>(&#39;divisions&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M520.86,-102.12C515.83,-91.77 509.35,-80.74 501.49,-72 486.54,-55.38 465.26,-41.72 448.27,-32.44"/>
-<polygon fill="black" stroke="black" points="517.63,-103.49 524.94,-111.16 524.01,-100.6 517.63,-103.49"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M766.27,-72.01C763.64,-65.51 760.18,-59.4 755.67,-54 734.88,-29.09 696.71,-21.59 670.53,-19.51"/>
+<polygon fill="black" stroke="black" points="762.81,-72.68 769.28,-81.07 769.45,-70.48 762.81,-72.68"/>
+<text xml:space="preserve" text-anchor="start" x="762.17" y="-56.25" font-family="Times,serif" font-size="10.00">divisions</text>
 </g>
 <!-- (&#39;divisions&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge48" class="edge">
+<g id="edge30" class="edge">
 <title>(&#39;divisions&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M542.42,-112.96C548.12,-100.43 556.17,-84.67 565.49,-72 572.55,-62.4 581.39,-52.94 589.86,-44.74"/>
-<polygon fill="black" stroke="black" points="592.12,-47.41 597.03,-38.02 587.33,-42.31 592.12,-47.41"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M801.48,-89.3C810.84,-75.6 822.34,-62.82 836.17,-54 874.75,-29.42 1006.51,-22.07 1074.05,-19.89"/>
+<polygon fill="black" stroke="black" points="1074.08,-23.4 1083.97,-19.6 1073.87,-16.4 1074.08,-23.4"/>
+<text xml:space="preserve" text-anchor="start" x="836.17" y="-56.25" font-family="Times,serif" font-size="10.00">divisions</text>
 </g>
 <!-- (&#39;deaths&#39;,) -->
-<g id="node13" class="node">
+<g id="node11" class="node">
 <title>(&#39;deaths&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="592.49" cy="-135.48" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="577.49" y="-131.36" font-family="Times,serif" font-size="12.00">deaths</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="944.67" cy="-162.42" rx="79.17" ry="79.17"/>
+<text xml:space="preserve" text-anchor="start" x="929.67" y="-173.55" font-family="Times,serif" font-size="12.00">deaths</text>
+<text xml:space="preserve" text-anchor="start" x="927.8" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: []</text>
+<text xml:space="preserve" text-anchor="start" x="891.05" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[list[node]]</text>
 </g>
 <!-- (&#39;deaths&#39;,)&#45;&gt;(&#39;rules&#39;,) -->
-<g id="edge14" class="edge">
+<g id="edge36" class="edge">
 <title>(&#39;deaths&#39;,)&#45;&gt;(&#39;rules&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M585.62,-106.09C581.5,-94.22 575.12,-81.1 565.49,-72 532.65,-41 480.22,-27.84 448.22,-22.48"/>
-<polygon fill="black" stroke="black" points="582.22,-106.92 588.47,-115.47 588.91,-104.88 582.22,-106.92"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M905.41,-80.39C897.48,-70.21 888.27,-60.95 877.67,-54 844.04,-31.94 725.3,-23.18 670.62,-20.26"/>
+<polygon fill="black" stroke="black" points="902.45,-82.27 911.15,-88.32 908.12,-78.17 902.45,-82.27"/>
+<text xml:space="preserve" text-anchor="start" x="890.98" y="-56.25" font-family="Times,serif" font-size="10.00">deaths</text>
 </g>
 <!-- (&#39;deaths&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge49" class="edge">
-<title>(&#39;deaths&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M596.59,-116.94C600.87,-98.63 607.66,-69.6 612.73,-47.9"/>
-<polygon fill="black" stroke="black" points="616.13,-48.71 615,-38.18 609.32,-47.12 616.13,-48.71"/>
-</g>
-<!-- (&#39;ode_in_H&#39;,) -->
-<g id="node15" class="node">
-<title>(&#39;ode_in_H&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1419.49" cy="-135.48" rx="26.37" ry="26.37"/>
-<text xml:space="preserve" text-anchor="start" x="1395.86" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_H</text>
-</g>
-<!-- (&#39;ode_in_H&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge16" class="edge">
-<title>(&#39;ode_in_H&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1401.34,-101.22C1395.84,-91.64 1389.63,-81.28 1383.49,-72 1375.47,-59.89 1365.66,-46.86 1357.75,-36.75"/>
-<polygon fill="black" stroke="black" points="1398.28,-102.92 1406.24,-109.9 1404.37,-99.47 1398.28,-102.92"/>
-</g>
-<!-- (&#39;systemic_ode&#39;,) -->
-<g id="node22" class="node">
-<title>(&#39;systemic_ode&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="1646.96,-36 1576.01,-36 1576.01,0 1646.96,0 1646.96,-36"/>
-<text xml:space="preserve" text-anchor="start" x="1579.61" y="-13.88" font-family="Times,serif" font-size="12.00">systemic_ode</text>
-</g>
-<!-- (&#39;ode_in_H&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge25" class="edge">
-<title>(&#39;ode_in_H&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1428.62,-109.95C1434.53,-97.07 1443.4,-81.93 1455.49,-72 1486.66,-46.39 1530.84,-32.91 1564.23,-25.97"/>
-<polygon fill="black" stroke="black" points="1564.47,-29.49 1573.62,-24.15 1563.14,-22.62 1564.47,-29.49"/>
-</g>
-<!-- (&#39;ode_in_I&#39;,) -->
-<g id="node16" class="node">
-<title>(&#39;ode_in_I&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1487.49" cy="-135.48" rx="23.49" ry="23.49"/>
-<text xml:space="preserve" text-anchor="start" x="1466.49" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_I</text>
-</g>
-<!-- (&#39;ode_in_I&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge17" class="edge">
-<title>(&#39;ode_in_I&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1475.24,-102.06C1470.06,-91.49 1463.18,-80.35 1454.49,-72 1431.85,-50.26 1398.61,-36.01 1374.41,-27.82"/>
-<polygon fill="black" stroke="black" points="1471.94,-103.24 1479.24,-110.92 1478.32,-100.37 1471.94,-103.24"/>
-</g>
-<!-- (&#39;ode_in_I&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge26" class="edge">
-<title>(&#39;ode_in_I&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1495.45,-112.64C1500.98,-99.69 1509.36,-83.6 1520.49,-72 1533.05,-58.9 1549.55,-48 1565.05,-39.55"/>
-<polygon fill="black" stroke="black" points="1566.44,-42.77 1573.69,-35.05 1563.21,-36.56 1566.44,-42.77"/>
-</g>
-<!-- (&#39;ode_in_M&#39;,) -->
-<g id="node17" class="node">
-<title>(&#39;ode_in_M&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1556.49" cy="-135.48" rx="27.2" ry="27.2"/>
-<text xml:space="preserve" text-anchor="start" x="1532.11" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_M</text>
-</g>
-<!-- (&#39;ode_in_M&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge18" class="edge">
-<title>(&#39;ode_in_M&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1541.5,-98.98C1535.85,-89.08 1528.55,-79.1 1519.49,-72 1476.52,-38.36 1412.43,-26.01 1374.6,-21.52"/>
-<polygon fill="black" stroke="black" points="1538.37,-100.55 1546.09,-107.81 1544.58,-97.32 1538.37,-100.55"/>
-</g>
-<!-- (&#39;ode_in_M&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge27" class="edge">
-<title>(&#39;ode_in_M&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1568.15,-109.99C1576.94,-91.53 1589.01,-66.19 1598.18,-46.94"/>
-<polygon fill="black" stroke="black" points="1601.28,-48.58 1602.42,-38.05 1594.96,-45.57 1601.28,-48.58"/>
-</g>
-<!-- (&#39;ode_in_K&#39;,) -->
-<g id="node18" class="node">
-<title>(&#39;ode_in_K&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1198.49" cy="-135.48" rx="26.37" ry="26.37"/>
-<text xml:space="preserve" text-anchor="start" x="1174.86" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_K</text>
-</g>
-<!-- (&#39;ode_in_K&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge19" class="edge">
-<title>(&#39;ode_in_K&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1213.04,-99.83C1218.4,-89.95 1225.22,-79.78 1233.49,-72 1256.04,-50.8 1288.64,-36.54 1312.5,-28.2"/>
-<polygon fill="black" stroke="black" points="1210.02,-98.03 1208.67,-108.54 1216.28,-101.17 1210.02,-98.03"/>
-</g>
-<!-- (&#39;ode_in_K&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge28" class="edge">
-<title>(&#39;ode_in_K&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1206.39,-109.35C1211.87,-96.12 1220.55,-80.84 1233.49,-72 1260.33,-53.64 1468.29,-32.27 1563.8,-23.31"/>
-<polygon fill="black" stroke="black" points="1564,-26.8 1573.64,-22.39 1563.36,-19.83 1564,-26.8"/>
-</g>
-<!-- (&#39;ode_in_E&#39;,) -->
-<g id="node19" class="node">
-<title>(&#39;ode_in_E&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1268.49" cy="-135.48" rx="25.55" ry="25.55"/>
-<text xml:space="preserve" text-anchor="start" x="1245.61" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_E</text>
-</g>
-<!-- (&#39;ode_in_E&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge20" class="edge">
-<title>(&#39;ode_in_E&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1285.6,-101.97C1291.05,-92.17 1297.28,-81.5 1303.49,-72 1311.43,-59.84 1321.24,-46.81 1329.16,-36.71"/>
-<polygon fill="black" stroke="black" points="1282.69,-100 1280.97,-110.45 1288.83,-103.36 1282.69,-100"/>
-</g>
-<!-- (&#39;ode_in_E&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge29" class="edge">
-<title>(&#39;ode_in_E&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1276.24,-110.13C1281.74,-96.81 1290.49,-81.19 1303.49,-72 1344.68,-42.88 1488.54,-28.1 1564.18,-22.19"/>
-<polygon fill="black" stroke="black" points="1564.05,-25.71 1573.76,-21.47 1563.52,-18.73 1564.05,-25.71"/>
-</g>
-<!-- (&#39;ode_in_DH&#39;,) -->
-<g id="node20" class="node">
-<title>(&#39;ode_in_DH&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1343.49" cy="-135.48" rx="31.32" ry="31.32"/>
-<text xml:space="preserve" text-anchor="start" x="1315.36" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_DH</text>
-</g>
-<!-- (&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
-<g id="edge21" class="edge">
-<title>(&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1343.49,-91.82C1343.49,-72.87 1343.49,-51.6 1343.49,-36.97"/>
-<polygon fill="black" stroke="black" points="1339.99,-91.72 1343.49,-101.72 1346.99,-91.72 1339.99,-91.72"/>
-</g>
-<!-- (&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge30" class="edge">
-<title>(&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1356.14,-105.96C1362.9,-93.79 1372.36,-80.47 1384.49,-72 1438.24,-34.45 1514.87,-23.2 1563.9,-20"/>
-<polygon fill="black" stroke="black" points="1563.83,-23.51 1573.62,-19.46 1563.44,-16.52 1563.83,-23.51"/>
-</g>
-<!-- (&#39;ode_state&#39;,) -->
-<g id="node21" class="node">
-<title>(&#39;ode_state&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1864.49" cy="-135.48" rx="24.72" ry="24.72"/>
-<text xml:space="preserve" text-anchor="start" x="1842.36" y="-131.36" font-family="Times,serif" font-size="12.00">ode_state</text>
-</g>
-<!-- (&#39;ode_state&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge22" class="edge">
-<title>(&#39;ode_state&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1852.51,-100.72C1847.24,-90.15 1840.04,-79.33 1830.49,-72 1776.51,-30.54 1694.73,-20.95 1647.89,-19.07"/>
-<polygon fill="black" stroke="black" points="1849.24,-102 1856.52,-109.7 1855.64,-99.14 1849.24,-102"/>
-</g>
-<!-- (&#39;recruit_drivers&#39;,) -->
-<g id="node23" class="node">
-<title>(&#39;recruit_drivers&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1116.49" cy="-135.48" rx="37.92" ry="37.92"/>
-<text xml:space="preserve" text-anchor="start" x="1082.36" y="-131.36" font-family="Times,serif" font-size="12.00">recruit_drivers</text>
-</g>
-<!-- (&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge23" class="edge">
-<title>(&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1140.93,-92.04C1147.3,-84.22 1154.85,-76.97 1163.49,-72 1198.96,-51.6 1475.11,-29.18 1575.32,-21.64"/>
-<polygon fill="black" stroke="black" points="1138.31,-89.7 1135.15,-99.81 1143.93,-93.88 1138.31,-89.7"/>
-</g>
-<!-- (&#39;immune&#39;,) -->
-<g id="node32" class="node">
-<title>(&#39;immune&#39;,)</title>
-<polygon fill="none" stroke="black" stroke-width="2" points="1067.49,-36 1013.49,-36 1013.49,0 1067.49,0 1067.49,-36"/>
-<text xml:space="preserve" text-anchor="start" x="1021.36" y="-13.88" font-family="Times,serif" font-size="12.00">immune</text>
-</g>
-<!-- (&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;immune&#39;,) -->
-<g id="edge38" class="edge">
-<title>(&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;immune&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1095.72,-102.93C1084.04,-85.17 1069.6,-63.23 1058.41,-46.24"/>
-<polygon fill="black" stroke="black" points="1061.5,-44.56 1053.08,-38.13 1055.65,-48.41 1061.5,-44.56"/>
-</g>
-<!-- (&#39;sig_1&#39;,) -->
-<g id="node24" class="node">
-<title>(&#39;sig_1&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1917.49" cy="-262.99" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="start" x="1904.74" y="-258.87" font-family="Times,serif" font-size="12.00">sig_1</text>
-</g>
-<!-- (&#39;sig_1&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge24" class="edge">
-<title>(&#39;sig_1&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1924.11,-233.45C1931.86,-192.18 1938.94,-115.96 1898.49,-72 1865.16,-35.79 1717.17,-24.02 1647.71,-20.44"/>
-<polygon fill="black" stroke="black" points="1920.71,-232.61 1922.15,-243.11 1927.57,-234.01 1920.71,-232.61"/>
-</g>
-<!-- (&#39;ode_in_V&#39;,) -->
-<g id="node25" class="node">
-<title>(&#39;ode_in_V&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1963.49" cy="-353.39" rx="26.37" ry="26.37"/>
-<text xml:space="preserve" text-anchor="start" x="1939.86" y="-349.26" font-family="Times,serif" font-size="12.00">ode_in_V</text>
-</g>
-<!-- (&#39;ode_in_V&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
 <g id="edge31" class="edge">
-<title>(&#39;ode_in_V&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1969.19,-326.94C1979.81,-272.14 1995.9,-142.27 1928.49,-72 1892.17,-34.15 1738.23,-23.31 1659.01,-20.22"/>
-<polygon fill="black" stroke="black" points="1659.52,-16.74 1649.4,-19.87 1659.27,-23.73 1659.52,-16.74"/>
-</g>
-<!-- (&#39;ode_in_L&#39;,) -->
-<g id="node26" class="node">
-<title>(&#39;ode_in_L&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1595.49" cy="-441.31" rx="25.55" ry="25.55"/>
-<text xml:space="preserve" text-anchor="start" x="1572.61" y="-437.18" font-family="Times,serif" font-size="12.00">ode_in_L</text>
-</g>
-<!-- (&#39;ode_in_L&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge32" class="edge">
-<title>(&#39;ode_in_L&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1596.45,-414.9C1599.25,-341.11 1607.38,-127.02 1610.37,-48.4"/>
-<polygon fill="black" stroke="black" points="1613.86,-48.63 1610.75,-38.5 1606.87,-48.36 1613.86,-48.63"/>
-</g>
-<!-- (&#39;ode_in_C&#39;,) -->
-<g id="node27" class="node">
-<title>(&#39;ode_in_C&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1633.49" cy="-528.82" rx="25.96" ry="25.96"/>
-<text xml:space="preserve" text-anchor="start" x="1610.24" y="-524.69" font-family="Times,serif" font-size="12.00">ode_in_C</text>
-</g>
-<!-- (&#39;ode_in_C&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge33" class="edge">
-<title>(&#39;ode_in_C&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1637.32,-502.32C1642.05,-468.57 1649.49,-407.15 1649.49,-354.39 1649.49,-354.39 1649.49,-354.39 1649.49,-261.99 1649.49,-183.79 1630.04,-93.13 1618.97,-47.85"/>
-<polygon fill="black" stroke="black" points="1622.41,-47.16 1616.59,-38.3 1615.61,-48.85 1622.41,-47.16"/>
-</g>
-<!-- (&#39;ode_in_F&#39;,) -->
-<g id="node28" class="node">
-<title>(&#39;ode_in_F&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1672.49" cy="-615.92" rx="25.14" ry="25.14"/>
-<text xml:space="preserve" text-anchor="start" x="1649.99" y="-611.79" font-family="Times,serif" font-size="12.00">ode_in_F</text>
-</g>
-<!-- (&#39;ode_in_F&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge34" class="edge">
-<title>(&#39;ode_in_F&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1676,-590.11C1680.44,-556.63 1687.49,-495.1 1687.49,-442.31 1687.49,-442.31 1687.49,-442.31 1687.49,-261.99 1687.49,-175.88 1683.79,-150.99 1649.49,-72 1645.58,-62.99 1639.95,-54 1634.23,-46.06"/>
-<polygon fill="black" stroke="black" points="1637.05,-43.99 1628.22,-38.15 1631.48,-48.23 1637.05,-43.99"/>
-</g>
-<!-- (&#39;ode_in_G_ki&#39;,) -->
-<g id="node29" class="node">
-<title>(&#39;ode_in_G_ki&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1725.49" cy="-711.67" rx="34.62" ry="34.62"/>
-<text xml:space="preserve" text-anchor="start" x="1694.36" y="-707.55" font-family="Times,serif" font-size="12.00">ode_in_G_ki</text>
-</g>
-<!-- (&#39;ode_in_G_ki&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge35" class="edge">
-<title>(&#39;ode_in_G_ki&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1725.49,-676.34C1725.49,-639.96 1725.49,-580.84 1725.49,-529.82 1725.49,-529.82 1725.49,-529.82 1725.49,-261.99 1725.49,-175.32 1728.64,-144.73 1681.49,-72 1674.3,-60.92 1663.97,-51.27 1653.43,-43.35"/>
-<polygon fill="black" stroke="black" points="1655.63,-40.62 1645.44,-37.72 1651.6,-46.34 1655.63,-40.62"/>
-</g>
-<!-- (&#39;ode_in_B_ei&#39;,) -->
-<g id="node30" class="node">
-<title>(&#39;ode_in_B_ei&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1787.49" cy="-135.48" rx="33.8" ry="33.8"/>
-<text xml:space="preserve" text-anchor="start" x="1757.11" y="-131.36" font-family="Times,serif" font-size="12.00">ode_in_B_ei</text>
-</g>
-<!-- (&#39;ode_in_B_ei&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
-<g id="edge36" class="edge">
-<title>(&#39;ode_in_B_ei&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1770.11,-105.63C1761.97,-93.98 1751.43,-81.16 1739.49,-72 1715.55,-53.64 1684.33,-40.55 1658.73,-31.97"/>
-<polygon fill="black" stroke="black" points="1659.8,-28.64 1649.21,-28.92 1657.66,-35.3 1659.8,-28.64"/>
+<title>(&#39;deaths&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M936.24,-82.87C938.35,-72.29 942.42,-62.26 949.42,-54 965.23,-35.35 1030.53,-26.15 1074.16,-22"/>
+<polygon fill="black" stroke="black" points="1074.4,-25.49 1084.05,-21.11 1073.78,-18.52 1074.4,-25.49"/>
+<text xml:space="preserve" text-anchor="start" x="949.42" y="-56.25" font-family="Times,serif" font-size="10.00">deaths</text>
 </g>
 <!-- (&#39;activations&#39;,) -->
-<g id="node31" class="node">
+<g id="node12" class="node">
 <title>(&#39;activations&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="974.49" cy="-135.48" rx="28.02" ry="28.02"/>
-<text xml:space="preserve" text-anchor="start" x="949.36" y="-131.36" font-family="Times,serif" font-size="12.00">activations</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1783.67" cy="-162.42" rx="28.02" ry="28.02"/>
+<text xml:space="preserve" text-anchor="start" x="1758.55" y="-158.3" font-family="Times,serif" font-size="12.00">activations</text>
+</g>
+<!-- (&#39;immune&#39;,) -->
+<g id="node38" class="node">
+<title>(&#39;immune&#39;,)</title>
+<polygon fill="none" stroke="black" stroke-width="2" points="1918.67,-36 1864.67,-36 1864.67,0 1918.67,0 1918.67,-36"/>
+<text xml:space="preserve" text-anchor="start" x="1872.55" y="-13.88" font-family="Times,serif" font-size="12.00">immune</text>
 </g>
 <!-- (&#39;activations&#39;,)&#45;&gt;(&#39;immune&#39;,) -->
-<g id="edge37" class="edge">
+<g id="edge47" class="edge">
 <title>(&#39;activations&#39;,)&#45;&gt;(&#39;immune&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M993.92,-100.49C1005.86,-79.6 1020.66,-53.69 1030.33,-36.77"/>
-<polygon fill="black" stroke="black" points="991,-98.54 989.07,-108.96 997.07,-102.02 991,-98.54"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1797.26,-124.97C1806.79,-102.76 1821.12,-74.75 1839.67,-54 1846.49,-46.37 1855.31,-39.63 1863.75,-34.15"/>
+<polygon fill="black" stroke="black" points="1794.14,-123.38 1793.56,-133.95 1800.61,-126.05 1794.14,-123.38"/>
+<text xml:space="preserve" text-anchor="start" x="1839.67" y="-56.25" font-family="Times,serif" font-size="10.00">activations</text>
 </g>
 <!-- (&#39;activations&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge50" class="edge">
+<g id="edge27" class="edge">
 <title>(&#39;activations&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M963.36,-108.79C956.38,-95.73 946.1,-80.79 932.49,-72 887.99,-43.27 733.85,-27.8 659.81,-21.88"/>
-<polygon fill="black" stroke="black" points="660.39,-18.41 650.15,-21.13 659.85,-25.39 660.39,-18.41"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1772.37,-136.15C1758.57,-109.08 1732.33,-68.09 1694.67,-54 1595.67,-16.94 1270.03,-17.1 1155.2,-18.38"/>
+<polygon fill="black" stroke="black" points="1155.29,-14.88 1145.33,-18.5 1155.37,-21.88 1155.29,-14.88"/>
+<text xml:space="preserve" text-anchor="start" x="1714.4" y="-56.25" font-family="Times,serif" font-size="10.00">activations</text>
+</g>
+<!-- (&#39;ode_state&#39;,) -->
+<g id="node13" class="node">
+<title>(&#39;ode_state&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3447.67" cy="-162.42" rx="24.72" ry="24.72"/>
+<text xml:space="preserve" text-anchor="start" x="3425.55" y="-158.3" font-family="Times,serif" font-size="12.00">ode_state</text>
+</g>
+<!-- (&#39;systemic_ode&#39;,) -->
+<g id="node37" class="node">
+<title>(&#39;systemic_ode&#39;,)</title>
+<polygon fill="none" stroke="black" stroke-width="2" points="3002.15,-36 2931.2,-36 2931.2,0 3002.15,0 3002.15,-36"/>
+<text xml:space="preserve" text-anchor="start" x="2934.8" y="-13.88" font-family="Times,serif" font-size="12.00">systemic_ode</text>
+</g>
+<!-- (&#39;ode_state&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge45" class="edge">
+<title>(&#39;ode_state&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3440.16,-126.6C3435.13,-111.21 3426.91,-94.16 3413.67,-83.25 3351.13,-31.7 3098.06,-21.51 3003,-19.5"/>
+<polygon fill="black" stroke="black" points="3436.73,-127.32 3442.87,-135.96 3443.45,-125.38 3436.73,-127.32"/>
+<text xml:space="preserve" text-anchor="start" x="3374.32" y="-56.25" font-family="Times,serif" font-size="10.00">ode_state</text>
+</g>
+<!-- (&#39;recruit_drivers&#39;,) -->
+<g id="node14" class="node">
+<title>(&#39;recruit_drivers&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1986.67" cy="-162.42" rx="37.92" ry="37.92"/>
+<text xml:space="preserve" text-anchor="start" x="1952.55" y="-158.3" font-family="Times,serif" font-size="12.00">recruit_drivers</text>
+</g>
+<!-- (&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge43" class="edge">
+<title>(&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2005.71,-116.45C2012.86,-104.11 2022.13,-91.8 2033.67,-83.25 2076.66,-51.41 2097.49,-61.69 2150.42,-54 2228.15,-42.72 2782.44,-24.76 2930.43,-20.12"/>
+<polygon fill="black" stroke="black" points="2002.8,-114.47 2001.14,-124.93 2008.96,-117.79 2002.8,-114.47"/>
+<text xml:space="preserve" text-anchor="start" x="2150.42" y="-56.25" font-family="Times,serif" font-size="10.00">recruit_drivers</text>
+</g>
+<!-- (&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;immune&#39;,) -->
+<g id="edge23" class="edge">
+<title>(&#39;recruit_drivers&#39;,)&#45;&gt;(&#39;immune&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1969.37,-127.86C1957.57,-106.08 1941,-77.49 1923.67,-54 1921.59,-51.18 1919.31,-48.32 1916.97,-45.53"/>
+<polygon fill="black" stroke="black" points="1919.61,-43.23 1910.37,-38.04 1914.36,-47.86 1919.61,-43.23"/>
+<text xml:space="preserve" text-anchor="start" x="1931.49" y="-56.25" font-family="Times,serif" font-size="10.00">recruit_drivers</text>
+</g>
+<!-- (&#39;sig_1&#39;,) -->
+<g id="node15" class="node">
+<title>(&#39;sig_1&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3525.67" cy="-162.42" rx="34.98" ry="34.98"/>
+<text xml:space="preserve" text-anchor="start" x="3512.92" y="-173.55" font-family="Times,serif" font-size="12.00">sig_1</text>
+<text xml:space="preserve" text-anchor="start" x="3509.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3504.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;sig_1&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge44" class="edge">
+<title>(&#39;sig_1&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3508.04,-118.99C3501.23,-106.3 3492.44,-93.15 3481.67,-83.25 3458.65,-62.08 3447.95,-61.83 3417.67,-54 3339.46,-33.77 3095.64,-23.45 3002.94,-20.18"/>
+<polygon fill="black" stroke="black" points="3504.77,-120.29 3512.4,-127.65 3511.03,-117.14 3504.77,-120.29"/>
+<text xml:space="preserve" text-anchor="start" x="3455.72" y="-56.25" font-family="Times,serif" font-size="10.00">sig_1</text>
+</g>
+<!-- (&#39;ode_in_H&#39;,) -->
+<g id="node16" class="node">
+<title>(&#39;ode_in_H&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2107.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2084.05" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_H</text>
+<text xml:space="preserve" text-anchor="start" x="2091.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2064.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_H&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge40" class="edge">
+<title>(&#39;ode_in_H&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2157.35,-103.55C2165.07,-96.21 2173.28,-89.2 2181.67,-83.25 2240.77,-41.38 2326.89,-26.61 2372.56,-21.54"/>
+<polygon fill="black" stroke="black" points="2154.93,-101.02 2150.27,-110.54 2159.84,-106 2154.93,-101.02"/>
+<text xml:space="preserve" text-anchor="start" x="2231.1" y="-56.25" font-family="Times,serif" font-size="10.00">H</text>
+</g>
+<!-- (&#39;ode_in_H&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge13" class="edge">
+<title>(&#39;ode_in_H&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2147.66,-110.22C2157.78,-99.99 2169.32,-90.26 2181.67,-83.25 2207.72,-68.48 2283.52,-58.06 2313.17,-54 2538.31,-23.15 2810.54,-19.14 2918.87,-18.86"/>
+<polygon fill="black" stroke="black" points="2918.84,-22.36 2928.83,-18.85 2918.83,-15.36 2918.84,-22.36"/>
+<text xml:space="preserve" text-anchor="start" x="2313.17" y="-56.25" font-family="Times,serif" font-size="10.00">H</text>
+</g>
+<!-- (&#39;ode_in_I&#39;,) -->
+<g id="node17" class="node">
+<title>(&#39;ode_in_I&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2551.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2530.67" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_I</text>
+<text xml:space="preserve" text-anchor="start" x="2535.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2508.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_I&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge41" class="edge">
+<title>(&#39;ode_in_I&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2521.39,-92C2512.97,-78.1 2502.74,-64.55 2490.67,-54 2474.74,-40.07 2452.55,-31.26 2434.58,-25.97"/>
+<polygon fill="black" stroke="black" points="2518.16,-93.4 2526.18,-100.33 2524.23,-89.91 2518.16,-93.4"/>
+<text xml:space="preserve" text-anchor="start" x="2500.18" y="-56.25" font-family="Times,serif" font-size="10.00">I</text>
+</g>
+<!-- (&#39;ode_in_I&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge22" class="edge">
+<title>(&#39;ode_in_I&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2553.6,-96.8C2557.27,-80.66 2564.18,-64.87 2576.67,-54 2602,-31.98 2820.31,-23.1 2918.81,-20.2"/>
+<polygon fill="black" stroke="black" points="2918.8,-23.7 2928.7,-19.92 2918.6,-16.7 2918.8,-23.7"/>
+<text xml:space="preserve" text-anchor="start" x="2576.67" y="-56.25" font-family="Times,serif" font-size="10.00">I</text>
+</g>
+<!-- (&#39;ode_in_M&#39;,) -->
+<g id="node18" class="node">
+<title>(&#39;ode_in_M&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2255.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2231.3" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_M</text>
+<text xml:space="preserve" text-anchor="start" x="2239.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2212.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_M&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge37" class="edge">
+<title>(&#39;ode_in_M&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2296.18,-97.05C2307.72,-81.75 2321.14,-66.32 2335.67,-54 2346.61,-44.73 2360.43,-37.05 2372.74,-31.27"/>
+<polygon fill="black" stroke="black" points="2293.59,-94.66 2290.51,-104.79 2299.24,-98.79 2293.59,-94.66"/>
+<text xml:space="preserve" text-anchor="start" x="2335.67" y="-56.25" font-family="Times,serif" font-size="10.00">M</text>
+</g>
+<!-- (&#39;ode_in_M&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge11" class="edge">
+<title>(&#39;ode_in_M&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2297.36,-111.83C2307.31,-101.64 2318.35,-91.51 2329.67,-83.25 2353.97,-65.54 2361.57,-61.55 2390.67,-54 2490.15,-28.18 2800.15,-21.27 2919.33,-19.54"/>
+<polygon fill="black" stroke="black" points="2919.12,-23.04 2929.07,-19.4 2919.03,-16.04 2919.12,-23.04"/>
+<text xml:space="preserve" text-anchor="start" x="2390.67" y="-56.25" font-family="Times,serif" font-size="10.00">M</text>
+</g>
+<!-- (&#39;ode_in_K&#39;,) -->
+<g id="node19" class="node">
+<title>(&#39;ode_in_K&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2699.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2676.05" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_K</text>
+<text xml:space="preserve" text-anchor="start" x="2683.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2656.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_K&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge42" class="edge">
+<title>(&#39;ode_in_K&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2649.32,-104.44C2641.71,-96.97 2633.71,-89.69 2625.67,-83.25 2605.88,-67.39 2600.33,-63.15 2576.67,-54 2529.09,-35.6 2470.22,-26.33 2434.88,-22.1"/>
+<polygon fill="black" stroke="black" points="2646.82,-106.89 2656.34,-111.52 2651.78,-101.95 2646.82,-106.89"/>
+<text xml:space="preserve" text-anchor="start" x="2600.98" y="-56.25" font-family="Times,serif" font-size="10.00">K</text>
+</g>
+<!-- (&#39;ode_in_K&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge15" class="edge">
+<title>(&#39;ode_in_K&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2733.9,-106.41C2748.62,-87.03 2767.46,-66.88 2789.17,-54 2828.96,-30.4 2881.71,-22.37 2919.34,-19.81"/>
+<polygon fill="black" stroke="black" points="2919.21,-23.32 2928.99,-19.26 2918.81,-16.33 2919.21,-23.32"/>
+<text xml:space="preserve" text-anchor="start" x="2789.17" y="-56.25" font-family="Times,serif" font-size="10.00">K</text>
+</g>
+<!-- (&#39;ode_in_E&#39;,) -->
+<g id="node20" class="node">
+<title>(&#39;ode_in_E&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2847.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2824.8" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_E</text>
+<text xml:space="preserve" text-anchor="start" x="2831.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2804.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_E&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge39" class="edge">
+<title>(&#39;ode_in_E&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2826.02,-88.99C2818.77,-75.4 2809.22,-62.73 2796.67,-54 2767.2,-33.48 2522.2,-23.09 2434.64,-20"/>
+<polygon fill="black" stroke="black" points="2822.71,-90.19 2830.23,-97.65 2829,-87.13 2822.71,-90.19"/>
+<text xml:space="preserve" text-anchor="start" x="2808.64" y="-56.25" font-family="Times,serif" font-size="10.00">E</text>
+</g>
+<!-- (&#39;ode_in_E&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge19" class="edge">
+<title>(&#39;ode_in_E&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2889.29,-111.61C2907.87,-89.38 2929.01,-64.08 2944.5,-45.54"/>
+<polygon fill="black" stroke="black" points="2947.12,-47.86 2950.85,-37.94 2941.75,-43.37 2947.12,-47.86"/>
+<text xml:space="preserve" text-anchor="start" x="2934.76" y="-56.25" font-family="Times,serif" font-size="10.00">E</text>
+</g>
+<!-- (&#39;ode_in_DH&#39;,) -->
+<g id="node21" class="node">
+<title>(&#39;ode_in_DH&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2403.67" cy="-162.42" rx="64.86" ry="64.86"/>
+<text xml:space="preserve" text-anchor="start" x="2375.55" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_DH</text>
+<text xml:space="preserve" text-anchor="start" x="2387.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2360.17" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: overwrite[float]</text>
+</g>
+<!-- (&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;cell_counts&#39;,) -->
+<g id="edge38" class="edge">
+<title>(&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;cell_counts&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2403.67,-85.54C2403.67,-67.34 2403.67,-49.55 2403.67,-36.95"/>
+<polygon fill="black" stroke="black" points="2400.17,-85.37 2403.67,-95.37 2407.17,-85.37 2400.17,-85.37"/>
+<text xml:space="preserve" text-anchor="start" x="2403.67" y="-56.25" font-family="Times,serif" font-size="10.00">DH</text>
+</g>
+<!-- (&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge16" class="edge">
+<title>(&#39;ode_in_DH&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2428.35,-101.57C2438.93,-83.25 2453.2,-65.04 2471.67,-54 2509.48,-31.41 2802.7,-22.58 2919.19,-19.94"/>
+<polygon fill="black" stroke="black" points="2919.11,-23.44 2929.03,-19.72 2918.96,-16.44 2919.11,-23.44"/>
+<text xml:space="preserve" text-anchor="start" x="2471.67" y="-56.25" font-family="Times,serif" font-size="10.00">DH</text>
+</g>
+<!-- (&#39;ode_in_V&#39;,) -->
+<g id="node22" class="node">
+<title>(&#39;ode_in_V&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3615.67" cy="-162.42" rx="36.75" ry="36.75"/>
+<text xml:space="preserve" text-anchor="start" x="3592.05" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_V</text>
+<text xml:space="preserve" text-anchor="start" x="3599.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3594.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_V&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge18" class="edge">
+<title>(&#39;ode_in_V&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3602.18,-127.18C3594.63,-111.89 3583.86,-94.76 3569.67,-83.25 3538,-57.55 3522.69,-61.95 3482.67,-54 3312.88,-20.28 3106.16,-17.5 3014.45,-18.18"/>
+<polygon fill="black" stroke="black" points="3014.54,-14.68 3004.58,-18.27 3014.61,-21.68 3014.54,-14.68"/>
+<text xml:space="preserve" text-anchor="start" x="3539.91" y="-56.25" font-family="Times,serif" font-size="10.00">V</text>
+</g>
+<!-- (&#39;ode_in_L&#39;,) -->
+<g id="node23" class="node">
+<title>(&#39;ode_in_L&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="2966.67" cy="-162.42" rx="35.69" ry="35.69"/>
+<text xml:space="preserve" text-anchor="start" x="2943.8" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_L</text>
+<text xml:space="preserve" text-anchor="start" x="2950.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="2945.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_L&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge14" class="edge">
+<title>(&#39;ode_in_L&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2966.67,-125.85C2966.67,-101.94 2966.67,-70.8 2966.67,-48.31"/>
+<polygon fill="black" stroke="black" points="2970.17,-48.32 2966.67,-38.32 2963.17,-48.32 2970.17,-48.32"/>
+<text xml:space="preserve" text-anchor="start" x="2966.67" y="-56.25" font-family="Times,serif" font-size="10.00">L</text>
+</g>
+<!-- (&#39;ode_in_C&#39;,) -->
+<g id="node24" class="node">
+<title>(&#39;ode_in_C&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3056.67" cy="-162.42" rx="36.22" ry="36.22"/>
+<text xml:space="preserve" text-anchor="start" x="3033.42" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_C</text>
+<text xml:space="preserve" text-anchor="start" x="3040.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3035.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_C&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge17" class="edge">
+<title>(&#39;ode_in_C&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3039.34,-129.85C3031.23,-115.46 3021.26,-98.31 3011.67,-83.25 3003.82,-70.9 2994.62,-57.59 2986.6,-46.31"/>
+<polygon fill="black" stroke="black" points="2989.47,-44.3 2980.8,-38.22 2983.78,-48.38 2989.47,-44.3"/>
+<text xml:space="preserve" text-anchor="start" x="2998.58" y="-56.25" font-family="Times,serif" font-size="10.00">C</text>
+</g>
+<!-- (&#39;ode_in_F&#39;,) -->
+<g id="node25" class="node">
+<title>(&#39;ode_in_F&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3145.67" cy="-162.42" rx="35.16" ry="35.16"/>
+<text xml:space="preserve" text-anchor="start" x="3123.17" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_F</text>
+<text xml:space="preserve" text-anchor="start" x="3129.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3124.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_F&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge21" class="edge">
+<title>(&#39;ode_in_F&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3132.81,-128.7C3125.5,-113.38 3115.11,-95.79 3101.67,-83.25 3076.72,-59.95 3041.77,-43.63 3013.68,-33.27"/>
+<polygon fill="black" stroke="black" points="3014.92,-29.99 3004.32,-29.96 3012.59,-36.59 3014.92,-29.99"/>
+<text xml:space="preserve" text-anchor="start" x="3075.96" y="-56.25" font-family="Times,serif" font-size="10.00">F</text>
+</g>
+<!-- (&#39;ode_in_G_ki&#39;,) -->
+<g id="node26" class="node">
+<title>(&#39;ode_in_G_ki&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3246.67" cy="-162.42" rx="47.35" ry="47.35"/>
+<text xml:space="preserve" text-anchor="start" x="3215.55" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_G_ki</text>
+<text xml:space="preserve" text-anchor="start" x="3230.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3225.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_G_ki&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge12" class="edge">
+<title>(&#39;ode_in_G_ki&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3224.03,-120.04C3214.91,-106.64 3203.3,-92.78 3189.67,-83.25 3136.61,-46.11 3062.26,-30.28 3014.28,-23.64"/>
+<polygon fill="black" stroke="black" points="3014.85,-20.19 3004.48,-22.37 3013.95,-27.13 3014.85,-20.19"/>
+<text xml:space="preserve" text-anchor="start" x="3157.25" y="-56.25" font-family="Times,serif" font-size="10.00">G_ki</text>
+</g>
+<!-- (&#39;ode_in_B_ei&#39;,) -->
+<g id="node27" class="node">
+<title>(&#39;ode_in_B_ei&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="3358.67" cy="-162.42" rx="46.29" ry="46.29"/>
+<text xml:space="preserve" text-anchor="start" x="3328.3" y="-173.55" font-family="Times,serif" font-size="12.00">ode_in_B_ei</text>
+<text xml:space="preserve" text-anchor="start" x="3342.17" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: 0</text>
+<text xml:space="preserve" text-anchor="start" x="3337.67" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: float</text>
+</g>
+<!-- (&#39;ode_in_B_ei&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,) -->
+<g id="edge20" class="edge">
+<title>(&#39;ode_in_B_ei&#39;,)&#45;&gt;(&#39;systemic_ode&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M3337.31,-120.53C3328.31,-106.85 3316.65,-92.69 3302.67,-83.25 3256.24,-51.88 3095.67,-31.84 3014.48,-23.48"/>
+<polygon fill="black" stroke="black" points="3014.91,-20.01 3004.6,-22.48 3014.2,-26.97 3014.91,-20.01"/>
+<text xml:space="preserve" text-anchor="start" x="3258.29" y="-56.25" font-family="Times,serif" font-size="10.00">B_ei</text>
 </g>
 <!-- (&#39;spawns&#39;,) -->
-<g id="node33" class="node">
+<g id="node28" class="node">
 <title>(&#39;spawns&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="1040.49" cy="-135.48" rx="19.78" ry="19.78"/>
-<text xml:space="preserve" text-anchor="start" x="1022.86" y="-131.36" font-family="Times,serif" font-size="12.00">spawns</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1883.67" cy="-162.42" rx="47.35" ry="47.35"/>
+<text xml:space="preserve" text-anchor="start" x="1866.05" y="-173.55" font-family="Times,serif" font-size="12.00">spawns</text>
+<text xml:space="preserve" text-anchor="start" x="1866.8" y="-157.55" font-family="Times,serif" font-size="10.00" fill="#4d4d4d">value: []</text>
+<text xml:space="preserve" text-anchor="start" x="1852.55" y="-142.3" font-family="Times,serif" font-size="10.00" fill="#666666">type: list[node]</text>
 </g>
 <!-- (&#39;spawns&#39;,)&#45;&gt;(&#39;immune&#39;,) -->
-<g id="edge39" class="edge">
+<g id="edge46" class="edge">
 <title>(&#39;spawns&#39;,)&#45;&gt;(&#39;immune&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1040.49,-103.48C1040.49,-82.13 1040.49,-54.52 1040.49,-36.79"/>
-<polygon fill="black" stroke="black" points="1036.99,-103.38 1040.49,-113.38 1043.99,-103.38 1036.99,-103.38"/>
-</g>
-<!-- (&#39;motility&#39;,) -->
-<g id="node35" class="node">
-<title>(&#39;motility&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="794.49" cy="-135.48" rx="20.19" ry="20.19"/>
-<text xml:space="preserve" text-anchor="start" x="776.49" y="-131.36" font-family="Times,serif" font-size="12.00">motility</text>
-</g>
-<!-- (&#39;motility&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge51" class="edge">
-<title>(&#39;motility&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M788.25,-115.48C782.86,-101.73 773.81,-83.59 760.49,-72 731.88,-47.11 690.46,-33.42 659.9,-26.22"/>
-<polygon fill="black" stroke="black" points="660.77,-22.82 650.25,-24.09 659.27,-29.66 660.77,-22.82"/>
-</g>
-<!-- (&#39;target_size&#39;,) -->
-<g id="node36" class="node">
-<title>(&#39;target_size&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="824.49" cy="-262.99" rx="28.02" ry="28.02"/>
-<text xml:space="preserve" text-anchor="start" x="799.36" y="-258.87" font-family="Times,serif" font-size="12.00">target_size</text>
-</g>
-<!-- (&#39;target_size&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge52" class="edge">
-<title>(&#39;target_size&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M833.52,-235.42C845.3,-195.43 860.34,-119.39 823.49,-72 803.55,-46.37 713.21,-30.8 659.67,-23.67"/>
-<polygon fill="black" stroke="black" points="660.38,-20.23 650.02,-22.42 659.49,-27.17 660.38,-20.23"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1886.96,-102.93C1888.3,-79.15 1889.74,-53.42 1890.67,-36.81"/>
+<polygon fill="black" stroke="black" points="1883.47,-102.7 1886.4,-112.88 1890.46,-103.1 1883.47,-102.7"/>
+<text xml:space="preserve" text-anchor="start" x="1889.53" y="-56.25" font-family="Times,serif" font-size="10.00">spawns</text>
 </g>
 <!-- (&#39;adhesion&#39;,) -->
-<g id="node37" class="node">
+<g id="node29" class="node">
 <title>(&#39;adhesion&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="867.49" cy="-353.39" rx="23.49" ry="23.49"/>
-<text xml:space="preserve" text-anchor="start" x="846.49" y="-349.26" font-family="Times,serif" font-size="12.00">adhesion</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1443.67" cy="-162.42" rx="23.49" ry="23.49"/>
+<text xml:space="preserve" text-anchor="start" x="1422.67" y="-158.3" font-family="Times,serif" font-size="12.00">adhesion</text>
 </g>
 <!-- (&#39;adhesion&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge53" class="edge">
+<g id="edge25" class="edge">
 <title>(&#39;adhesion&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M874.09,-329.82C887.88,-277.48 913.47,-146.61 849.49,-72 825.17,-43.64 718.8,-28.79 659.61,-22.59"/>
-<polygon fill="black" stroke="black" points="660.25,-19.14 649.95,-21.62 659.54,-26.11 660.25,-19.14"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1445.86,-138.37C1446.8,-113.66 1443.98,-75.15 1420.67,-54 1401.37,-36.48 1233.95,-25.35 1155.24,-21.03"/>
+<polygon fill="black" stroke="black" points="1155.54,-17.54 1145.36,-20.5 1155.16,-24.53 1155.54,-17.54"/>
+<text xml:space="preserve" text-anchor="start" x="1430.11" y="-56.25" font-family="Times,serif" font-size="10.00">adhesion</text>
+</g>
+<!-- (&#39;motility&#39;,) -->
+<g id="node30" class="node">
+<title>(&#39;motility&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1505.67" cy="-162.42" rx="20.19" ry="20.19"/>
+<text xml:space="preserve" text-anchor="start" x="1487.67" y="-158.3" font-family="Times,serif" font-size="12.00">motility</text>
+</g>
+<!-- (&#39;motility&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
+<g id="edge28" class="edge">
+<title>(&#39;motility&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1505.36,-141.57C1503.81,-116.84 1497.13,-75.26 1470.67,-54 1446.52,-34.59 1243.66,-24.17 1155.41,-20.52"/>
+<polygon fill="black" stroke="black" points="1155.64,-17.03 1145.51,-20.12 1155.36,-24.02 1155.64,-17.03"/>
+<text xml:space="preserve" text-anchor="start" x="1481.17" y="-56.25" font-family="Times,serif" font-size="10.00">motility</text>
+</g>
+<!-- (&#39;target_size&#39;,) -->
+<g id="node31" class="node">
+<title>(&#39;target_size&#39;,)</title>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1571.67" cy="-162.42" rx="28.02" ry="28.02"/>
+<text xml:space="preserve" text-anchor="start" x="1546.55" y="-158.3" font-family="Times,serif" font-size="12.00">target_size</text>
+</g>
+<!-- (&#39;target_size&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
+<g id="edge29" class="edge">
+<title>(&#39;target_size&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1566.24,-134.02C1559.56,-108.45 1545.52,-71.67 1517.67,-54 1487.54,-34.88 1251.18,-24.06 1155.09,-20.41"/>
+<polygon fill="black" stroke="black" points="1155.46,-16.92 1145.33,-20.05 1155.2,-23.92 1155.46,-16.92"/>
+<text xml:space="preserve" text-anchor="start" x="1530.15" y="-56.25" font-family="Times,serif" font-size="10.00">target_size</text>
 </g>
 <!-- (&#39;footprints&#39;,) -->
-<g id="node38" class="node">
+<g id="node32" class="node">
 <title>(&#39;footprints&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="918.49" cy="-441.31" rx="25.14" ry="25.14"/>
-<text xml:space="preserve" text-anchor="start" x="895.99" y="-437.18" font-family="Times,serif" font-size="12.00">footprints</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1642.67" cy="-162.42" rx="25.14" ry="25.14"/>
+<text xml:space="preserve" text-anchor="start" x="1620.17" y="-158.3" font-family="Times,serif" font-size="12.00">footprints</text>
 </g>
 <!-- (&#39;footprints&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge54" class="edge">
+<g id="edge51" class="edge">
 <title>(&#39;footprints&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M920.42,-403.97C924.03,-320.78 927.92,-119.99 884.49,-72 853.16,-37.39 710.41,-24.56 648.39,-20.56"/>
-<polygon fill="black" stroke="black" points="916.93,-403.69 919.96,-413.84 923.92,-404.02 916.93,-403.69"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1633.57,-126.72C1624.55,-100.6 1607.76,-67.13 1578.67,-54 1500.53,-18.73 1233.01,-17.88 1143.85,-18.63"/>
+<polygon fill="black" stroke="black" points="1630.14,-127.49 1636.51,-135.95 1636.8,-125.36 1630.14,-127.49"/>
+<text xml:space="preserve" text-anchor="start" x="1595.34" y="-56.25" font-family="Times,serif" font-size="10.00">footprints</text>
 </g>
 <!-- (&#39;lineage&#39;,) -->
-<g id="node39" class="node">
+<g id="node33" class="node">
 <title>(&#39;lineage&#39;,)</title>
-<ellipse fill="none" stroke="black" stroke-width="2" cx="746.49" cy="-528.82" rx="18.95" ry="18.95"/>
-<text xml:space="preserve" text-anchor="start" x="729.61" y="-524.69" font-family="Times,serif" font-size="12.00">lineage</text>
+<ellipse fill="none" stroke="black" stroke-width="2" cx="1704.67" cy="-162.42" rx="18.95" ry="18.95"/>
+<text xml:space="preserve" text-anchor="start" x="1687.8" y="-158.3" font-family="Times,serif" font-size="12.00">lineage</text>
 </g>
 <!-- (&#39;lineage&#39;,)&#45;&gt;(&#39;mechanics&#39;,) -->
-<g id="edge55" class="edge">
+<g id="edge54" class="edge">
 <title>(&#39;lineage&#39;,)&#45;&gt;(&#39;mechanics&#39;,)</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M746.49,-497.91C746.49,-463.35 746.49,-404.75 746.49,-354.39 746.49,-354.39 746.49,-354.39 746.49,-261.99 746.49,-177.13 775.9,-141.7 727.49,-72 709.14,-45.58 673.78,-31.77 648.52,-24.96"/>
-<polygon fill="black" stroke="black" points="742.99,-497.57 746.49,-507.57 749.99,-497.57 742.99,-497.57"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1698.36,-131.85C1694.04,-116.35 1687.16,-97.64 1676.67,-83.25 1664.13,-66.02 1658.61,-61.53 1638.67,-54 1547.1,-19.39 1240.42,-18.22 1143.97,-18.74"/>
+<polygon fill="black" stroke="black" points="1694.95,-132.66 1700.81,-141.49 1701.74,-130.94 1694.95,-132.66"/>
+<text xml:space="preserve" text-anchor="start" x="1660.45" y="-56.25" font-family="Times,serif" font-size="10.00">lineage</text>
 </g>
 </g>
 </svg>
