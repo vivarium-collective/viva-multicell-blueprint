@@ -8,29 +8,46 @@ created: '2026-12-14'
 status: complete
 phase: Decide
 investigation: actor-library-atlas
+runtime:
+  default_emitter: sqlite
 title: 'Study 2 - Epithelium + innate: phagocytes added'
-claim: |
-  Adding the innate phagocyte actor to the epithelium changes the outcome: the composed
-  blueprint compiles to a composite carrying the phagocyte's processes (chemotaxis, a kill rule
-  M kills I -> D, recruitment, adhesion), and in the run the seeded infection is cleared - the
-  mean infected-cell count falls to ~0.3 (I drops from 3 to 0 over the run), versus ~3 that
-  persists in the epithelium-only baseline.
+claim: 'Adding the innate phagocyte actor to the epithelium turns collapse into control: the composed
+
+  blueprint compiles to a composite carrying the phagocyte''s processes (chemotaxis, a kill rule
+
+  M kills I -> D, recruitment, adhesion), and in the run the seeded infection is contained
+
+  instead of sweeping - the infected compartment never climbs past the 8-cell seed (mean I ~0.3,
+
+  ending at 1) and the healthy epithelium is preserved (H ~161 -> 167), versus the
+
+  epithelium-only baseline where I sweeps to ~152 and H collapses to ~8.
+
+  '
 confidence: Accepted
 kind: demonstration
 question: How does adding the phagocyte actor change the composite and the run?
 study_card:
   goal: Compose epithelium + phagocyte; compile and run.
-  mechanism: The phagocyte (M) adds chemotaxis (FieldProcess), kills (RulesProcess), recruitment (ImmuneRecruitmentProcess) and adhesion (CPMBackend) - visible as new processes in the after-bigraph.
+  mechanism: The phagocyte (M) adds chemotaxis (FieldProcess), kills (RulesProcess), recruitment (ImmuneRecruitmentProcess)
+    and adhesion (CPMBackend) - visible as new processes in the after-bigraph.
   expected_result: Infected cells are cleared (I->D) by the innate response.
 visualizations:
-- name: Model - actors, JSON, bigraph before/after
+- name: Model - composed actors
   address: html:model.html
+  view: world
   config:
-    title: 'Model: composed actors and the bigraph before -> after compilation'
-- name: Run results - trajectory and final tissue
-  address: html:results.html
+    title: 'Model: epithelium + innate phagocyte actor set (5 cell types, 4 fields)'
+- name: Spatial playback - CPM tissue over the run
+  address: html:playback.html
+  view: mechanism
   config:
-    title: 'Run: cell-type trajectory and final spatial tissue'
+    title: 'CPM spatial playback: phagocytes suppress the infection (voxel tissue, virus underlay)'
+- name: Cell-type trajectory
+  address: html:trajectory.html
+  view: decision
+  config:
+    title: 'Trajectory: infection stays contained, H recovers (300 MCS)'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-2-innate
@@ -60,17 +77,20 @@ readouts:
   units: cells
   status: measured
 - name: n_D
-  description: dead cell count (type D) — epithelium cleared, chiefly by phagocyte killing (M kills I -> D)
+  description: dead cell count (type D) — epithelium cleared, chiefly by phagocyte killing (M kills I
+    -> D)
   store_path: ode_in_DH
   units: cells
   status: measured
 - name: n_M
-  description: macrophage (phagocyte) cell count (type M) — the innate actor this study adds, recruited into the tissue
+  description: macrophage (phagocyte) cell count (type M) — the innate actor this study adds, recruited
+    into the tissue
   store_path: ode_in_M
   units: cells
   status: measured
 units_and_time:
-  tick: 1 MCS (Monte Carlo step); this demonstration uses dimensionless model time, with no physical-time calibration
+  tick: 1 MCS (Monte Carlo step); this demonstration uses dimensionless model time, with no physical-time
+    calibration
   quantities:
     ode_in_H: cells (count of healthy type H)
     ode_in_I: cells (count of infected type I)
@@ -81,13 +101,17 @@ preregistered:
   date: '2026-12-21'
   criteria:
   - test: epithelium-survives
-    prior: adding the phagocyte actor does not harm the resident epithelium, so healthy H cells persist through the run
+    prior: adding the phagocyte actor does not harm the resident epithelium, so healthy H cells persist
+      through the run
   - test: infection-cleared-by-innate
-    prior: adding the innate phagocyte actor (which contributes a kill rule, M kills I -> D) clears the seeded infection, driving the mean infected-cell count below 1 - in contrast to the roughly 3 that persist in the epithelium-only baseline (study 1)
+    prior: adding the innate phagocyte actor (which contributes a kill rule, M kills I -> D) clears the
+      seeded infection, driving the mean infected-cell count below 1 - in contrast to the roughly 3 that
+      persist in the epithelium-only baseline (study 1)
 behavior_tests:
 - name: epithelium-survives
   classification: primary
-  description: Healthy epithelial (H) cells persist through the run - adding the phagocyte actor does not harm the resident epithelium.
+  description: Healthy epithelial (H) cells persist through the run - adding the phagocyte actor does
+    not harm the resident epithelium.
   measure:
     path: ode_in_H
   pass_if:
@@ -98,7 +122,9 @@ behavior_tests:
   units: cells
 - name: infection-cleared-by-innate
   classification: primary
-  description: Adding the innate phagocyte actor clears the seeded infection - the mean infected-cell (I) count falls below 1 over the run (observed ~0.3), versus ~3 persisting in the epithelium-only baseline.
+  description: Adding the innate phagocyte actor clears the seeded infection - the mean infected-cell
+    (I) count falls below 1 over the run (observed ~0.3), versus ~3 persisting in the epithelium-only
+    baseline.
   measure:
     path: ode_in_I
   pass_if:
@@ -108,79 +134,78 @@ behavior_tests:
   requires_simulation: 'true'
   units: cells
 runs:
-- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1797862292__e20c39
+- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1797886099__3b90ef
   status: completed
-  timestamp: 1797862299.688993
+  timestamp: 1797886115.312128
   emitter:
-    kind: xarray
-    store: workspace/studies/actor-atlas-2-innate/runs.viva_multicell_blueprint.composites.sego.sego_crossparadigm__1797862292__e20c39.zarr
-  env_id: e2bfe1e5fbeeb23e
+    kind: unknown
+  env_id: edc5d8e3404ef0d9
   variant: actor-atlas-2-innate
-  generations: 1
-  sim_minutes: 1
-  n_readouts: 4
   params: '{"backend": "cpm", "blueprint": "workspace/blueprints/atlas_2_innate.yaml"}'
   computed_outcomes:
     epithelium-survives:
       result: PASS
-      measured_value: 32.459
+      measured_value: 164.199
       evaluated_by: code
       operator: />=
-      detail: 32.46 >= 1.0
+      detail: 164.2 >= 1.0
       axis:
         id: epithelium-survives
-        label: Healthy epithelial (H) cells persist through the run - adding the phagocyte actor does not harm the resident epithelium.
+        label: Healthy epithelial (H) cells persist through the run - adding the phagocyte actor does
+          not harm the resident epithelium.
         verdict: within_tol
-        value: 32.459
+        value: 164.199
         meter: 1.0
-        detail:
+        detail: null
         expected:
           kind: value
           value: 1.0
-          low:
-          high:
+          low: null
+          high: null
           op: '>='
           tol: 0.05
-          statement:
-          units:
-        margin: 31.459000000000003
+          statement: null
+          units: null
+        margin: 163.199
         severity: hard
-        units:
-        knob:
-        citation:
+        units: null
+        knob: null
+        citation: null
       reconcile: no_authored
     infection-cleared-by-innate:
       result: PASS
-      measured_value: 0.327869
+      measured_value: 0.262458
       evaluated_by: code
       operator: /<=
-      detail: 0.3279 <= 1.0
+      detail: 0.2625 <= 1.0
       axis:
         id: infection-cleared-by-innate
-        label: Adding the innate phagocyte actor clears the seeded infection - the mean infected-cell (I) count falls below 1 over the run (observed ~0.3), versus ~3 persisting in the epithelium-only baseline.
+        label: Adding the innate phagocyte actor clears the seeded infection - the mean infected-cell
+          (I) count falls below 1 over the run (observed ~0.3), versus ~3 persisting in the epithelium-only
+          baseline.
         verdict: within_tol
-        value: 0.327869
-        meter: 0.8360655
-        detail:
+        value: 0.262458
+        meter: 0.868771
+        detail: null
         expected:
           kind: value
           value: 1.0
-          low:
-          high:
+          low: null
+          high: null
           op: <=
           tol: 0.05
-          statement:
-          units:
-        margin: 0.672131
+          statement: null
+          units: null
+        margin: 0.7375419999999999
         severity: hard
-        units:
-        knob:
-        citation:
+        units: null
+        knob: null
+        citation: null
       reconcile: no_authored
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-21T14:15:06.216146+00:00'
-      inputs_hash: 38b4c6b77d734845
+      graded_at: '2026-12-21T20:48:40.613559+00:00'
+      inputs_hash: 9eb0b3e6a56ecbf8
       store: resolved
   provenance:
     params:
@@ -191,94 +216,7 @@ runs:
         value: workspace/blueprints/atlas_2_innate.yaml
         source: override
       n_steps:
-        value: 60
-        source: resolved
-    params_captured_at: '2026-12-21'
-    params_source: dashboard-runner
-- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1797862495__02f00d
-  status: completed
-  timestamp: 1797862502.33886
-  emitter:
-    kind: xarray
-    store: workspace/studies/actor-atlas-2-innate/runs.viva_multicell_blueprint.composites.sego.sego_crossparadigm__1797862495__02f00d.zarr
-  env_id: e2bfe1e5fbeeb23e
-  variant: actor-atlas-2-innate
-  generations: 1
-  sim_minutes: 1
-  n_readouts: 4
-  params: '{"backend": "cpm", "blueprint": "workspace/blueprints/atlas_2_innate.yaml"}'
-  computed_outcomes:
-    epithelium-survives:
-      result: PASS
-      measured_value: 32.459
-      evaluated_by: code
-      operator: />=
-      detail: 32.46 >= 1.0
-      axis:
-        id: epithelium-survives
-        label: Healthy epithelial (H) cells persist through the run - adding the phagocyte actor does not harm the resident epithelium.
-        verdict: within_tol
-        value: 32.459
-        meter: 1.0
-        detail:
-        expected:
-          kind: value
-          value: 1.0
-          low:
-          high:
-          op: '>='
-          tol: 0.05
-          statement:
-          units:
-        margin: 31.459000000000003
-        severity: hard
-        units:
-        knob:
-        citation:
-      reconcile: no_authored
-    infection-cleared-by-innate:
-      result: PASS
-      measured_value: 0.327869
-      evaluated_by: code
-      operator: /<=
-      detail: 0.3279 <= 1.0
-      axis:
-        id: infection-cleared-by-innate
-        label: Adding the innate phagocyte actor clears the seeded infection - the mean infected-cell (I) count falls below 1 over the run (observed ~0.3), versus ~3 persisting in the epithelium-only baseline.
-        verdict: within_tol
-        value: 0.327869
-        meter: 0.8360655
-        detail:
-        expected:
-          kind: value
-          value: 1.0
-          low:
-          high:
-          op: <=
-          tol: 0.05
-          statement:
-          units:
-        margin: 0.672131
-        severity: hard
-        units:
-        knob:
-        citation:
-      reconcile: no_authored
-    _grader:
-      version: 3-freshness
-      graded_at: '2026-12-21T14:15:06.258350+00:00'
-      inputs_hash: 228fbe561371c3e1
-      store: resolved
-  provenance:
-    params:
-      backend:
-        value: cpm
-        source: override
-      blueprint:
-        value: workspace/blueprints/atlas_2_innate.yaml
-        source: override
-      n_steps:
-        value: 60
+        value: 300
         source: resolved
     params_captured_at: '2026-12-21'
     params_source: dashboard-runner
@@ -312,49 +250,70 @@ findings:
   status: novel
   tier: interpretation
   mechanism_origin: engineered
-  statement: |
-    Composing the innate phagocyte actor onto the epithelium adds its processes to the compiled
-    composite and changes the run: the seeded infection is cleared (mean infected count ~0.3, I
-    falling from 3 to 0), where the epithelium-only baseline held it at ~3. Adding a killer actor
-    is the difference between a persistent and a cleared infection.
+  statement: 'Composing the innate phagocyte actor onto the epithelium adds its processes to the compiled
+
+    composite and changes the run from collapse to control: the seeded infection is contained
+
+    (mean infected count ~0.3, I never climbing past the 8-cell seed and ending at 1) and the
+
+    epithelium is preserved (H ~167), where the epithelium-only baseline is overwhelmed (I sweeps
+
+    to ~152, H collapses to ~8). Adding one killer actor is the difference between an overwhelmed
+
+    tissue and a controlled infection.
+
+    '
   evidence:
     from_test: infection-cleared-by-innate
     from_run: baseline
-    observed: 'mean infected count 0.33 (I), down from 2.95 in the epithelium-only baseline;
-      healthy count 32.5 (H) unchanged over 60 MCS'
-    expected: primary tests epithelium-survives and infection-cleared-by-innate pass
+    observed: 'over 300 MCS on a 90x90 lattice: mean infected count 0.26 (I, peak 8, end 1), down from
+      70.8 in the overwhelmed epithelium-only baseline; healthy H preserved at 161 -> 167 (mean 164),
+      versus 161 -> 8 in the baseline'
+    expected: primary tests epithelium-survives (mean H >= 1) and infection-cleared-by-innate (mean I
+      <= 1) pass
   provenance:
     run_ids:
     - baseline
+    model_version: mv:866475d425af329e
+  expected: {}
 conclusion_logic:
   if_primary_tests_pass:
     verdict: supported
-    summary: |
-      Adding the innate phagocyte actor clears the seeded infection while the epithelium survives
+    summary: 'Adding the innate phagocyte actor clears the seeded infection while the epithelium survives
+
       - the composed killer actor changes the run outcome, as the before/after bigraph and the
+
       infected-cell trajectory show.
+
+      '
   if_primary_tests_fail:
     verdict: refuted
-    summary: |
-      If the infection were not cleared, or the epithelium collapsed, the innate actor would not
+    summary: 'If the infection were not cleared, or the epithelium collapsed, the innate actor would not
+
       compose as claimed.
+
+      '
 conclusion_verdicts:
   regression_compatibility: supported
   biological_validation: supported
   explanatory_gain: supported
 limitations:
-- This is a single-seed demonstration of actor composition, not a calibrated immunology study;
-  the acceptance criterion is a directional clearance check (mean infected count below 1), not a
-  pre-registered quantitative band.
-- 'Honest open question on this pruned demonstration blueprint and 50x50 grid: the recruited
-  macrophage population (M) and the dead-cell pool (D) do not resolve as nonzero counts, so the
-  clearance is read from the drop in the infected-cell (I) count rather than from an accumulating
-  dead pool or a counted killer population. The net effect (clearance) is run-earned; the
-  per-population immune accounting is not.'
+- This is a single-seed demonstration of actor composition, not a calibrated immunology study; the acceptance
+  criterion is a directional clearance check (mean infected count below 1), not a pre-registered quantitative
+  band.
+- 'Honest open question on this demonstration blueprint and 90x90 grid: the recruited macrophage population
+  (M) stays sparse (the latent reserve activates slowly at this tissue scale) and the dead-cell pool (D)
+  does not resolve as a large nonzero count, so the clearance is driven largely by the hybrid resistance/ODE
+  pathway the phagocyte actor feeds and is read from the drop in the infected-cell (I) count rather than
+  from an accumulating dead pool or a large counted killer population. The net effect (containment) is
+  run-earned; the per-population immune accounting is not.'
 discovery_implications:
   followup_study_proposals:
   - id: FP1-add-adaptive
     title: Add the adaptive CD8 actor
-    motivation: |
-      Innate clearance works; study 3 layers the adaptive cytotoxic-lymphocyte actor on top to
+    motivation: 'Innate clearance works; study 3 layers the adaptive cytotoxic-lymphocyte actor on top
+      to
+
       show a second killer lineage composing into the same pipeline.
+
+      '

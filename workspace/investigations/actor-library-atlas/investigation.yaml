@@ -12,7 +12,7 @@ studies:
 - actor-atlas-4-backends
 question: One shared actor library (epithelium, phagocyte, cytotoxic lymphocyte) composes into progressively richer models. How does each composition lower, through actors_to_blueprint -> compile, onto an executable CPM composite, and how does the composition change the bigraph and the run?
 hypothesis: An actor is a cell type carrying capabilities (verbs with parameters). Composing a subset and compiling it yields a process-bigraph composite whose processes are determined by the capabilities present. Adding immune actors adds the processes and wiring that implement their behaviour, visible as a change in the before/after bigraph and in the run.
-description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8). Every study''s model section shows the composed actors in full detail, their JSON, and the bigraph BEFORE (actor form) and AFTER (executable composite) compilation, drawn by bigraph-viz. Studies 1-3 also run the composite (CPM) and show the results. Honest note: the pruned actor-composition blueprints give a modest result (composing an immune actor clears the seeded infection - the infected-cell count drops from ~3 to 0 - while the epithelium-only baseline holds at ~3; on this small grid the dead pool and recruited immune-cell counts do not resolve, and the infection does not spread) -- the demonstration is of the actor->composite->run pipeline, not a tuned immunology.'
+description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8). Every study''s model section shows the composed actors in full detail, their JSON, and the bigraph BEFORE (actor form) and AFTER (executable composite) compilation, drawn by bigraph-viz. Studies 1-3 also run the composite (CPM, 300 MCS on a 90x90 lattice) and show the results with a native spatial playback. Honest note: without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8); composing in an innate phagocyte contains it (H preserved ~167) and adding the adaptive CD8 clears it outright (I -> 0, H ~168). The recruited immune-cell populations stay sparse at this tissue scale, so clearance is driven largely by the hybrid resistance/ODE pathway the immune actors feed -- the demonstration is of the actor->composite->run pipeline, not a tuned immunology.'
 executive:
   what_is_this: >
     A worked, end-to-end demonstration of the actor library: one shared cast of cell-type actors
@@ -31,28 +31,32 @@ executive:
   verdict: >
     Supported, as a pipeline demonstration. All five studies are complete and run-earned: every
     composition compiles to an executable composite and runs, and the acceptance tests pass
-    against persisted runs. The central contrast holds - the seeded infection persists without
-    immunity (study 1: mean infected count ~3 across the run) and is cleared once an immune actor
-    is composed in (study 2, innate: ~0.3; study 3, innate + adaptive: ~0.2), with the epithelium
-    intact throughout (~33 healthy cells). Adding a killer actor is the difference between a
-    persistent and a cleared infection, which is exactly what the actor-library claim predicts. And
+    against persisted runs. The central contrast holds - without immunity the seeded infection
+    spreads unchecked and overwhelms the tissue (study 1: infected I sweeps from the 8-cell seed to
+    ~152, healthy H collapses 161 -> 8), and composing in an immune actor rescues it (study 2,
+    innate: infection contained, mean I ~0.3, H preserved ~167; study 3, innate + adaptive: cleared
+    outright, mean I ~0.1, H ~168). Adding a killer actor is the difference between an overwhelmed
+    tissue and a controlled infection, which is exactly what the actor-library claim predicts. And
     the fullest actor set runs unchanged on all three mechanics backends (study 4: CPM, vertex,
-    center-based) with identical cell-type dynamics, so the actor definitions plus the translation
-    are sufficient to specify and execute the model independently of the simulation paradigm.
+    center-based) with near-identical cell-type dynamics, so the actor definitions plus the
+    translation are sufficient to specify and execute the model independently of the simulation
+    paradigm.
   verdict_detail: >
     Each study pins its claim to a committed acceptance test graded by code against a persisted
-    zarr run (60 MCS, CPM backend): study 1 - epithelium alive (mean H 32.5 >= 1) and infection
-    persists (mean I 2.95 >= 1); study 2 - epithelium survives and infection cleared by innate
-    (mean I 0.33 <= 1); study 3 - epithelium survives and infection cleared by full immunity (mean
-    I 0.21 <= 1). What is NOT shown, the honest ceiling: the acceptance criteria are directional
-    existence/clearance checks, not pre-registered quantitative bands; the runs are single-seed;
-    and on the pruned blueprints and 50x50 grid the recruited immune-cell populations (M, CD8) and
-    the dead-cell pool (D) do not resolve as nonzero counts, so clearance is read from the drop in
-    the infected-cell count, and the innate-only and full-immunity runs reach the same net
-    clearance (this demonstration does not separate the adaptive killer's contribution from the
-    innate one). Study 4 adds the paradigm axis: the full actor set runs on CPM, vertex and
-    center-based from one blueprint, all three giving identical cell-type trajectories (mean H
-    32.2, infection cleared to 0) with a native spatial playback each - the one backend-specific
+    run (300 MCS, CPM backend, 90x90 lattice): study 1 - infection spreads unchecked (mean I 70.8
+    >= 20) and the tissue is overwhelmed (mean H 93.4 <= 140, H collapsing 161 -> 8); study 2 -
+    epithelium survives (mean H >= 1, H ~167) and infection cleared by innate (mean I 0.26 <= 1);
+    study 3 - epithelium survives (H ~168) and infection cleared by full immunity (mean I 0.12 <=
+    1). What is NOT shown, the honest ceiling: the acceptance criteria are directional
+    spread/clearance checks, not pre-registered quantitative bands with holdouts; the runs are
+    single-seed; and the recruited immune-cell populations (M, CD8) stay sparse at this tissue
+    scale (the latent reserve activates slowly), so clearance is driven largely by the hybrid
+    resistance/ODE pathway the immune actors feed and is read from the drop in the infected-cell
+    count. Both innate and adaptive compositions clear the infection (study 3 edges study 2: I -> 0
+    vs I -> 1), so the demonstration shows the adaptive killer composes additively but does not
+    cleanly separate its marginal contribution from the innate one. Study 4 adds the paradigm axis:
+    the full actor set runs on CPM, vertex and center-based from one blueprint, all three clearing
+    the infection (H ~166, I ~0) with a native spatial playback each - the one backend-specific
     choice is the mechanics calibration (the neutral adhesion strength maps exactly to CPM contact
     energy, and by a principled-monotone calibration to vertex line tension and center-based
     forces); quantitative spatial equivalence across backends is the separate
@@ -76,19 +80,20 @@ at_a_glance:
     parameters - the catalogue every downstream study composes from.
 - study: actor-atlas-1-epithelium
   role: >
-    The baseline. Epithelium alone over an infection seed compiles and runs: the tissue stays
-    alive (H ~= 33) and the seeded infection persists unchecked (I ~= 3), because the composition
-    carries no immune actor to clear it.
+    The baseline. Epithelium alone over an infection seed compiles and runs: with no immune actor
+    to clear it, the seeded infection spreads unchecked and overwhelms the tissue - infected I
+    sweeps from the 8-cell seed to ~152 while healthy H collapses from ~161 to ~8.
 - study: actor-atlas-2-innate
   role: >
-    Add the innate phagocyte. The composed killer (M kills I -> D) changes the outcome - the
-    seeded infection is cleared (mean I ~0.3, down from ~3), with the epithelium intact. Adding a
-    killer actor is the difference between a persistent and a cleared infection.
+    Add the innate phagocyte. The composed killer (M kills I -> D) turns collapse into control -
+    the seeded infection is contained (mean I ~0.3, never past the seed) and the epithelium is
+    preserved (H ~167), where the baseline is overwhelmed (I ~152, H ~8). Adding a killer actor is
+    the difference between an overwhelmed tissue and a controlled infection.
 - study: actor-atlas-3-adaptive
   role: >
     Add the adaptive CD8. A second killer lineage composes additively into the same pipeline; the
-    fullest composition runs with the infection held cleared (mean I ~0.2) - the library composes
-    additively from one shared cast.
+    fullest composition runs and clears the infection outright (mean I ~0.1, I -> 0) with the
+    epithelium fully preserved (H ~168) - the library composes additively from one shared cast.
 - study: actor-atlas-4-backends
   role: >
     The paradigm axis. The fullest actor set compiles and runs on all three mechanics backends -
@@ -103,7 +108,7 @@ scientific_argument:
     the shared actor library and compiling it yields a process-bigraph composite whose processes
     are determined by the capabilities present, and adding an immune actor adds the processes and
     wiring that implement its behaviour - visible both in the before/after bigraph and in the run,
-    where composing a killer actor turns a persistent infection into a cleared one. The same
+    where composing a killer actor turns an overwhelming infection into a controlled one. The same
     backend-neutral blueprint compiles and runs on three different mechanics frameworks - Cellular
     Potts, vertex and center-based - with identical cell-type dynamics, so the actor definitions
     plus the translation are sufficient to specify the model independently of the mechanics
@@ -112,33 +117,35 @@ scientific_argument:
   - 'actor-atlas-0-library: the three library actors each render as an actor-form bigraph with
     their capability verbs and parameters - the structural lowering the composing studies build
     on.'
-  - 'actor-atlas-1-epithelium: epithelium alone compiles and runs; the tissue is alive (mean H
-    32.5) and the seeded infection persists (mean I 2.95) with no clearance pathway - code-graded,
-    both acceptance tests pass.'
-  - 'actor-atlas-2-innate: adding the innate phagocyte actor clears the infection (mean I 0.33 vs
-    2.95 baseline) with the epithelium intact - code-graded.'
-  - 'actor-atlas-3-adaptive: adding the adaptive CD8 actor on top keeps the infection cleared
-    (mean I 0.21) - a second killer composes additively - code-graded.'
+  - 'actor-atlas-1-epithelium: epithelium alone compiles and runs; with no clearance pathway the
+    seeded infection spreads unchecked and overwhelms the tissue (mean I 70.8, I 8 -> 152; mean H
+    93.4, H 161 -> 8) - code-graded, both acceptance tests pass.'
+  - 'actor-atlas-2-innate: adding the innate phagocyte actor contains the infection (mean I 0.26 vs
+    70.8 overwhelmed baseline) with the epithelium preserved (H ~167) - code-graded.'
+  - 'actor-atlas-3-adaptive: adding the adaptive CD8 actor on top clears the infection outright
+    (mean I 0.12, I -> 0, H ~168) - a second killer composes additively - code-graded.'
   - 'actor-atlas-4-backends: the fullest actor set compiles and runs on all three mechanics
-    backends (CPM, vertex, center-based) from one blueprint, with identical cell-type dynamics
-    (mean H 32.2, infection cleared on each) and a native spatial playback per backend - the actor
+    backends (CPM, vertex, center-based) from one blueprint, with near-identical cell-type dynamics
+    (all clearing the infection, H ~166, I ~0) and a native spatial playback per backend - the actor
     definitions plus the translation are sufficient to specify and execute the model on every
     framework, the backend supplying only the spatial substrate and its calibration - code-graded.'
   counterargument: |
     The acceptance thresholds are directional existence/clearance checks, not pre-registered
-    quantitative bands with holdouts, and the runs are single-seed. On the pruned blueprints and
-    small grid the immune-cell populations and the dead pool do not resolve as nonzero counts, so
-    clearance is read from the infected-cell drop and the innate-only and full-immunity runs reach
-    the same net outcome. So the claim is demonstrated as feasible and self-consistent - the
-    pipeline composes and the predicted contrast appears - not calibrated against external data.
+    quantitative bands with holdouts, and the runs are single-seed. The recruited immune-cell
+    populations (M, CD8) stay sparse at this tissue scale, so clearance is driven largely by the
+    hybrid resistance/ODE pathway the immune actors feed and is read from the infected-cell drop;
+    both the innate-only and full-immunity runs clear (study 3 edges study 2: I -> 0 vs I -> 1). So
+    the claim is demonstrated as feasible and self-consistent - the pipeline composes and the
+    predicted contrast appears - not calibrated against external data.
 biological_story: |
   The cartoon is a small patch of virus-infected epithelium and the immune cells that clear it.
   A sheet of healthy epithelial cells (H) sits over a seeded infection (I); a diffusing virus
   field drives H -> I, while interferon, chemokine and IL-10 fields carry the signalling. With no
-  immune cell in the cast, the infection simply sits there - on this small grid it neither spreads
-  nor clears. Add an innate phagocyte (a macrophage that chemotaxes up the chemokine gradient and
-  kills infected cells, I -> D) and the infection is cleared. Add an adaptive cytotoxic lymphocyte
-  (a CD8 effector, a second killer) and the fullest immune composition holds it cleared. The point
+  immune cell in the cast, the infection spreads unchecked - an infection front sweeps the sheet
+  and the healthy tissue collapses. Add an innate phagocyte (a macrophage that chemotaxes up the
+  chemokine gradient and kills infected cells, I -> D) and the infection is contained with the
+  tissue preserved. Add an adaptive cytotoxic lymphocyte (a CD8 effector, a second killer) and the
+  fullest immune composition clears it outright. The point
   is not quantitative fidelity to influenza immunology but the MECHANISM of composition: the same
   cell-type actors, each carrying its capabilities, snap together from a shared library, and what
   the tissue does follows from which actors you compose in.
@@ -149,10 +156,11 @@ limitations:
   the pass thresholds are directional existence/clearance checks (tissue alive; infection present
   or cleared), not pre-registered quantitative acceptance bands with holdouts.
 - >
-  On the pruned actor-composition blueprints and the 50x50 grid, the recruited immune-cell
-  populations (macrophage M, CD8 effector E) and the dead-cell pool (D) do not resolve as nonzero
-  counts; clearance is read from the drop in the infected-cell (I) count, not from an accumulating
-  dead pool or a counted killer population.
+  On the 90x90 grid the recruited immune-cell populations (macrophage M, CD8 effector E) stay
+  sparse - the latent reserve activates slowly at this tissue scale - so clearance is driven
+  largely by the hybrid resistance/ODE pathway the immune actors feed and is read from the drop in
+  the infected-cell (I) count, rather than from a large counted killer population or a resolved
+  dead pool.
 - >
   The innate-only (study 2) and full-immunity (study 3) runs reach the same net clearance on this
   grid, so the demonstration does not separate the adaptive killer's contribution from the innate
