@@ -1,8 +1,8 @@
 blueprint_version: '1.0'
 domain:
   extent_um:
-  - 50
-  - 50
+  - 90
+  - 90
   grid_resolution_um: 1
   boundary: noflux
 cell_types:
@@ -17,16 +17,16 @@ initial_state:
   block:
     type: H
     origin:
-    - 10
-    - 10
+    - 8
+    - 8
     shape:
-    - 6
-    - 6
-    spacing: 5
+    - 13
+    - 13
+    spacing: 6
     size: 25
   infected_seed:
     type: I
-    fraction: 0.08
+    fraction: 0.05
     seed: 0
 fields:
 - name: virus
@@ -35,12 +35,21 @@ fields:
   dynamics:
     dt: 0.2
     substeps: 5
+  secretion:
+  - type: I
+    rate: 0.9655166013980694
 - name: ifn
   D: 7.793793725154791
   decay: 0.07793793725154792
   dynamics:
     dt: 0.025
     substeps: 40
+  secretion:
+  - type: I
+    rate: 0.005465461602720083
+  uptake:
+  - type: I
+    rate: 15.74439694686276
 - name: chemokine
   D: 15.60770650326941
   decay: 0.006243082601307764
@@ -61,6 +70,24 @@ rules:
   from: H
   to: I
   rate_expr: 0.2 * field['virus']
+- type: transition
+  from: I
+  to: D
+  rate_expr: mu_i * (1 - scalar['resist'])
+- type: allee
+  from: H
+  to: D
+  rate_expr: (b_h * (1 - scalar['resist']) * neighbors.shared_surface['D'] * max(theta
+    * (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D'])       -
+    neighbors.shared_surface['H'], 0) / max(neighbors.shared_surface['H'] + neighbors.shared_surface['I']
+    + neighbors.shared_surface['D'], 1e-9) ** 2)
+- type: recovery
+  from: D
+  to: H
+  rate_expr: (b_h * (1 - scalar['resist']) * neighbors.shared_surface['H'] * max(neighbors.shared_surface['H']       -
+    theta * (neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D']),
+    0) / max(neighbors.shared_surface['H'] + neighbors.shared_surface['I'] + neighbors.shared_surface['D'],
+    1e-9) ** 2)
 mechanics_mapping:
   const:
     g_hv: 0.006133879567670876
@@ -82,7 +109,7 @@ immune:
 systemic_ode:
   model_ref: price2015
   coupling:
-    num_epithelial: 36
+    num_epithelial: 169
     dt_seconds: 60
     v0: 0
   params:
