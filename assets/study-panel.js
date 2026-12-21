@@ -82,6 +82,38 @@
       listEl.style.display = has ? 'none' : '';
       if (!has) renderStudyList();
     }
+    syncArchiveBtn();
+  }
+
+  // Per-investigation Archive/Restore control in the panel header. Visible only
+  // when the open study is a member of the currently-open investigation and the
+  // backend is live (POST). walkthrough.js owns the state + the action; this just
+  // reflects it for the open study.
+  function syncArchiveBtn() {
+    var isSnap = (global.__DASH_CONFIG__ || {}).mode === 'snapshot';
+    var open = !!current;
+    // Back / Edit / Shortcuts apply to any open study. Edit is live-only
+    // (inline-edit writes to the workspace); Back + Shortcuts work in both modes.
+    var back = el('viv-study-back'); if (back) back.style.display = open ? '' : 'none';
+    var edit = el('viv-study-edit'); if (edit) edit.style.display = (open && !isSnap) ? '' : 'none';
+    var sc = el('viv-study-shortcuts'); if (sc) sc.style.display = open ? '' : 'none';
+    var run = el('viv-study-run'); if (run) run.style.display = (open && !isSnap) ? '' : 'none';
+    // Archive/Restore: only when the open study is a member of the current
+    // investigation and the backend is live.
+    var btn = el('viv-study-archive');
+    if (!btn) return;
+    var state = (!isSnap && open && typeof global._invArchiveStateFor === 'function')
+      ? global._invArchiveStateFor(current) : null;
+    if (!state) { btn.style.display = 'none'; return; }
+    btn.style.display = '';
+    btn.disabled = false;
+    if (state === 'archived') {
+      btn.textContent = 'Restore';
+      btn.title = 'Restore this study to the active graph of this investigation';
+    } else {
+      btn.textContent = 'Archive';
+      btn.title = 'Archive this study (hide it from this investigation\u2019s graph)';
+    }
   }
   // A "soft hide" (used by the phone bottom bar when you switch to another panel)
   // only hides the sheet; it must keep the study loaded + pinned. onClose checks
@@ -164,6 +196,53 @@
     });
     ctl = h && h.ctl;
     _ctl = ctl;
+
+    // In dock/window mode VivPanelDock inserts its own slim .vp-titlebar. The study
+    // actions (Back / Edit / Shortcuts / Run / Archive) are promoted INTO it so the
+    // title bar is the study window's menu bar. In a tab group the engine hides a
+    // member's own .vp-titlebar (`.vp-in-tabgroup > .vp-titlebar{display:none}`) in
+    // favour of the shared tab strip, so these buttons hide with it — there the
+    // study page's own action bar (.study-head-bar, one row under the tab strip
+    // inside the iframe) carries them instead, for the FRONT tab only.
+    (function relocateStudyActions() {
+      var tb = panel.querySelector('.vp-titlebar');
+      if (!tb) return;
+      var compact = 'margin:0 2px;font:inherit;font-size:11px;line-height:1;'
+        + 'padding:3px 9px;border-radius:5px;border:1px solid #cbd5e1;background:#f8fafc;'
+        + 'color:#475569;cursor:pointer;white-space:nowrap';
+      var pop = tb.querySelector('.vp-tb-pop');
+      var close = tb.querySelector('.vp-tb-close');
+      var anchor = pop || close || null;
+      ['viv-study-back', 'viv-study-edit', 'viv-study-shortcuts', 'viv-study-run', 'viv-study-archive']
+        .forEach(function (id) {
+          var b = el(id);
+          if (b) { b.style.cssText = compact + ';display:none'; tb.insertBefore(b, anchor); }
+        });
+    })();
+
+    // Single-panel vs tab-group: the study page needs to know whether its actions
+    // live UP in the (visible) dock title bar — then its own in-page bar drops the
+    // duplicate buttons and keeps only status — or whether the title bar is hidden
+    // (tab group), where its in-page bar is the action row under the tab strip. The
+    // signal is `vp-in-tabgroup` on the panel; mirror it onto the same-origin iframe
+    // as `dock-titlebar-up`. Re-run whenever the panel is re-docked/tabbed.
+    function syncDockActionMode() {
+      var up = !panel.classList.contains('vp-in-tabgroup');
+      try {
+        var f = el('viv-study-frame');
+        var doc = f && f.contentDocument;
+        if (doc && doc.documentElement) {
+          doc.documentElement.classList.toggle('dock-titlebar-up', up);
+        }
+      } catch (e) { /* cross-frame / not ready — re-runs on frame load */ }
+    }
+    try {
+      new MutationObserver(syncDockActionMode)
+        .observe(panel, { attributes: true, attributeFilter: ['class'] });
+      var _sf = el('viv-study-frame');
+      if (_sf) _sf.addEventListener('load', syncDockActionMode);
+    } catch (e) { /* no MutationObserver — best-effort */ }
+    syncDockActionMode();
 
     global.StudyPanel = {
       // Open a study in the panel, retargeting the iframe. When no explicit tab is
@@ -248,6 +327,28 @@
       expand: function () { if (ctl) ctl.expand(); },
       isOpen: function () { return !!(ctl && ctl.isOpen()); },
       current: function () { return current; },
+      // Refresh the header Archive/Restore button for the open study. Called by
+      // walkthrough.js whenever the investigation's archive state changes.
+      syncArchiveBtn: function () { syncArchiveBtn(); },
+      // Proxy a click into the (same-origin) study iframe's own control by id —
+      // lets the title-bar Edit / Shortcuts buttons drive the study page's
+      // existing handlers without duplicating their logic.
+      proxyClick: function (id) {
+        try {
+          var f = el('viv-study-frame');
+          var w = f && f.contentWindow;
+          var b = w && w.document && w.document.getElementById(id);
+          if (b) b.click();
+        } catch (e) { /* cross-frame / not ready — ignore */ }
+      },
+      // Archive or restore the open study in the current investigation.
+      toggleArchive: function () {
+        if (!current || typeof global._invToggleArchive !== 'function') return;
+        var btn = el('viv-study-archive');
+        if (btn) btn.disabled = true;
+        global._invToggleArchive(current).then(function () { syncArchiveBtn(); },
+          function () { syncArchiveBtn(); });
+      },
     };
     // Used by panel-dock.js initPopout if this page is ever a ?popout=study window.
     global._openStudyPanel = function () { if (ctl) ctl.open(); };

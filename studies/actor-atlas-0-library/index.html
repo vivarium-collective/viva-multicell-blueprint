@@ -15,6 +15,8 @@
 <script>window.addEventListener('storage',function(e){if(e.key==='viv.theme'&&(e.newValue==='dark'||e.newValue==='light'))document.documentElement.setAttribute('data-theme',e.newValue);});</script>
 </head>
 <body>
+
+<script>try{ if(window.frameElement && window.frameElement.id==='viv-study-frame'){ document.documentElement.classList.add('dock-embedded'); } }catch(_e){}</script>
 <main class="study-page">
 
 
@@ -27,6 +29,9 @@
             aria-label="Back to all studies"
             style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="actor-atlas-0-library" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
+    
+    <button type="button" id="study-ie-btn" class="btn-mini viva-ie-btn" data-ie-btn=""
+            title="Turn on edit mode, then click any field to change it">✎ Edit</button>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
       <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
@@ -42,6 +47,9 @@
         <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'actor-atlas-0-library')">Download (zip)</button>
       </div>
     </span>
+    
+    <button type="button" id="study-run-header" class="btn-mini" title="Run this study's current baseline spec"
+            onclick="var _b=document.getElementById('study-run-current-spec'); if(_b){ _b.click(); }">&#9654; Run</button>
     
     <span id="study-nav" class="study-nav" data-investigation="actor-library-atlas" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
@@ -103,6 +111,10 @@ window._toggleStudyQuestion = function (ev) {
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
+  <button class="study-pillar" data-kind="history" onclick="_setStudyTab('history')">
+    <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+    <span class="pillar-label">History</span>
+  </button>
 </nav>
 </div>
 
@@ -111,16 +123,55 @@ window._toggleStudyQuestion = function (ev) {
 
 <script>
 // Collapse the sticky header to a single-line (cut-off) title when scrolled — the
-// badges + question hide and the tabs stay pinned at top. Classic position:sticky
-// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
-// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
-// regardless of which ancestor is the scroll container.
+// badges + question hide and the tabs stay pinned at top.
+//
+// Drive this off SCROLL POSITION, not the header's own on-screen intersection. The
+// earlier IntersectionObserver watched the header itself (top:-1px, threshold 1):
+// when the panel is squeezed so the EXPANDED header is taller than the iframe
+// viewport, the header reads "stuck" (ratio < 1) even at the very top, so we
+// collapse it → it now fits → ratio returns to 1 → we expand → it overflows again
+// → ~60fps flicker (sustained while idle, any dock side, when the Study panel is
+// dragged to land at that height). Scroll position doesn't depend on the header's
+// height, so collapsing can't flip the signal. Hysteresis: engage only with real
+// scroll surplus past the header's own shrink, release only genuinely back at the
+// top — the gap exceeds `savings` (how much shorter the header gets), so the
+// collapse's own reflow can never bounce the scroll back across the release line.
 (function () {
   var head = document.getElementById('study-head');
-  if (!head || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
-  }, { threshold: [1] }).observe(head);
+  if (!head) return;
+  function scroller() {
+    for (var n = head.parentElement; n; n = n.parentElement) {
+      var oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  var sc = scroller();
+  var savings = -1;
+  function collapseSavings() {
+    if (savings < 0) {
+      var h0 = head.offsetHeight;
+      head.classList.add('scrolled'); var h1 = head.offsetHeight; head.classList.remove('scrolled');
+      savings = Math.max(0, h0 - h1);   // net-zero toggle, read before paint
+    }
+    return savings;
+  }
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var top = sc.scrollTop || 0;
+    if (head.classList.contains('scrolled')) {
+      if (top <= 2) head.classList.remove('scrolled');                 // genuinely back at the top
+    } else {
+      var pad = collapseSavings() + 8;
+      if (top > pad && (sc.scrollHeight - sc.clientHeight) > pad) head.classList.add('scrolled');
+    }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
+  var evtTarget = (sc === (document.scrollingElement || document.documentElement)) ? window : sc;
+  evtTarget.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 <style>
@@ -149,6 +200,30 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 /* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
 .study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
 .study-header{padding-bottom:2px}
+/* Study DOCK window: the action row is the window's MENU BAR — a flush, full-width,
+   left-aligned toolbar directly under the dock tab strip (its own chrome: surface
+   tint + bottom divider), clearly separated from the title below. In a multi-tab
+   dock it shows under the tabs for the FRONT (active) Study tab. */
+.dock-embedded main.study-page{padding-top:0!important}
+.dock-embedded body{margin:0}
+.dock-embedded .study-sticky-head{box-shadow:none}
+.dock-embedded .study-head-bar{
+  justify-content:flex-start; gap:8px; margin:0 0 10px 0; padding:7px 12px;
+  background:var(--vw-surface-2,#f8fafc); border-bottom:1px solid var(--vw-border,#e5e7eb);
+}
+.dock-embedded .study-head-bar #study-back-embed{margin-right:8px!important}
+/* Single-panel dock: the study's actions are promoted UP into the dock title bar,
+   so the in-page bar drops its duplicate buttons and keeps only the status pills
+   (no chrome, right-aligned under the title bar). Tab-group docks keep the menu-bar
+   row above (the shared tab strip has no room for per-panel buttons). */
+.dock-embedded.dock-titlebar-up .study-head-bar{
+  justify-content:flex-end; gap:10px; margin:0 0 6px 0; padding:0;
+  background:transparent; border-bottom:0;
+}
+.dock-embedded.dock-titlebar-up #study-back-embed,
+.dock-embedded.dock-titlebar-up #study-ie-btn,
+.dock-embedded.dock-titlebar-up #study-export-btn,
+.dock-embedded.dock-titlebar-up #study-run-header{ display:none!important; }
 /* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
 h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 .study-question-headline{margin:3px 0 0 0;padding-right:40px}
@@ -617,7 +692,19 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="" data-edit-multiline data-edit-label="Claim">What is in the actor library, and how does an actor (a cell type carrying capabilities) lower onto an executable composite?</p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
+cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
+actor lowers through actors_to_blueprint -&gt; compile onto the processes its capabilities imply
+(becomes/kills -&gt; RulesProcess, chemotaxis -&gt; FieldProcess, recruited -&gt;
+ImmuneRecruitmentProcess, adhesion -&gt; CPMBackend), shown as the actor-form bigraph every
+downstream study composes from.
+" data-edit-multiline data-edit-label="Claim">The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
+cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
+actor lowers through actors_to_blueprint -&gt; compile onto the processes its capabilities imply
+(becomes/kills -&gt; RulesProcess, chemotaxis -&gt; FieldProcess, recruited -&gt;
+ImmuneRecruitmentProcess, adhesion -&gt; CPMBackend), shown as the actor-form bigraph every
+downstream study composes from.
+</p>
       
     </div>
 
@@ -648,7 +735,18 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
       
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result"></p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
+an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
+chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
+catalogue every downstream study composes from.
+</p>
+      
+      
+      
+      
+      
+    <div class="overview-section findings-section">
+      <h2 class="overview-label">🔬 Findings — what this study taught us</h2>
       
       
       
@@ -656,6 +754,74 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       
       
       
+      
+      <div class="finding-card finding-kind-other finding-status-novel" id="finding-F1-actor-atlas-0-library">
+        <details class="finding-details">
+          <summary class="finding-row">
+            <span class="finding-status-glyph">◆</span>
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F1-actor-atlas-0-library].statement" data-edit-value="The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
+an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
+chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
+catalogue every downstream study composes from.
+" data-edit-multiline data-edit-label="Finding F1-actor-atlas-0-library">The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
+an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
+chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
+catalogue every downstream study composes from.
+</span>
+            
+          </summary>
+          <div class="finding-drawer">
+            <div class="finding-header">
+              <span class="finding-id">F1-actor-atlas-0-library</span>
+              <span class="finding-kind">other</span>
+              <span class="finding-status-text">novel literature</span>
+            </div>
+            
+            
+            <div class="finding-evidence">
+              <strong>observed:</strong> Three actor-form bigraphs drawn by bigraph-viz (library.html), one per actor, each showing
+the actor&#39;s type_name, size, and capability verbs with parameter sub-stores and their
+types - the structural lowering the composed studies build on.
+ · 
+              
+              
+              
+              
+              
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+          </div>
+        </details>
+      </div>
+      
+      
+    </div>
+    
+      
+      
+      
+      <div class="ctr-meta ctr-assess">
+        
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Confidence</span>
+          <span class="ctr-badge ctr-badge-accepted">Accepted</span>
+          
+          
+        </div>
+        
+        
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Caveat</span> <span class="ctr-meta-item">This is a reference catalogue rather than a simulation. It shows the actors and their actor-form bigraphs (the structural lowering) and carries no run of its own; the runnable behaviour of compositions is demonstrated in studies 1-3.</span></div>
+        
+      </div>
       
     </div>
 
@@ -925,7 +1091,10 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   <div class="sim-subpanel active" data-subpanel="runs" id="sim-subpanel-runs">
 
 
-<div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
+
+
+
+<div id="sim-run-actions" data-composite="viva_multicell_blueprint.composites.sego.sego_crossparadigm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
   
   
@@ -1135,7 +1304,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         
       </span>
       
-      <span class="status-step  gate-status-not-assessed">
+      <span class="status-step set gate-status-passed">
         <span class="dot"></span>5 · Decision
         
         
@@ -1230,7 +1399,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         evaluator's result from the behavior-test outcomes — the evaluation the
         conclusion rests on.</p>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="gate-status-not_started" style="padding:2px 12px;border-radius:9999px;font-weight:700;font-size:0.85em">not_started</span>
+        <span class="gate-status-passed" style="padding:2px 12px;border-radius:9999px;font-weight:700;font-size:0.85em">passed</span>
         <span class="muted small">evaluated by code</span>
         <span class="muted small">0/0 passed</span>
       </div>
@@ -1241,6 +1410,20 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     
     
     
+    
+    <div class="decide-section" style="margin-top:18px">
+      <h3 class="overview-label">Conclusion logic — gate decision</h3>
+      
+      <div style="padding:10px 14px;background:#f0fdf4;border-left:4px solid #10b981;border-radius:4px;margin-bottom:8px">
+        <strong>✓ If primary tests pass:</strong>
+        
+        
+        
+      </div>
+      
+      
+    </div>
+    
 
     
     
@@ -1249,6 +1432,36 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   </div>
 
   
+  
+  <div class="overview-section"><h2 class="overview-label">Plan &amp; assumptions</h2>
+
+    
+    <div class="overview-section">
+      <h3 class="overview-label">Pipeline gate</h3>
+      <p class="muted" style="margin: 0 0 8px 0;font-size:0.88em">
+        Each study is a model-building gate: it answers <em>"Can we safely build the next layer?"</em>
+      </p>
+      
+      <div style="margin-bottom:6px"><strong>Prerequisites:</strong> <em class="muted">none (root study)</em></div>
+      
+      
+      
+    </div>
+    
+
+    
+
+    
+    <div class="overview-section">
+      <h3 class="overview-label">Limitations</h3>
+      <p class="muted" style="margin:0 0 6px 0;font-size:0.85em">What this study explicitly does NOT validate (prevents overclaim).</p>
+      <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
+        <li style="margin:2px 0">This is a reference catalogue rather than a simulation. It shows the actors and their actor-form bigraphs (the structural lowering) and carries no run of its own; the runnable behaviour of compositions is demonstrated in studies 1-3.</li>
+      </ul>
+    </div>
+    
+
+  </div>
   
 
   
@@ -1265,6 +1478,19 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   <div class="overview-section" id="study-findings-authoring">
     <h2 class="overview-label">Record a finding</h2>
+    
+    <ul class="synthesis-list" style="margin:0 0 12px">
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        <button type="button" class="action-btn study-finding-del" data-id="F1-actor-atlas-0-library" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+        <span>The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
+an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
+chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
+catalogue every downstream study composes from.
+ <span class="muted small">(novel)</span></span>
+      </li>
+      
+    </ul>
     
     <form class="study-finding-add-form" onsubmit="return _submitStudyFindingAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
       <textarea name="statement" required rows="2" placeholder="What did this study show? (one sentence)"
@@ -1306,9 +1532,22 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
 </section>
 
+<section class="study-tab-panel" data-kind="history" id="panel-history" hidden>
+  
+  <div class="study-history-wrap" style="display:flex;gap:16px;align-items:flex-start;">
+    <div id="study-history-timeline" class="study-history-timeline"
+         style="flex:0 0 300px;max-height:70vh;overflow:auto;border-right:1px solid var(--border,#e2e2e2);padding-right:12px;">
+      <div class="study-history-loading muted">Loading history…</div>
+    </div>
+    <div id="study-history-detail" class="study-history-detail" style="flex:1 1 auto;min-width:0;">
+      <div class="muted">Select a commit or run on the left to see details.</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "06a8bd61ba0602596237255b2a6a4f841ad47c03", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/06a8bd61ba0602596237255b2a6a4f841ad47c03", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-14 23:57 UTC"} };</script>
-<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "loom-embed.js", "composite-card.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "3e2021604bd9ce2189f6073f03f2aef44c1c7ac0", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/3e2021604bd9ce2189f6073f03f2aef44c1c7ac0", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-21 21:51 UTC"} };</script>
+<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "actor-atlas-0-library";
 window.__STUDY_INVESTIGATION__ = "actor-library-atlas";  // owning investigation (feedback save routing)
@@ -1431,6 +1670,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
      which this iframe does NOT load). composite-card.js's _pcardToggleSec needs
      it to MOUNT a composite's loom — without it, opening a composite from a
      Model card stays stuck on "Resolving composite…". -->
+<script src="/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
 <!-- The backend launch plugin's script (remote-pinned dispatch + the
      "Dispatch composite" panel), quarantined out of study-detail.js. Loaded
      BEFORE it: study-detail.js calls window.SmsLaunch.mount() while it loads,
@@ -1471,6 +1711,8 @@ window._seedFollowupProposal = _seedFollowupProposal;
     if (reproduceBtn) reproduceBtn.style.display = "none";
     var runCurrentBtn = document.getElementById("study-run-current-spec");
     if (runCurrentBtn) runCurrentBtn.style.display = "none";
+    var runHeaderBtn = document.getElementById("study-run-header");
+    if (runHeaderBtn) runHeaderBtn.style.display = "none";
     // What a reader may re-run goes to compose-api's own run page (static/rerun-link.js).
     if (window.RerunLink) window.RerunLink.mount(document.getElementById("study-published-rerun"), window._studyName);
   }

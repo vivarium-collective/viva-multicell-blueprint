@@ -1353,6 +1353,27 @@ body.viv-rail-resizing-active #viv-rail-studies-section{ contain:layout; }
   min-width:0;
   background:var(--bg);
   overflow:hidden;
+  position:relative;   /* positioning context for the collapsed .viv-main-bar */
+}
+/* Collapse bar: when opposing docks squeeze the main surface to a sliver, this
+   bar overlays what's left so it reads as a deliberate collapsed rail (not a
+   broken sliver) and is one click away from expanding back. */
+.viv-main-bar{
+  position:absolute; inset:0; z-index:40;
+  /* Hidden by default. JS flips inline display to flex only when the main surface
+     is collapsed — a bare `display:flex` here would beat the UA [hidden] rule
+     (author > UA regardless of specificity) and leave the bar always on top. */
+  display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background:#f1f3f7; border-left:1px solid #d1d5db; border-right:1px solid #d1d5db;
+  box-shadow:inset 2px 0 0 #c7cdd6, inset -2px 0 0 #c7cdd6;
+  color:#4b5563; cursor:pointer; user-select:none; transition:background .12s, color .12s;
+}
+.viv-main-bar:hover{ background:#e5e9f0; color:#111827; }
+.viv-main-bar:focus-visible{ outline:2px solid #6366f1; outline-offset:-2px; }
+.viv-main-bar .vmb-icon{ font-size:20px; line-height:1; }
+.viv-main-bar .vmb-label{
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
 }
 /* The content pane must fill .viv-main's width. Without this it shrink-wrapped
    to the active page's content and read as centered — invisible on content-rich
@@ -2295,6 +2316,55 @@ body.pcard-sec-resizing{ cursor:ns-resize; user-select:none; }
 /* The card-level bar is only the pre-mount trigger. Once the loom is open it owns
    run + outputs + the graph grip, so hide the card-level bar (one control shows). */
 .pcard-composite.pcard-loom-open > .loom-card > .pcard-acc > .pcard-graph-bar{ display:none; }
+
+/* Full-WINDOW composite viewer (Registry detail): a thin, chromeless, full-height
+   mount — the loom (?view=full) owns the top bar + tabs and fills the panel. */
+.pcard-fullwindow{
+  display:flex; flex-direction:column; flex:1 1 auto;
+  height:100%; min-height:0; margin:0; padding:0;
+  border:0; border-radius:0; background:#fff; box-shadow:none;
+}
+.pcard-fullwindow > .ccard-loom-embed.pcard-loom-fullwindow{
+  flex:1 1 auto; min-height:0; display:flex; margin:0; border:0;
+}
+.pcard-fullwindow .ccard-loom-frame{
+  flex:1 1 auto; min-height:0; width:100%; height:100%;
+}
+.ccard-loom-iframe-fullwindow{
+  width:100%; height:100%; border:0; display:block;
+}
+/* Establish a DEFINITE height all the way down the ancestor chain, so the
+   full-window card's `height:100%` resolves (otherwise it computes to `auto`
+   and the iframe falls back to its ~150px intrinsic height). Mirrors the proven
+   #page-composite-explore full-bleed pattern. Scoped with :has(.pcard-fullwindow)
+   so it applies ONLY while a full-window viewer is mounted — the normal registry
+   LIST layout (no .pcard-fullwindow) is left exactly as it was. */
+.viv-content:has(.pcard-fullwindow){
+  overflow:hidden !important;
+  display:flex !important; flex-direction:column !important;
+  padding:8px 12px !important;
+}
+/* Only the ACTIVE page grows — the pages are stacked flex children of
+   .viv-content, so a bare `> .page` would un-hide the inactive ones and steal
+   the height. The chain to the card threads several block wrappers
+   (.page-fill > .panel > #registry-focus-host > .reg-cards-full.popcard-single);
+   each must become a growing flex column, and !important beats the per-id/
+   per-class rules those wrappers already carry (e.g. #registry-focus-host is
+   display:block by default). Scoped to :has(.pcard-fullwindow) → only the
+   composite full-detail state; the registry LIST layout is untouched. */
+.viv-content:has(.pcard-fullwindow) > .page.active,
+.viv-content:has(.pcard-fullwindow) > .page.active > .page-fill,
+.viv-content:has(.pcard-fullwindow) .page-fill > .panel,
+.viv-content:has(.pcard-fullwindow) #registry-focus-host,
+.viv-content:has(.pcard-fullwindow) #registry-composites-container,
+.viv-content:has(.pcard-fullwindow) .reg-cards-full,
+.viv-content:has(.pcard-fullwindow) .reg-cards-full.popcard-single{
+  flex:1 1 auto !important; min-height:0 !important;
+  display:flex !important; flex-direction:column !important;
+  max-width:none !important; width:100% !important; margin:0 !important;
+}
+/* The "◂ Back to full registry" crumb bar stays its natural height above. */
+.viv-content:has(.pcard-fullwindow) .registry-focus-bar{ flex:0 0 auto !important; }
 /* Collapse-the-bar button (⤢): only useful once the loom is open. */
 .pcard-hdr-collapse{
   border:1px solid #e5e7eb; background:#fff; color:#64748b; cursor:pointer;
@@ -3134,13 +3204,13 @@ body.pcard-splitting iframe{ pointer-events:none; }
 }
 .inv-brief-frameworks { margin: 0; padding-left: 18px; }
 .inv-brief-tabs {
-  display: flex; flex-wrap: wrap; gap: 2px;
-  border-bottom: 1px solid #e2e8f0; margin: 0 0 14px;
+  display: flex; flex-wrap: wrap; gap: 1px;
+  border-bottom: 1px solid #e2e8f0; margin: 0 0 10px;
   font-family: -apple-system, "Segoe UI", sans-serif;
 }
 .inv-brief-tab {
   appearance: none; background: none; border: none; border-bottom: 2px solid transparent;
-  margin-bottom: -1px; padding: 6px 13px; font-size: 0.87em; font-weight: 600;
+  margin-bottom: -1px; padding: 4px 9px; font-size: 0.8em; font-weight: 600;
   color: #64748b; cursor: pointer; border-radius: 6px 6px 0 0;
   transition: color 0.12s, background 0.12s, border-color 0.12s;
 }
@@ -3159,12 +3229,24 @@ body.pcard-splitting iframe{ pointer-events:none; }
 .inv-brief-tab-attn:hover { color: #92400e; background: #fffbeb; }
 .inv-brief-tab-attn.active { color: #b45309; border-bottom-color: #b45309; }
 .inv-brief-tab-badge {
-  display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 10px;
-  font-size: 0.78em; font-weight: 700; line-height: 1.6; vertical-align: baseline;
+  display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 10px;
+  font-size: 0.72em; font-weight: 700; line-height: 1.6; vertical-align: baseline;
   background: #e2e8f0; color: #475569;
 }
 .inv-brief-tab-badge.attn { background: #b45309; color: #fff; }
 .inv-brief-panels { font-family: -apple-system, "Segoe UI", sans-serif; }
+
+/* Figures tab — the investigation's figure gallery embedded in-window (an iframe
+   of /api/investigation/<name>/figures.html). Fixed, viewport-relative height that
+   stays under _invIntroCap() (min(72vh, 760px)) so the gallery scrolls INSIDE the
+   frame rather than forcing an outer scrollbar on the details panel. */
+.inv-figures-embed { display: flex; flex-direction: column; gap: 8px; }
+.inv-figures-embed-bar { display: flex; justify-content: flex-end; }
+.inv-figures-frame {
+  width: 100%; height: min(62vh, 640px); border: 1px solid #e2e8f0;
+  border-radius: 8px; background: #fff;
+}
+:root[data-theme="dark"] .inv-figures-frame { border-color: var(--border); background: var(--panel, #1e293b); }
 
 /* ── Decisions tab · Zone A — unified "Awaiting your decision" queue ───────── */
 .dec-wrap { padding: 2px 0 4px; }
@@ -5278,7 +5360,24 @@ details.res-martini[open] > summary { margin-bottom: 5px; }
    overview, ↓ report / notebook / figures, ▶ Run current spec, and the needs-
    attention chip) shares one neutral slate look — same size, same shape — matching
    the "▸ Investigation graph" collapsed bar. No blue. */
-.inv-header-bar { gap: 8px; flex-wrap: wrap; }
+/* The main ("Investigate") window's fixed top MENU BAR. Styled like a dock
+   window's title bar so Back · title · +Study · Edit · Shortcuts · Run read as a
+   window menu that declutters the content — but visually DISTINCT: a left accent
+   stripe and a default (non-grab) cursor signal this is the anchored main surface,
+   which, unlike the dockable panels, does not move. */
+/* Main "Investigate" window menu bar: a full-bleed toolbar flush to the top and
+   sides of the window (cancels the investigation page's 8px top / 14px side
+   padding), with a single bottom divider — a fixed menu, not a floating card. */
+.inv-header-bar {
+  gap: 8px; flex-wrap: wrap;
+  padding: 8px 14px;
+  margin: -8px -14px 12px !important;
+  background: var(--vw-surface-2, #f8fafc);
+  border: 0;
+  border-bottom: 1px solid var(--vw-border, #e5e7eb);
+  border-radius: 0;
+  cursor: default;
+}
 .inv-header-bar .btn-mini,
 .inv-row-shortcuts .btn-mini,
 .inv-header-bar .aig-na-chip {
@@ -5843,7 +5942,7 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
 .viv-rail.viv-rail-collapsed .viv-rail-ext-add{ display:none; }
 
 /* ── EXTENSIONS rows: one per plugin (status dot · name · nested launchers) ── */
-.viv-plugin-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; padding:2px 0; }
+.viv-plugin-row{ display:flex; flex-direction:column; align-items:stretch; gap:1px; padding:0; }
 .viv-plugin-status{
   flex:0 0 auto; width:7px; height:7px; border-radius:50%; margin-left:16px;
   background:#35b57a; box-shadow:0 0 0 2px rgba(53,181,122,0.18);
@@ -5853,16 +5952,19 @@ button:hover > .aig-tb-blabel { color: #3730a3; }
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 :root[data-theme="dark"] .viv-plugin-row-name{ color:#aeb6c4; }
-/* A plugin's panels stack as full-width rows on their own line beneath the plugin
-   name (flex-basis:100% forces the wrap): a multi-panel plugin (e.g. viewers-bridge =
-   Viewers / Simularium / Saved) never overflows the rail, and each launcher is a
-   standard nav link with NO extra indent, so its icon lines up with the WORKSPACE /
-   STUDY TOOLS icons. A long title wraps to a second line instead of being clipped. */
-.viv-plugin-row-panels{ flex:1 1 100%; display:flex; flex-direction:column; gap:1px; }
-.viv-plugin-row-panels .viv-rail-link{ width:100%; box-sizing:border-box; align-items:flex-start; }
-.viv-plugin-row-panels .viv-rail-link-label{
-  white-space:normal; overflow:visible; text-overflow:clip; line-height:1.15;
-}
+/* When a plugin contributes panel launchers, the launchers ARE the rail entries —
+   each a standard nav link whose icon lines up with the WORKSPACE / STUDY TOOLS
+   icons. The slug-name header + status dot above them are then redundant and cost a
+   whole extra line, so we drop them: every EXTENSIONS row is the SAME HEIGHT as a
+   core rail link (the same treatment the flat viewer_rows below already use). A
+   panel-LESS plugin keeps its name + dot (the :has guard); browsers without :has
+   degrade to the old stacked look rather than breaking. A plugin's panels still
+   stack as full-width rows, so a multi-panel plugin (e.g. viewers-bridge =
+   Viewers / Simularium / Saved) never overflows horizontally. */
+.viv-plugin-row:has(.viv-plugin-row-panels .viv-rail-link) > .viv-plugin-status,
+.viv-plugin-row:has(.viv-plugin-row-panels .viv-rail-link) > .viv-plugin-row-name{ display:none; }
+.viv-plugin-row-panels{ flex:1 1 auto; display:flex; flex-direction:column; gap:1px; }
+.viv-plugin-row-panels .viv-rail-link{ width:100%; box-sizing:border-box; }
 .viv-rail.viv-rail-collapsed .viv-plugin-row{ justify-content:center; padding:2px 4px; }
 .viv-rail.viv-rail-collapsed .viv-plugin-row-name{ display:none; }
 .viv-rail.viv-rail-collapsed .viv-plugin-status{ display:none; }

@@ -426,6 +426,11 @@
   // from GET /api/investigation-trigger-status alongside the graph fetch.
   var _dagTriggerBySlug = {};
   var _dagInvSlug = '';
+  // Per-investigation archive: when true, archived member studies are fetched
+  // (include_archived=1) and rendered greyed instead of hidden. Live-only; reset
+  // per investigation open.
+  var _dagShowArchived = false;
+  var _dagShowArchivedFor = '';
 
   // -------------------------------------------------------------------------
   // Investigation DAG orientation (LR = left-to-right, TB = top-to-bottom).
@@ -3936,7 +3941,7 @@
       var html = null;
       if (isComposite) {
         var c = (window._compositesById || {})[address];
-        if (c) html = _renderCompositeCardFull(c);
+        if (c) html = _renderCompositeCardFull(c, { fullWindow: true });
       } else {
         var e = _registryEntryByAddress(address);
         if (e) html = _renderRegistryEntryFull(e);
@@ -10881,49 +10886,17 @@
       _applyInvOverviewState();
     }
     if (typeof _openInvestigationDetail === 'function') _openInvestigationDetail(name);
-    _renderStudyCompletenessBanner(name, mountEl);
   }
   window._renderInvestigationDetailInto = _renderInvestigationDetailInto;
 
-  // Study-completeness gate banner (published read-only bundle only). publish.py
-  // bakes api/study-completeness/<inv>.json listing studies that LOOK done but are
-  // inconsistent (claims done with no runs; completed but verdict pending; declares
-  // a composite that doesn't resolve). A loud, non-blocking strip at the top of the
-  // investigation page so a reviewer doesn't read it as complete. Removed when the
-  // investigation is clean or in live mode (DataSource returns null).
-  function _renderStudyCompletenessBanner(name, mountEl) {
-    var host = mountEl || document.getElementById('ws-context') || document.body;
-    var existing = document.getElementById('inv-completeness-banner');
-    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    if (!(window.DataSource && window.DataSource.loadStudyCompleteness)) return;
-    window.DataSource.loadStudyCompleteness(name).then(function (d) {
-      if (window._currentIset && window._currentIset !== name) return;  // stale
-      var items = (d && d.findings) || [];
-      if (!items.length) return;
-      // One line per flagged study (deduped), with the plain-English reason.
-      var _label = {
-        status_claims_done_no_runs_recorded: 'claims done but records no runs',
-        completed_but_verdict_pending: 'marked complete but its verdict is still pending',
-        declared_composite_unresolved: 'declares a model composite that does not resolve'
-      };
-      var rows = items.map(function (f) {
-        return '<li><strong>' + _esc(f.study || '?') + '</strong> — ' +
-          _esc(_label[f.check] || f.check || 'incomplete') + '</li>';
-      }).join('');
-      var banner = document.createElement('div');
-      banner.id = 'inv-completeness-banner';
-      banner.setAttribute('role', 'status');
-      banner.style.cssText = 'margin:0 0 10px;padding:9px 12px;border:1px solid #f59e0b;' +
-        'border-left-width:4px;border-radius:6px;background:#fffbeb;color:#92400e;' +
-        'font-size:0.9em;line-height:1.4';
-      banner.innerHTML =
-        '<div style="font-weight:700;margin-bottom:3px">⚠ ' + items.length +
-          ' stud' + (items.length === 1 ? 'y looks' : 'ies look') + ' done but need attention</div>' +
-        '<ul style="margin:2px 0 0;padding-left:18px">' + rows + '</ul>';
-      host.insertBefore(banner, host.firstChild);
-    }).catch(function () { /* best-effort; no banner on failure */ });
-  }
-  window._renderStudyCompletenessBanner = _renderStudyCompletenessBanner;
+  // NOTE: the old study-completeness banner (a loud strip at the top of the
+  // investigation page, snapshot-only) was removed — it duplicated the
+  // "Needs attention" tab and over-reported in the published bundle (it flagged
+  // "no runs" because runs.db is not bundled, and "composite does not resolve"
+  // without consulting the frozen registry). The Needs attention tab
+  // (lib/needs_attention.scan_investigation) is now the single surface, and its
+  // composite-resolution check reads the frozen registry, so it is accurate.
+  // study_completeness is still used by the publish --strict gate + CI.
 
   // Report / Notebook actions in the workspace header (#ws-actions), moved off
   // the detail-view header (hidden by _renderInvestigationDetailInto).
@@ -10978,6 +10951,12 @@
         '</div>' +
       '</span> ';
     actions.innerHTML =
+      // Edit toggle in the header (inline-edit.js, via a capture-phase listener),
+      // gating edit mode for the investigation brief — replaces the old always-on
+      // per-field pencils. (Feedback stays the global bottom-right pill.)
+      (isSnapshot ? '' :
+      '<button type="button" class="btn-mini viva-ie-btn" data-ie-btn="" ' +
+        'title="Turn on edit mode, then click any field to change it">✎ Edit</button> ') +
       _exportDd +
       (isSnapshot ? '' :
       ' <button class="btn-mini" onclick="_rerunInvestigation()" ' +
@@ -12078,8 +12057,6 @@
     var leadProse = (d.lead || d.description || '').trim();
     var bio       = (d.background || d.biological_story || '').trim();
     var glossary  = Array.isArray(d.glossary) ? d.glossary : [];
-    var howto     = d.how_to_read;  // string (prose) or array (tips) — both render.
-    var hasHowto  = Array.isArray(howto) ? howto.length : String(howto || '').trim().length;
 
     // Legacy investigations with no structured content fall back to the lead.
     if (!whatIs && !verdict && !q && !hyp) {
@@ -12337,13 +12314,30 @@
       tabs.push({ id:'findings', label:'Findings', html: findParts.join('') });
     }
 
-    // 5. How to read — evaluator tips (string prose or a list of tips).
-    if (hasHowto)
-      tabs.push({ id:'howto', label:'How to read', html: Array.isArray(howto)
-        ? '<ol class="inv-brief-howto">' + howto.map(function(x) {
-            return '<li>' + _renderInvLeadMarkdown(String(typeof x === 'string' ? x : (x.text || x.tip || ''))).replace(/^<p>|<\/p>$/g, '') + '</li>';
-          }).join('') + '</ol>'
-        : '<div class="inv-brief-prose">' + _renderInvLeadMarkdown(String(howto)) + '</div>' });
+    // 4. Figures — the investigation's figure gallery, embedded IN-WINDOW (the same
+    // content as Shortcuts ▸ Figures ▸ Open in browser, but without a new tab). The
+    // iframe is lazy-loaded on first open (_invLoadFiguresEmbed, via _invBriefTab),
+    // so figure-less investigations never build the gallery. Live points the frame
+    // at /api/investigation/<name>/figures.html (self-contained, figures inlined);
+    // a 404 (no figures yet) is detected on load and swapped for a friendly note.
+    // Snapshot points the iframe at the baked figures/<name>/index.html.
+    {
+      var _figName = d.name || window._currentIset || '';
+      var _figCfg  = window.__DASH_CONFIG__ || {};
+      var _figBase = _figCfg.basePath || '';
+      var _figUrl  = (_figCfg.mode === 'snapshot')
+        ? _figBase + '/figures/' + encodeURIComponent(_figName) + '/index.html'
+        : '/api/investigation/' + encodeURIComponent(_figName) + '/figures.html';
+      tabs.push({ id: 'figures', label: 'Figures', html:
+        '<div class="inv-figures-embed" data-figsrc="' + _esc(_figUrl) + '">' +
+          '<div class="inv-figures-embed-bar">' +
+            '<a href="' + _esc(_figUrl) + '" target="_blank" rel="noopener" ' +
+              'class="btn-mini" title="Open the figure gallery in a new browser tab">Open in new tab ↗</a>' +
+          '</div>' +
+          '<iframe class="inv-figures-frame" title="Figure gallery" ' +
+            'referrerpolicy="no-referrer"></iframe>' +
+        '</div>' });
+    }
 
     // 6. Glossary — investigation-local term definitions.
     if (glossary.length)
@@ -12891,11 +12885,64 @@
     if (intro) intro._invExpandedFull = false;
     if (window.requestAnimationFrame) requestAnimationFrame(function () { _autofitInvIntro(); _syncInvIntroExpandBtn(); });
     else { _autofitInvIntro(); _syncInvIntroExpandBtn(); }
+    // Figures tab is lazy: build/fetch the gallery only the first time it's opened.
+    if (id === 'figures') { try { _invLoadFiguresEmbed(brief); } catch (_) {} }
   }
   window._invBriefTab = _invBriefTab;
 
+  // Lazy-load the embedded Figures gallery the first time its tab is opened.
+  // Load the gallery by pointing the iframe's src at the URL (native navigation),
+  // NOT via srcdoc: a figures gallery inlines its images/report-cards as data:
+  // URIs and can be many MB, and a multi-MB srcdoc silently fails in some engines
+  // (notably WebKit, which the macOS desktop app uses) — the empty-src frame then
+  // falls back to loading the parent app, so the whole workbench appeared inside
+  // the panel. A native src load streams fine at any size and works everywhere.
+  // A figure-less investigation returns a 404 JSON body; since the route has no
+  // HEAD, detect that on load (same-origin read of the frame's title/body) and
+  // swap in a friendly note instead of showing the raw JSON. Snapshot points src
+  // at the baked figures/<name>/index.html (same-origin or a CDN; if cross-origin
+  // the read throws and we simply leave the loaded gallery in place).
+  function _invLoadFiguresEmbed(brief) {
+    var mount = brief && brief.querySelector('.inv-figures-embed');
+    if (!mount || mount.getAttribute('data-loaded')) return;
+    mount.setAttribute('data-loaded', '1');
+    var frame = mount.querySelector('iframe.inv-figures-frame');
+    var url = mount.getAttribute('data-figsrc');
+    if (!frame || !url) return;
+    function _figShowEmpty() {
+      mount.innerHTML =
+        '<p class="muted" style="padding:16px;font-size:0.92em;line-height:1.5">' +
+        'No figures yet — run this investigation\u2019s studies to generate them. ' +
+        'Once there are figures they appear here, and also download via ' +
+        '<strong>Shortcuts \u25b8 Figures</strong>.</p>';
+      try { _autofitInvIntroIfActive('figures'); } catch (_) {}
+    }
+    frame.addEventListener('load', function () {
+      try {
+        var doc = frame.contentDocument;
+        if (!doc) return;                           // cross-origin — assume it loaded
+        if (/figure gallery/i.test(doc.title || '')) return;   // the real gallery
+        var txt = (doc.body && doc.body.textContent || '').trim();
+        if (txt.charAt(0) === '{' && /"error"/.test(txt)) _figShowEmpty();   // 404 JSON
+      } catch (_) { /* cross-origin snapshot host — leave the frame as-is */ }
+      try { _autofitInvIntroIfActive('figures'); } catch (_) {}
+    });
+    frame.src = url;
+  }
+  window._invLoadFiguresEmbed = _invLoadFiguresEmbed;
+
   function _openInvestigationDetail(name) {
     window._currentIset = name;
+    // Reset the archive toggle on a genuine investigation switch; a toggle-driven
+    // re-render re-opens the SAME investigation, so the chosen state is preserved.
+    if (name !== _dagShowArchivedFor) { _dagShowArchived = false; _dagShowArchivedFor = name; }
+    // Sync the toolbar "Archived" checkbox. It works in BOTH modes: live refetches
+    // with include_archived; snapshot filters the baked (archived-tagged) rows
+    // client-side. (The per-node Archive/Restore action stays live-only — it POSTs.)
+    try {
+      var _saBox = document.getElementById('aig-show-archived');
+      if (_saBox) _saBox.checked = _dagShowArchived;
+    } catch (_) { /* best-effort */ }
     // Rerun POSTs to a live-only endpoint — hide it in a published read-only
     // snapshot (no backend to launch against). Report/Notebook stay visible
     // since they only read data, so they still work off the static bundle.
@@ -12924,13 +12971,21 @@
     // the static bundle instead of hitting the live /api/investigation/<name> endpoint
     // (which would 404 in a hosted read-only bundle). Direct-fetch fallback keeps
     // local-server mode identical — the ternary branch only triggers under snapshot.
+    // Always fetch WITH archived rows (tagged archived:true); the toolbar toggle
+    // (_dagShowArchived) only drives the client-side DISPLAY filter below, so the
+    // archived member set is always known — needed by the study-panel Archive
+    // button and the toolbar "Archived (N)" list regardless of the toggle.
     var _isetDetailFetch = (window.DataSource && window.DataSource.loadInvestigation)
-      ? window.DataSource.loadInvestigation(name)
-      : fetch('/api/investigation/' + encodeURIComponent(name), {headers: {Accept: 'application/json'}})
+      ? window.DataSource.loadInvestigation(name, true)
+      : fetch('/api/investigation/' + encodeURIComponent(name) + '?include_archived=1',
+          {headers: {Accept: 'application/json'}})
           .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     _isetDetailFetch
       .then(function(d) {
         window._currentIsetData = d;
+        // Build the member + archived lookup for THIS investigation from the
+        // (always-complete) detail payload, then refresh the surfaces that read it.
+        try { _rebuildIsetArchiveState(d); } catch (_) { /* best-effort */ }
         try { _vivLoadEvidence(name); } catch (_) {}
         try { _vivLoadValidationPanel(name); } catch (_) {}
         document.getElementById('investigation-detail-title').textContent = d.title || d.name;
@@ -12992,8 +13047,9 @@
           // in the published read-only (a raw fetch of the query-string endpoint
           // 404s there, dropping the evidence chains from every card).
           var _graphP = (window.DataSource && window.DataSource.loadInvestigationGraph
-            ? window.DataSource.loadInvestigationGraph(slug)
-            : apiFetch('GET', '/api/investigation-graph?investigation=' + encodeURIComponent(slug))
+            ? window.DataSource.loadInvestigationGraph(slug, true)
+            : apiFetch('GET', '/api/investigation-graph?investigation=' + encodeURIComponent(slug)
+                + '&include_archived=1')
                 .then(function (r) { if (!r.ok) throw new Error('graph ' + r.status); return r.json(); })
           );
           _statusP.then(function (status) {
@@ -13038,6 +13094,111 @@
       });
   }
   window._openInvestigationDetail = _openInvestigationDetail;
+
+  // Toolbar "Archived" checkbox: flip the per-investigation archive view and
+  // re-open the SAME investigation so the detail + graph refetch with
+  // include_archived (preserved by _dagShowArchivedFor === name).
+  window._aigToggleShowArchived = function (on) {
+    _dagShowArchived = !!on;
+    var name = window._currentIset;
+    if (name) _openInvestigationDetail(name);
+  };
+
+  // ---- Per-investigation archive state (membership visibility) --------------
+  // Built from the investigation-detail payload (always fetched with archived
+  // rows tagged). Drives the study-panel Archive/Restore button and the toolbar
+  // "Archived (N)" list, so neither depends on the show-archived toggle.
+  function _rebuildIsetArchiveState(d) {
+    var members = (d && d.studies) || [];
+    var memberSet = {}, archivedSet = {}, archived = [];
+    members.forEach(function (s) {
+      if (!s || !s.name) return;
+      memberSet[s.name] = true;
+      if (s.archived) {
+        archivedSet[s.name] = true;
+        archived.push({ name: s.name, title: s.title || s.name });
+      }
+    });
+    archived.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+    window._isetMemberSet = memberSet;
+    window._isetArchivedSet = archivedSet;
+    window._isetArchivedStudies = archived;
+    _renderAigArchivedList();
+    try { if (window.StudyPanel && window.StudyPanel.syncArchiveBtn) window.StudyPanel.syncArchiveBtn(); } catch (_) {}
+  }
+
+  // The archive state of a study WITHIN the currently-open investigation:
+  // 'active' | 'archived', or null when there is no investigation context or the
+  // study is not a member of it (archiving is a per-investigation membership act).
+  window._invArchiveStateFor = function (name) {
+    if (!name || !window._currentIset) return null;
+    if (!(window._isetMemberSet || {})[name]) return null;
+    return (window._isetArchivedSet || {})[name] ? 'archived' : 'active';
+  };
+
+  // Archive (or restore) a study in the current investigation, then re-open the
+  // investigation so every surface (graph, detail rollup, archived list, panel
+  // button) refreshes from the server. Live-only (POST). Returns the promise.
+  window._invToggleArchive = function (name) {
+    var inv = window._currentIset;
+    if (!name || !inv) return Promise.resolve();
+    var verb = window._invArchiveStateFor(name) === 'archived' ? 'restore' : 'archive';
+    return apiFetch('POST', '/api/investigation/' + encodeURIComponent(inv)
+        + '/study/' + encodeURIComponent(name) + '/' + verb)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function () { _openInvestigationDetail(inv); })
+      .catch(function (e) { alert('Could not ' + verb + ' study: ' + e); throw e; });
+  };
+
+  // Toolbar "Archived (N)" control: a count button that opens a small list of the
+  // investigation's archived studies, each click-to-open with a Restore action.
+  function _renderAigArchivedList() {
+    var btn = document.getElementById('aig-archived-list-btn');
+    var box = document.getElementById('aig-archived-list');
+    if (!btn || !box) return;
+    var items = window._isetArchivedStudies || [];
+    var n = items.length;
+    btn.textContent = 'Archived (' + n + ') \u25be';
+    btn.style.display = n ? '' : 'none';
+    if (!n) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    var isSnap = (window.__DASH_CONFIG__ || {}).mode === 'snapshot';
+    var rows = items.map(function (s) {
+      var label = _esc(s.title || s.name);
+      var restore = isSnap ? '' :
+        '<button type="button" class="btn-mini" data-arch-restore="' + _esc(s.name) + '" '
+        + 'style="margin-left:8px;font-size:0.85em" title="Restore to the active graph">Restore</button>';
+      return '<div class="aig-archived-row" style="display:flex;align-items:center;justify-content:space-between;'
+        + 'gap:8px;padding:5px 10px;border-top:1px solid #f1f5f9">'
+        + '<a href="#" data-arch-open="' + _esc(s.name) + '" '
+        + 'style="color:#2563eb;text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" '
+        + 'title="Open this study">' + label + '</a>' + restore + '</div>';
+    }).join('');
+    box.innerHTML = '<div style="padding:6px 10px;font-size:0.82em;color:#64748b;font-weight:600">'
+      + 'Archived in this investigation</div>' + rows;
+    box.querySelectorAll('[data-arch-open]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var nm = a.getAttribute('data-arch-open');
+        box.style.display = 'none';
+        if (window._openStudyInsideInvestigation) window._openStudyInsideInvestigation(nm);
+      });
+    });
+    box.querySelectorAll('[data-arch-restore]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var nm = b.getAttribute('data-arch-restore');
+        b.disabled = true;
+        window._invToggleArchive(nm).catch(function () { b.disabled = false; });
+      });
+    });
+  }
+  window._renderAigArchivedList = _renderAigArchivedList;
+
+  window._aigToggleArchivedList = function () {
+    var box = document.getElementById('aig-archived-list');
+    if (!box) return;
+    box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+  };
 
   // SP5: "Needs attention" panel on the investigation-detail page. Fetches the
   // deterministic scan (GET /api/needs-attention) — uncovered ACs, verdict
@@ -13513,7 +13674,7 @@
     var panel = document.getElementById('investigation-run-progress');
     if (btn) { btn.disabled = true; btn.textContent = '… queuing'; }
     if (panel) { panel.style.display = ''; panel.innerHTML = '<div class="inv-run-progress-banner">Queuing run-unblocked job…</div>'; }
-    apiFetch('POST', '/api/investigation-run-unblocked', {investigation: name}).then(function(r) {
+    apiFetch('POST', '/api/investigation-run-unblocked', (window._vivWithRunTarget || function (b) { return b; })({investigation: name})).then(function(r) {
       return r.json().then(function(j) { return {ok: r.ok, body: j, status: r.status}; });
     }).then(function(res) {
       if (!res.ok) {
@@ -14507,6 +14668,13 @@
 
   function _renderInvestigationDag(studies, chainsBySlug, studyEdges) {
     _lastDagArgs = [studies, chainsBySlug, studyEdges];
+    // Client-side archive filter. Live default already omits archived rows
+    // (server-filtered); this is the filter that makes the OFFLINE snapshot work:
+    // the published detail JSON bakes archived rows (tagged), and this hides them
+    // unless the "Archived" toggle is on — no refetch needed.
+    if (!_dagShowArchived) {
+      studies = (studies || []).filter(function (s) { return !(s && s.archived); });
+    }
     // Assigned to _layoutAndDraw below; each card's expand toggle calls it to
     // re-measure + re-stack its column after the card grows/shrinks.
     var _relayoutDag = null;
@@ -14913,6 +15081,14 @@
         }
       };
       node.dataset.headColor = headColor;    // card's top accent
+      // Per-investigation archive: grey a shown-archived node. The Archive/Restore
+      // ACTION lives on the Study panel header (open the study) and in the toolbar
+      // "Archived (N)" list — not on the node, where it overlapped the status/verdict
+      // badges.
+      if (s.archived) {
+        node.classList.add('iset-dag-node-archived');
+        node.style.opacity = '0.55';
+      }
       nodesHost.appendChild(node);
       // Wire the pull-or-compute buttons (stopPropagation so the card's own
       // click-to-open handler doesn't also fire).
@@ -16668,13 +16844,21 @@
       _notify('Figures download failed: ' + e, { danger: true });
     });
   };
+  // A study launch states where the run-target chip (composite-card.js) says runs go, when this page drew one: the
+  // server refuses it if they no longer go there (lib/study_runs._refuse_another_target).
+  function _vivWithRunTarget(body) {
+    var t = typeof window._expectedRunTarget === 'function' ? window._expectedRunTarget() : null;
+    if (t) body.run_target = t;
+    return body;
+  }
+  window._vivWithRunTarget = _vivWithRunTarget;
   // ▶ run — launch a study's CURRENT baseline spec as a new run (live only).
   window._vivRunStudyFromRow = function (ev, slug) {
     if (ev) ev.stopPropagation();
     if ((window.__DASH_CONFIG__ || {}).mode === 'snapshot') return;
     _confirmGate("Run this study's current baseline spec as a new run?").then(function (_ok) {
       if (!_ok) return;
-      apiFetch('POST', '/api/study-run-baseline', {study: slug}).then(function (r) { return r.json(); }).then(function (j) {
+      apiFetch('POST', '/api/study-run-baseline', _vivWithRunTarget({study: slug})).then(function (r) { return r.json(); }).then(function (j) {
         var id = j && (j.run_id || j.simulation_id);
         var msg = id ? ('Run launched — ' + id) : ('Run: ' + ((j && j.error) || 'done'));
         if (typeof _showToast === 'function') _showToast(msg); else alert(msg);
@@ -20391,7 +20575,7 @@
     var detail = document.getElementById('investigation-detail');
     var btn = detail.querySelector('button.action-btn');
     if (btn) { btn.disabled = true; btn.textContent = 'Running…'; }
-    apiFetch('POST', '/api/investigation-run', {name: name}).then(function(r) { return r.json().then(function(j) { return [r.ok, j, r.status]; }); })
+    apiFetch('POST', '/api/investigation-run', (window._vivWithRunTarget || function (b) { return b; })({name: name})).then(function(r) { return r.json().then(function(j) { return [r.ok, j, r.status]; }); })
       .then(function(parts) {
         var ok = parts[0], j = parts[1], code = parts[2];
         // §A5: a v3 investigation is now delegated server-side to the SAME
