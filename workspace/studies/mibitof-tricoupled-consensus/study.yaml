@@ -136,6 +136,17 @@ baseline:
     overlay_out: mibitof_tri_1795551457
     munk_squish: 0.8
     n_steps: 12
+readouts:
+- name: consensus_spread
+  description: mean per-cell max distance between the three backends' centroids (lower = tighter consensus)
+  store_path: consensus_spread
+  units: um
+  status: measured
+- name: n_cells
+  description: cells held in common across the three backends
+  store_path: n_cells
+  units: cells
+  status: measured
 variants: []
 runs:
 - run_id: viva_multicell_blueprint.composites.tri_coupled.tri_coupled__1795551457__66e5c1
