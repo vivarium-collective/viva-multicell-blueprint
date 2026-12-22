@@ -39,7 +39,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><div class="wrap">
 <div class="eyebrow">Study 0 &middot; the actor library</div>
 <h1>The actor library</h1>
-<p class="sub">Three reusable actors. Each is a <b>cell type</b> carrying <b>capabilities</b> (verbs with parameters). You compose a subset, and <span class="mono">actors_to_blueprint &rarr; compile</span> lowers them onto an executable CPM composite. Below: each actor in full, its JSON, and its actor-form bigraph.</p>
+<p class="sub">The library has <b>two kinds of actor</b> &mdash; <b>cell types</b> and the diffusible <b>fields</b> they couple to &mdash; and each is an <b>open process bigraph</b>: a node whose <b>capabilities</b> (verbs with parameters) are <b>open ports</b>, declared but unwired. You place a subset together (the place graph), and <span class="mono">compile</span> <b>links</b> the open ports and <b>installs</b> an executable process on each link, plus one mechanics substrate. Below: each actor in full, its JSON, and its open actor-form bigraph.</p>
 <h2>Epithelial cell <span class="ty">H</span></h2>
 <div class="actorcard"><div class="at">Epithelial cell<span class="ty">H</span></div><div class="vmeta" style="margin-top:2px">epithelium &middot; size 25</div><div class="cap"><span class="vchip">becomes</span><span class="vmeta">to=I rate_expr=0.2 * field['virus']</span></div></div>
 <h3>JSON</h3><pre>{
@@ -421,7 +421,49 @@ table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font
 </g>
 </svg>
 </div>
-<div class="note">Capabilities lower onto processes: <b>becomes/kills</b> &rarr; RulesProcess, <b>chemotaxis</b> &rarr; FieldProcess, <b>recruited</b> &rarr; ImmuneRecruitmentProcess, <b>adhesion</b> &rarr; CPMBackend. See each study&rsquo;s model section for the before/after bigraphs of a real composition.</div>
+<h2>Fields are actors too</h2>
+<p class="sub">The diffusible fields are first-class actors (<span class="mono">kind: field</span>) &mdash; each a node whose <span class="mono">diffuses</span> and <span class="mono">decays</span> capabilities author its PDE, with an open <b>ambient</b> port that a cell&rsquo;s <span class="mono">secretes</span>/<span class="mono">consumes</span>/<span class="mono">chemotaxis</span> ports link to on compile. In the influenza atlas: virus, interferon, chemokine and IL-10.</p>
+<div class="actorcard"><div class="at">virus<span class="ty" style="background:#eaf1fe;color:#2563eb">virus &middot; kind=field</span></div><div class="vmeta" style="margin-top:2px">D=0.179 &middot; decay=0.000286 &middot; dt=0.2 &middot; substeps=5</div><div class="cap"><span class="vchip" style="background:#eaf1fe;color:#2563eb">diffuses</span><span class="vchip" style="background:#eaf1fe;color:#2563eb">decays</span><span class="vchip">ambient (open port)</span></div></div>
+<h3>JSON</h3><pre>{
+  "actor": "virus",
+  "kind": "field",
+  "type_name": "virus",
+  "capabilities": [
+    {"verb": "diffuses", "D": 0.17882616694562153, "dt": 0.2, "substeps": 5},
+    {"verb": "decays", "rate": 0.00028612186711299444}
+  ]
+}</pre>
+<div class="actorcard"><div class="at">interferon<span class="ty" style="background:#eaf1fe;color:#2563eb">ifn &middot; kind=field</span></div><div class="vmeta" style="margin-top:2px">D=7.79 &middot; decay=0.0779 &middot; dt=0.025 &middot; substeps=40</div><div class="cap"><span class="vchip" style="background:#eaf1fe;color:#2563eb">diffuses</span><span class="vchip" style="background:#eaf1fe;color:#2563eb">decays</span><span class="vchip">ambient (open port)</span></div></div>
+<h3>JSON</h3><pre>{
+  "actor": "ifn",
+  "kind": "field",
+  "type_name": "ifn",
+  "capabilities": [
+    {"verb": "diffuses", "D": 7.793793725154791, "dt": 0.025, "substeps": 40},
+    {"verb": "decays", "rate": 0.07793793725154792}
+  ]
+}</pre>
+<div class="actorcard"><div class="at">chemokine<span class="ty" style="background:#eaf1fe;color:#2563eb">chemokine &middot; kind=field</span></div><div class="vmeta" style="margin-top:2px">D=15.6 &middot; decay=0.00624 &middot; dt=0.0125 &middot; substeps=80</div><div class="cap"><span class="vchip" style="background:#eaf1fe;color:#2563eb">diffuses</span><span class="vchip" style="background:#eaf1fe;color:#2563eb">decays</span><span class="vchip">ambient (open port)</span></div></div>
+<h3>JSON</h3><pre>{
+  "actor": "chemokine",
+  "kind": "field",
+  "type_name": "chemokine",
+  "capabilities": [
+    {"verb": "diffuses", "D": 15.60770650326941, "dt": 0.0125, "substeps": 80},
+    {"verb": "decays", "rate": 0.006243082601307764}
+  ]
+}</pre>
+<div class="actorcard"><div class="at">IL-10<span class="ty" style="background:#eaf1fe;color:#2563eb">il10 &middot; kind=field</span></div><div class="vmeta" style="margin-top:2px">D=4.90 &middot; decay=0.00196 &middot; dt=0.04 &middot; substeps=25</div><div class="cap"><span class="vchip" style="background:#eaf1fe;color:#2563eb">diffuses</span><span class="vchip" style="background:#eaf1fe;color:#2563eb">decays</span><span class="vchip">ambient (open port)</span></div></div>
+<h3>JSON</h3><pre>{
+  "actor": "il10",
+  "kind": "field",
+  "type_name": "il10",
+  "capabilities": [
+    {"verb": "diffuses", "D": 4.900981940788802, "dt": 0.04, "substeps": 25},
+    {"verb": "decays", "rate": 0.001960392776315521}
+  ]
+}</pre>
+<div class="note">On <span class="mono">compile</span> the open ports are <b>linked</b> &mdash; a cell&rsquo;s <b>secretes/consumes/chemotaxis</b> to a field&rsquo;s ambient port, a <b>becomes/kills</b> fate to a transition &mdash; and an executable process is <b>installed</b> on each link. In the running composite these fuse into a single <b>field process</b> (all couplings) and a single <b>rules process</b> (all fates), plus one <b>mechanics substrate</b> chosen by the backend. See each study&rsquo;s model section for the before/after bigraphs of a real composition.</div>
 </div>
 <div id="lb">
   <div class="lbcap" id="lbcap"></div>
