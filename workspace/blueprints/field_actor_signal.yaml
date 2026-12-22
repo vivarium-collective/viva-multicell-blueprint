@@ -1,0 +1,39 @@
+domain:
+  extent_um:
+  - 40
+  - 40
+  grid_resolution_um: 1
+  boundary: noflux
+initial_state:
+  kind: blocks
+  block:
+    type: A
+    origin:
+    - 8
+    - 8
+    shape:
+    - 8
+    - 8
+    spacing: 2
+    size: 25
+cell_types:
+- name: A
+  target_size: 25
+- name: B
+  target_size: 25
+rules:
+- type: transition
+  from: A
+  to: B
+  rate_expr: 0.4 * field['signal']
+fields:
+- name: signal
+  D: 0.15
+  decay: 0.01
+  dynamics:
+    dt: 0.2
+    substeps: 5
+  secretion:
+  - type: A
+    rate: 0.6
+blueprint_version: '1'
