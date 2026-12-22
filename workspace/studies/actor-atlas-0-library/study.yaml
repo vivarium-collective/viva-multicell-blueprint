@@ -49,6 +49,22 @@ variants:
 - name: reference
   params: *id001
   description: library baseline (epithelium)
+readouts:
+- name: n_H
+  description: healthy epithelial cell count (type H)
+  store_path: ode_in_H
+  units: cells
+  status: measured
+- name: n_I
+  description: infected epithelial cell count (type I)
+  store_path: ode_in_I
+  units: cells
+  status: measured
+- name: n_D
+  description: dead cell count (type D)
+  store_path: ode_in_DH
+  units: cells
+  status: measured
 pipeline_gate:
   gate_evaluator:
     result: passed
