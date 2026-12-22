@@ -1,0 +1,97 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "4 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 4
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 4,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "expected within [12, 40]",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The CPM mechanics-only sheet relaxes to a mean area near the size-25 target with low dispersion.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "cpm-sheet-holds-size25-target",
+      "result": "PENDING",
+      "severity": null,
+      "units": "px^2",
+      "verdict": null
+    },
+    {
+      "band": "expected within [0.4, 2.5]",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The vertex sheet reaches a mean area of the same order (ratio 0.4..2.5) and low CV, for every swept scale.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "vertex-sheet-comparable",
+      "result": "PENDING",
+      "severity": null,
+      "units": "dimensionless",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "With per-pair junction tension applied, the vertex mean area decreases monotonically with the tension scale (0.5 -> 4) and brackets the CPM area, so the scale is identifiable from area (replaces the earlier \"directional, not pinned\" test).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "tension-identifiable-from-area",
+      "result": "PENDING",
+      "severity": null,
+      "units": "px^2",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The neutral-strength -> vertex line-tension lowering is strictly monotone in both the strength and the scale (unit test of to_vertex_tension).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "j-tension-mapping-monotone",
+      "result": "PENDING",
+      "severity": null,
+      "units": "dimensionless",
+      "verdict": null
+    }
+  ]
+}

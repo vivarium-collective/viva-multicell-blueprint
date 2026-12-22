@@ -1,0 +1,19 @@
+{
+  "insight": "SUPERSEDED (2026-10-28): the earlier \"tension non-identifiable\" result came from the vertex backend collapsing the per-pair table to one mean tension and running only 6 steps.\n",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

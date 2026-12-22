@@ -1,0 +1,63 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "2 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 2
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 2,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "On all three paradigms and both seeds, the highest dose ends with strictly more infected cells than the lowest dose.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "strict-direction-both-backends-and-seeds",
+      "result": "PENDING",
+      "severity": null,
+      "units": "count",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The higher fraction really does seed more initially-infected cells.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "higher-dose-seeds-more-cells",
+      "result": "PENDING",
+      "severity": null,
+      "units": "count",
+      "verdict": null
+    }
+  ]
+}

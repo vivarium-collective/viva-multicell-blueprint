@@ -1,0 +1,19 @@
+{
+  "insight": "The blueprint's t0 state materializes faithfully on all three backends (CPM exact; vertex one-hexagon-per-cell with a 1.6 um sub-cell epithelial residual; center-based one area-matched disc per cell at its centroid), so the cross-paradigm comparison begins from a shared initial condition.\n",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

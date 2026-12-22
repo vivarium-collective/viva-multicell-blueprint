@@ -1,0 +1,19 @@
+{
+  "insight": "On the revised vertex substrate with mechanics-stochastic replicates, cross-backend fate agreement remains equivalent to the same-backend baseline within +/-0.05 (run-cluster diff -0.0014, 90% CI [-0.0034, +0.0008]).\n",
+  "overall": "within_tol",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

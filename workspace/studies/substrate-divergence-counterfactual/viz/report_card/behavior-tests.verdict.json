@@ -1,0 +1,63 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "2 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 2
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 2,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The spatial equivalence TOST REJECTS in this mechanics-dominated regime (the test has power).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "spatial-equivalence-rejected",
+      "result": "PENDING",
+      "severity": null,
+      "units": "fraction",
+      "verdict": null
+    },
+    {
+      "band": "expected 3",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "REVISED (2026-10-28): with calibrated chemotaxis, neither substrate carries type A far up the gradient, so the divergence is not a directed-migration difference.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "migration-direction-differs",
+      "result": "PENDING",
+      "severity": null,
+      "units": "um",
+      "verdict": null
+    }
+  ]
+}

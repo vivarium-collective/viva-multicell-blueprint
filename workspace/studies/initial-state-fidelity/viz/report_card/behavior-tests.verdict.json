@@ -1,0 +1,97 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "4 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 4
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 4,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "expected 1.00e-06",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "CPM reproduces every t0 centroid exactly (residual below 1e-6 um) with all types matching.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "cpm-exact-t0",
+      "result": "PENDING",
+      "severity": null,
+      "units": "um",
+      "verdict": null
+    },
+    {
+      "band": "expected 2",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Every cell gets its own vertex polygon (fraction_clean = 1.0, 0 unmapped, 0 guard faces) with a sub-cell centroid residual.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "vertex-clean-identity",
+      "result": "PENDING",
+      "severity": null,
+      "units": "um",
+      "verdict": null
+    },
+    {
+      "band": "expected 36",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The epithelial faces are 6-sided at the target area and form one connected sheet; immune cells are separate overlay islands.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "vertex-one-hexagonal-sheet",
+      "result": "PENDING",
+      "severity": null,
+      "units": "count",
+      "verdict": null
+    },
+    {
+      "band": "expected 48",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Both backends place every cell with the correct blueprint type.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "all-types-match",
+      "result": "PENDING",
+      "severity": null,
+      "units": "count",
+      "verdict": null
+    }
+  ]
+}

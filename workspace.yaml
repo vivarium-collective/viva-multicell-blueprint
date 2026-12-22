@@ -1,64 +1,67 @@
 schema_version: 2
 name: multicell-blueprint
 avatar: assets/avatar.png
-created: "2026-10-27"
+created: '2026-10-27'
 plugin_version: 0.4.16
 package_path: viva_multicell_blueprint
-
-# Imported module repositories — installed into the workspace venv and used by the
-# blueprint's composites/processes, but owned by their own repos. The Registry's
-# "Imported" tab groups each repo with the processes/steps it contributes. These
-# are not in the curated catalog, so they're declared directly here.
 imports:
   viva-cpm:
     source: https://github.com/vivarium-collective/viva-cpm
-    ref: '0.1.3'
+    ref: 0.1.3
     package: viva_cpm
     mode: reference
-    description: |
-      Cellular Potts (CompuCell3D-style) backend + processes for the blueprint's
+    description: 'Cellular Potts (CompuCell3D-style) backend + processes for the blueprint''s
+
       CPM paradigm.
+
+      '
   vivarium-tyssue:
     source: https://github.com/vivarium-collective/vivarium-tyssue
     ref: master
     package: vivarium_tyssue
     mode: reference
-    description: |
-      Vertex / tissue-mechanics processes (tyssue wrapper): DifferentialAdhesion,
+    description: 'Vertex / tissue-mechanics processes (tyssue wrapper): DifferentialAdhesion,
+
       DirectionalLineTension, EulerSolver, and the solver/regulation steps.
+
+      '
   viva-munk:
     source: https://github.com/vivarium-collective/viva-munk
     ref: main
     package: viva_munk
     mode: reference
-    description: |
-      Center-based 2D physics (pymunk wrapper): PymunkProcess rigid-body dynamics
-      behind the blueprint's center-based paradigm (MunkBackend).
+    description: 'Center-based 2D physics (pymunk wrapper): PymunkProcess rigid-body
+      dynamics
+
+      behind the blueprint''s center-based paradigm (MunkBackend).
+
+      '
   viva-grammar:
     source: https://github.com/vivarium-collective/viva-grammar
     ref: main
     package: viva_grammar
     mode: reference
-    description: |
-      The Macklin/PhysiCell cell-behavior hypothesis grammar (Hill-function
+    description: 'The Macklin/PhysiCell cell-behavior hypothesis grammar (Hill-function
+
       signals->behaviors) as a pluggable rule engine. Contributes
+
       BlueprintGrammarProcess, a drop-in alternative to the built-in RulesProcess
+
       for grammar-shaped blueprints (same fates/scalar/divisions/deaths ports;
+
       per_step rate convention). build_core auto-chains viva_grammar.core.build_core.
+
+      '
   viva-tellurium:
     source: https://github.com/vivarium-collective/viva-tellurium
-    ref: '0.2.3'
+    ref: 0.2.3
     package: viva_tellurium
     mode: reference
-    description: |
-      Tellurium / libroadrunner SBML-Antimony ODE bridge. Backs the blueprint's
+    description: 'Tellurium / libroadrunner SBML-Antimony ODE bridge. Backs the blueprint''s
+
       subcellular "tellurium" module (one RoadRunner ODE solver per cell).
 
-# Directory layout. New workspaces group their research directories under a
-# tidy `workspace/` subtree (the dirs below); the hidden `.pbg/` machine state
-# stays at the root like `.git/`. Tooling (dashboard, lint, skills) resolves
-# these via the shared WorkspacePaths resolver. Any key you remove falls back
-# to its flat top-level default — so you can move things back if you prefer.
+      '
 layout:
   studies: workspace/studies
   investigations: workspace/investigations
@@ -66,28 +69,30 @@ layout:
   references: workspace/references
   datasets: workspace/datasets
   reports: workspace/reports
-
-# The four arrays below start empty; the dashboard populates them as you
-# work. Hand-editing is fine for small adds, but the dashboard's writers
-# also keep cross-references (studies, runs, viz wiring) consistent.
-
-# Observable specs: name + store_path + index_by. Populated by the Studies
-# tab when you declare a behavior_test or readout. See .pbg/schemas/study.schema.json
-# (readouts section) for shape.
 observables: []
-
-# Visualization wiring (address + config). Populated by the Visualizations
-# tab and /viva:viz.
 visualizations: []
-
-# Reproducible simulation specs (composite + steps + params). Populated by
-# the Composites tab "Run" button and by `/viva:study run-baseline`.
 simulations: []
-
-# Workspace-scoped datasets (file path + format + provenance). Populated by
-# the Inputs tab "Attach dataset" action.
 datasets: []
-
 references_bib: workspace/references/papers.bib
 server:
   enabled: false
+references_pdfs:
+- bib_key: _pending_1796745010
+  path: references/papers/_pending_1796745010.pdf
+  sha256: ef94d2dea7c0030ce2e81edb87f330c22952c613e59a9dd040afcbb5ec5b0e23
+  _metadata_pending: true
+- bib_key: _pending_1796745039
+  path: references/papers/_pending_1796745039.pdf
+  sha256: 1f1a3220a69832a5fe45764f9f2d2b9bc5cab0fc22f497e927b84608afbd3692
+  _metadata_pending: true
+- bib_key: _pending_1796745693
+  path: references/papers/_pending_1796745693.pdf
+  sha256: ae0999b210b9363c5ff9efd5cfa60f859b1dbff669f323df4fdd0e0a87a64bb2
+  _metadata_pending: true
+expert_docs:
+- name: 1-s2.0-S0022519321003374-mmc1
+  path: references/expert/1-s2-0-S0022519321003374-mmc1.docx
+  sha256: ddfcb5250e92320e4e8b62541eac8370d824cb648f1fb6d4b18e3c89e14fdff2
+- name: 1-s2.0-S0022519321003374-mmc2
+  path: references/expert/1-s2-0-S0022519321003374-mmc2.docx
+  sha256: 2f8d2957f725ed84544f24337e1aa3bd5b57080de3a1b2b8da63f10c8a71815c

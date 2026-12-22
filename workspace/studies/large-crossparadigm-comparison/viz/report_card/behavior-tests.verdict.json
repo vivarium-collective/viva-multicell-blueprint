@@ -1,0 +1,80 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "3 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 3
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 3,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "expected 0.5",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Center-based cells now MOVE and change contacts \u2014 the munk per-cell displacement distance is well above a frozen baseline (validates the munk fix in this large regime).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "munk-moves-and-interacts",
+      "result": "PENDING",
+      "severity": null,
+      "units": "um",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Vertex sits closer to the CPM than center-based on the motility axes (displacement + MSD distance).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "vertex-closest-to-cpm",
+      "result": "PENDING",
+      "severity": null,
+      "units": "um^2",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Each cross-backend distance is reported against the CPM-self (seed-varied) null floor, so a genuine substrate difference is distinguished from seed noise.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "distances-above-null-floor",
+      "result": "PENDING",
+      "severity": null,
+      "units": "mixed",
+      "verdict": null
+    }
+  ]
+}

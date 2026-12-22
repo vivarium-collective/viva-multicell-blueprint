@@ -1,0 +1,63 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "2 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 2
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 2,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Cross-backend fate agreement is TOST-equivalent to the same-backend baseline within +/-0.05.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "fate-equivalent-tost",
+      "result": "PENDING",
+      "severity": null,
+      "units": "fraction",
+      "verdict": null
+    },
+    {
+      "band": "",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Cross-backend spatial agreement is ~1.0 at t0 and drops by the final frame (so the gap is drift, not a systematic offset).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "spatial-gap-is-dynamic-not-offset",
+      "result": "PENDING",
+      "severity": null,
+      "units": "fraction",
+      "verdict": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "insight": "",
+  "overall": "ungraded",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "UNKNOWN:pending"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "GAP"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

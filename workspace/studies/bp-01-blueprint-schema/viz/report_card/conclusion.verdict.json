@@ -1,0 +1,19 @@
+{
+  "insight": "One versioned canonical blueprint compiles unchanged to all three backends (CPM, vertex, center-based); backend/run parameters are separated into CompileOptions and flagged by a static validator; three worked examples validate and compile on every backend.\n",
+  "overall": "within_tol",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

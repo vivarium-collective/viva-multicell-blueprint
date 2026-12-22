@@ -1,0 +1,19 @@
+{
+  "insight": "On the calibrated vertex substrate with stochastic replicates, the spatial TOST still rejects (cross 0.417 vs same 0.775, diff +0.358), but not because of directed migration: neither substrate moves type A far up the gradient.\n",
+  "overall": "within_tol",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PASS"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

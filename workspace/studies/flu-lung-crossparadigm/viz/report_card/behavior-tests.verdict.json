@@ -1,0 +1,114 @@
+{
+  "count_split": {
+    "acceptance_criteria": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "committed_rerunnable": false,
+    "expected_fail": {
+      "behaved": 0,
+      "total": 0
+    },
+    "label": "5 unclassified",
+    "narrated": 0,
+    "regression_pins": {
+      "fail": 0,
+      "pass": 0,
+      "total": 0
+    },
+    "unclassified": 5
+  },
+  "n_fail": 0,
+  "n_pass": 0,
+  "n_total": 5,
+  "overall": "drift",
+  "schema": "behavior_test_card/v1",
+  "tests": [
+    {
+      "band": "expected 151",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The Sego blueprint (with named deviations) compiles and runs on BOTH backends for N coupled steps (N+1 frames) with the whole 48-cell cohort intact.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "both-backends-run-end-to-end",
+      "result": "PENDING",
+      "severity": null,
+      "units": "frames",
+      "verdict": null
+    },
+    {
+      "band": "expected -0.05",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Cross-backend per-cell fate agreement is NOT meaningfully worse than the same-backend (CPM-vs-CPM) seed baseline -- the backend-neutrality claim, judged against a null control rather than zero.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "fate-agreement-within-seed-baseline",
+      "result": "PENDING",
+      "severity": null,
+      "units": "fraction",
+      "verdict": null
+    },
+    {
+      "band": "expected within [0.6, 1.6]",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "Final-frame mean cell areas match across backends (ratio ~1), so the occupancy comparison is a fair morphology comparison, not an artifact of vertex Voronoi face size.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "spatial-not-representation-confounded",
+      "result": "PENDING",
+      "severity": null,
+      "units": "dimensionless",
+      "verdict": null
+    },
+    {
+      "band": "expected 0.8",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "The vertex I-count trajectory lies inside the CPM >=3-seed stochastic envelope for most steps (non-circular dynamics agreement).",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "vertex-within-cpm-envelope",
+      "result": "PENDING",
+      "severity": null,
+      "units": "fraction",
+      "verdict": null
+    },
+    {
+      "band": "expected 2500000",
+      "band_basis": "",
+      "cites": [],
+      "detail": "",
+      "en": "spatial_playback, dynamics_overlay (with the CPM-ensemble band) and divergence all render and serialize under the workbench inline cap.",
+      "expected_fail": false,
+      "gate_class": null,
+      "margin": null,
+      "measured_value": null,
+      "meter": null,
+      "name": "three-figures-render-under-cap",
+      "result": "PENDING",
+      "severity": null,
+      "units": "bytes",
+      "verdict": null
+    }
+  ]
+}

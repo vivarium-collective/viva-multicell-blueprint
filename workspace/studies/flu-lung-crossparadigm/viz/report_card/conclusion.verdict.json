@@ -1,0 +1,19 @@
+{
+  "insight": "On the revised vertex substrate with mechanics-stochastic replicates, cross-backend fate agreement (0.938), infected-patch occupancy IoU (0.135) and patch location (3.6 um) all lie within the same-backend baselines (0.926/0.944; 0.100/0.175; 3.3 um), so we fail to reject a substrate difference on any of them.\n",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

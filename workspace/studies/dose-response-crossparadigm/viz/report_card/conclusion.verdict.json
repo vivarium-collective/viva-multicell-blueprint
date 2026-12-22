@@ -1,0 +1,19 @@
+{
+  "insight": "Both substrates show a strictly higher final infection at the highest vs lowest dose, across seeds {0,1} (CPM 1->7 & 1->2, vertex 1->7 & 1->6), agreeing on the direction while intermediate monotonicity is seed-dependent.\n",
+  "overall": "drift",
+  "schema": "conclusion_card/v1",
+  "tracks": {
+    "biological_validation": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "explanatory_gain": {
+      "basis": "",
+      "result": "PARTIAL"
+    },
+    "regression_compatibility": {
+      "basis": "",
+      "result": "PENDING"
+    }
+  }
+}

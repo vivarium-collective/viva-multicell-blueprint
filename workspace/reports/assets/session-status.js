@@ -27,15 +27,9 @@
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
 
-  // The "ready" favicon is the Vivarium mark the server rendered into <head>
-  // (a data-URI <link rel="icon">). Capture it so the ready state restores the
-  // real logo; fall back to a simple lettermark if the page shipped none.
-  var _initialIcon = (function () {
-    var l = document.querySelector('link[rel="icon"]');
-    return (l && l.getAttribute("href")) || null;
-  })();
+  // Consistent rounded-square marks so the three states read as one family.
   var FAVICONS = {
-    ready: _initialIcon || svgDataUri(
+    ready: svgDataUri(
       '<rect width="32" height="32" rx="7" fill="#157a70"/>' +
       '<text x="16" y="23" font-family="system-ui,sans-serif" font-size="20"' +
       ' font-weight="700" fill="#fff" text-anchor="middle">V</text>'),
@@ -55,11 +49,7 @@
       link.rel = "icon";
       (document.head || document.documentElement).appendChild(link);
     }
-    // Match the MIME to the mark: the ready icon is a PNG (the Vivarium logo,
-    // a real static file); only the preparing/failed marks are inline SVGs.
-    // Forcing the wrong type makes the browser fail to decode and fall back to
-    // a blank/letter mark — the favicon-not-showing bug.
-    link.type = uri.lastIndexOf("data:image/svg", 0) === 0 ? "image/svg+xml" : "image/png";
+    link.type = "image/svg+xml";
     link.href = uri;
   }
 
