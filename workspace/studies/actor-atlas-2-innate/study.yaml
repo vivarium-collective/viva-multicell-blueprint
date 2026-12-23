@@ -396,7 +396,7 @@ findings:
   evidence:
     from_test: innate-alone-does-not-clear
     from_run: baseline
-    observed: 'over 300 MCS on a 90x90 lattice: infected I ends ~73 (NOT cleared), down only modestly from the overwhelmed epithelium-only baseline; healthy H collapses 161 -> 32. The 25 seeded active macrophages kill on contact (the contact-gated hazard scales with shared surface) but cannot outpace the spread.'
+    observed: 'over 300 MCS on a 90x90 lattice (single seed): infected I ends ~73 (NOT cleared) - about 52% fewer than the ~152 epithelium-only endpoint, but still far from cleared; healthy H collapses 161 -> 32. The 25 seeded active macrophages kill on contact (the contact-gated hazard scales with shared surface) but cannot outpace the spread.'
     expected: primary test innate-alone-does-not-clear (I >= 20) passes, and the epithelium-overrun regression pin (run-mean H <= 140, measured ~112) holds
   provenance:
     run_ids:

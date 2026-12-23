@@ -487,13 +487,21 @@ findings:
   mechanism_origin: engineered
   statement: 'Adding the adaptive CD8 actor on top of the innate response composes a second contact-killing
 
-    lineage into the compiled composite, and this tips the balance to clearance: where innate immunity
+    lineage into the compiled composite, and this strongly suppresses the infection where innate immunity
 
-    alone failed (study 2: I ~73, H collapses to 32), the two stacked hazards now clear the infection
+    alone failed (study 2: I ~73, H collapses to 32): the two stacked hazards drive the infected count to
 
-    (I falls to ~8) and the epithelium recovers (H ~137). The adaptive layer is the difference between
+    ~8 at the 300-MCS endpoint - not zero, about eight infected cells remain - and preserve far more healthy
 
-    a losing and a winning defense - the actor library composes additively, each layer doing visible work.
+    tissue (H ends ~137, near its ~161 start). Because adding active CD8 changes both the killing lineage
+
+    AND the total effector count together, this single run cannot attribute the gain specifically to the
+
+    adaptive lineage: a matched-total-abundance control, a CD8-only arm, and a killing-disabled control are
+
+    the next tests before claiming additivity, and this is an endpoint comparison, not a time-average or a
+
+    documented rebound from a minimum.
 
     '
   evidence:
@@ -511,11 +519,15 @@ conclusion_logic:
     verdict: supported
     summary: 'The fullest immune composition (epithelium + innate + adaptive) compiles and runs with the
 
-      infection cleared and the epithelium recovered - the second contact-killing lineage tips the
+      infection strongly suppressed (I ~8 at the endpoint) and far more healthy tissue preserved (H ~137)
 
-      balance that innate immunity alone could not, composing additively into the same actor ->
+      than under innate immunity alone - the second contact-killing lineage tips the balance that innate
 
-      composite -> run pipeline.
+      immunity alone could not, composing into the same actor -> composite -> run pipeline. Attributing the
+
+      gain to the adaptive lineage specifically (versus the added effector count) awaits the matched-abundance
+
+      and CD8-only controls.
 
       '
   if_primary_tests_fail:

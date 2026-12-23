@@ -110,7 +110,7 @@ glossary:
   - term: actor
     definition: 'A cell type (or field) as a parametric open bigraph, $a=(\tau,\mathrm{size},\mathrm{adh},C)$, carrying capabilities as holes and no dynamics of its own.'
   - term: capability
-    definition: 'A verb with parameters, $c=(\mathrm{verb},\mathrm{params})$, read as an open-bigraph fragment with holes -- it names objects (a field, a partner type, an ODE) it does not itself bind.'
+    definition: 'A verb with parameters, $c=(\mathrm{verb},\mathrm{params})$. A capability is a *declaration*, not itself a single port or a single hole: on lowering it expands into an open-bigraph fragment that may introduce a site (a hole for the process that implements the verb) and ports (the data links compilation wires), naming objects (a field, a partner type, an ODE) it does not itself bind.'
   - term: template
     definition: 'A composite with at least one unfilled required hole -- not ground, hence not yet executable. A library actor is a template the author instantiates.'
   - term: ground
@@ -126,7 +126,7 @@ glossary:
   - term: provenance class
     definition: 'The source $\pi(e)$ that fills an emitted element: `actor`, `composition`, `substrate`, `environment`, or `compile_default`. Provenance follows the filler, not the declarer.'
   - term: assumption surface
-    definition: 'Sigma, the set of emitted elements whose provenance is `environment` or `compile_default`: $\Sigma(G)=\{e:\pi(e)\in\{\textsf{environment},\textsf{compile\_default}\}\}$ -- what the model leans on but its actors do not author.'
+    definition: 'The set of emitted elements whose provenance is `environment` or `compile_default`: $\Sigma(G)=\{e:\pi(e)\in\{\textsf{environment},\textsf{compile\_default}\}\}$ -- what the model leans on but its actors do not author. Written $\Sigma(G)$ over a compiled model, it is *distinct from* the state schema $\Sigma:\mathcal{P}\rightharpoonup\mathcal{T}$ that types occupied paths; the two uses of the symbol are kept apart by their argument (a model $G$ versus a path), and the inherited set may also be written $E_{\text{used}}$ to avoid the overload.'
   - term: purity
     definition: 'The ideal $\Sigma(G)=\varnothing$: the model derives entirely from its actors and how they are composed. Held here as a limit to measure against, not a claim.'
   - term: substrate (backend)
@@ -309,6 +309,18 @@ scientific_argument:
     0.112; A 64 -> 16, B 0 -> 48); serialized to a blueprint it runs identically on the registered
     pipeline - cells and fields unify as actors with capabilities - run-earned.'
   counterargument: |
+    Three structural claims underlie the atlas, and a successful run establishes none of them on its
+    own: that each actor admits an open-bigraph representation; that the compiler actually uses that
+    representation (or an equivalent specified translation); and that the result is an executable
+    process bigraph. Here the first and third are shown by construction and by the before/after
+    bigraph-viz figures, and the second is asserted by the lowering code - but the correspondence
+    between the authored open-bigraph form and the executed process bigraph is demonstrated, not
+    independently verified against a dumped compiler artifact (a pinned trace from one actor source to
+    one runtime instance, with every binding resolved by store-path). The honest headline is that the
+    library compiles biological declarations into runnable models; verifying that authoring-to-execution
+    correspondence is the key next step. Some bigraph figures are explanatory reconstructions rather than
+    direct artifact dumps; marking each diagram as artifact-derived or reconstructed is part of that step.
+
     The acceptance thresholds are directional contrasts (infection present vs persisting vs cleared),
     not pre-registered quantitative bands with holdouts, and the runs are few-seed. Clearance is
     genuine density-dependent contact killing, but by effectors SEEDED active as a stated modeling

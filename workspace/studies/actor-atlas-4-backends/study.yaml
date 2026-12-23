@@ -608,7 +608,15 @@ findings:
 
       contact-gated hazard is weaker there. Each run renders its native spatial playback (voxel / disk /
 
-      polygon tissue); the vertex playback still carries the infection CPM has cleared.
+      polygon tissue); the vertex playback still carries the infection CPM has cleared. The two graded
+
+      acceptance tests (healthy H >= 80, infected I <= 15) are run-means on the CPM backend - they pin that
+
+      CPM clears, they do not themselves measure divergence; the divergence is this finding''s three-backend
+
+      gradient. The one failing test in the card summary is the vertex run''s infected-count check (I ~71 >
+
+      15), reported here rather than hidden.
 
       '
     expected: the CPM backend clears the infection with a recovering tissue; the finding reports the geometry gradient - center-based only partly controls it and vertex fails under the same blueprint
