@@ -289,6 +289,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    cpm-runs-live-tissue:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      detail: 156.8 >= 80.0
+    infection-handled-on-cpm:
+      result: PASS
+      measured_value: 3.06977
+      evaluated_by: code
+      detail: 3.07 <= 15.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798040056__2e39b4
   status: completed
   timestamp: 1798040109.696832
@@ -352,6 +363,12 @@ runs:
         source: override
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    infection-handled-on-cpm:
+      result: FAIL
+      measured_value: 32.5216
+      evaluated_by: code
+      detail: 32.52 <= 15.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798040136__fb8974
   status: completed
   timestamp: 1798040154.361676
@@ -432,6 +449,17 @@ runs:
         source: override
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    cpm-runs-live-tissue:
+      result: PASS
+      measured_value: 157.558
+      evaluated_by: code
+      detail: 157.6 >= 80.0
+    infection-handled-on-cpm:
+      result: PASS
+      measured_value: 3.59136
+      evaluated_by: code
+      detail: 3.591 <= 15.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042726__ea34f9
   status: completed
   timestamp: 1798042742.2169118
@@ -515,6 +543,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    cpm-runs-live-tissue:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      detail: 156.8 >= 80.0
+    infection-handled-on-cpm:
+      result: PASS
+      measured_value: 3.06977
+      evaluated_by: code
+      detail: 3.07 <= 15.0
 simulation_set:
 - name: actor-atlas-4-backends-baseline
   kind: single

@@ -247,6 +247,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    epithelium-overrun-without-adaptive:
+      result: PASS
+      measured_value: 111.694
+      evaluated_by: code
+      detail: 111.7 <= 140.0
+    innate-alone-does-not-clear:
+      result: PASS
+      measured_value: 37.804
+      evaluated_by: code
+      detail: 37.8 >= 20.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042490__bb0beb
   status: completed
   timestamp: 1798042503.1828449
@@ -330,6 +341,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    epithelium-overrun-without-adaptive:
+      result: PASS
+      measured_value: 111.694
+      evaluated_by: code
+      detail: 111.7 <= 140.0
+    innate-alone-does-not-clear:
+      result: PASS
+      measured_value: 37.804
+      evaluated_by: code
+      detail: 37.8 >= 20.0
 simulation_set:
 - name: actor-atlas-2-innate-baseline
   kind: single

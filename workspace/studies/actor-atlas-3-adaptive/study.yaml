@@ -255,6 +255,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    epithelium-survives:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      detail: 156.8 >= 80.0
+    infection-cleared-by-full-immunity:
+      result: PASS
+      measured_value: 3.06977
+      evaluated_by: code
+      detail: 3.07 <= 15.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042557__cef2dd
   status: completed
   timestamp: 1798042571.047742
@@ -338,6 +349,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    epithelium-survives:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      detail: 156.8 >= 80.0
+    infection-cleared-by-full-immunity:
+      result: PASS
+      measured_value: 3.06977
+      evaluated_by: code
+      detail: 3.07 <= 15.0
 - name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042605__afa0b9
   status: completed
   timestamp: 1798042618.693125
@@ -421,6 +443,17 @@ runs:
         source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
+  outcomes:
+    epithelium-survives:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      detail: 156.8 >= 80.0
+    infection-cleared-by-full-immunity:
+      result: PASS
+      measured_value: 3.06977
+      evaluated_by: code
+      detail: 3.07 <= 15.0
 simulation_set:
 - name: actor-atlas-3-adaptive-baseline
   kind: single
