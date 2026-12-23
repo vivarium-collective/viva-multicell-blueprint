@@ -25,9 +25,34 @@ claim: 'The simplest actor composition - epithelium alone over an infection seed
 
   composing in an immune actor.
 
-  '
+  
+
+  In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim.'
 confidence: Accepted
 kind: demonstration
+concept: |
+  Follow one signal - the virus - from declaration to run, and the place -> link -> install -> run
+  pipeline becomes concrete.
+
+  Declaration. The epithelium actor carries one capability, becomes H -> I at rate 0.2 * virus. The
+  virus term is an open port - a typed hole site[κ] the actor names but does not fill: epithelium
+  knows it reacts to virus, not where the virus comes from.
+
+  Composition. Placing epithelium over the infection seed builds the place graph - H nodes in a
+  sheet - with the virus hole still open.
+
+  Lowering. Compilation's find_candidates searches the composed cast and the Sego environment for an
+  admissible filler and binds the virus hole to the environment's virus PDE. Provenance follows the
+  filler, so this element is environment, not actor - the virus that drives the infection is
+  preserved biology the epithelium leans on, one of Σ's 14 elements here, not something the actor
+  authors.
+
+  Install. The bound link gets its executable process: the virus coupling folds into the single
+  fused field process, becomes into the single rules process.
+
+  Run. Infected cells secrete into the virus field, it diffuses, and wherever it crosses the becomes
+  threshold an H node is rewritten to I - the infection front that drives H from ~161 to ~8. One
+  hole, filled once, carries the whole base model.
 question: What does the simplest composition - epithelium alone, over an infection seed - compile to and
   run as?
 study_card:
@@ -39,20 +64,25 @@ study_card:
     the seed and the healthy epithelium collapses, with dead cells accumulating.
 visualizations:
 - name: Model - actors, JSON, bigraph before/after
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: composed actors and the bigraph before -> after compilation'
 - name: Spatial playback - CPM tissue over the run
-  address: html:playback.html
+  address: html:viz/playback.html
   view: mechanism
   config:
     title: 'CPM spatial playback: infection front sweeps the epithelium (voxel tissue, virus underlay)'
 - name: Cell-type trajectory
-  address: html:trajectory.html
+  address: html:viz/trajectory.html
   view: decision
   config:
     title: 'Trajectory: H collapses as I spreads (300 MCS)'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:viz/actor-atlas-1-epithelium-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: open before / closed after, the becomes rewrite, and the Sigma panel'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-1-epithelium
