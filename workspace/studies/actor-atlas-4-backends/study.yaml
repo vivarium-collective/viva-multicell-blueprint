@@ -185,8 +185,8 @@ runs:
     _status: store_unresolved
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-21T21:07:06.918997+00:00'
-      inputs_hash: e97bdb81440ceb9a
+      graded_at: '2026-12-23T16:19:06.139106+00:00'
+      inputs_hash: 66622d46b7a2eba0
       store: unresolved
   provenance:
     params:
@@ -215,24 +215,24 @@ runs:
       measured_value: 156.781
       evaluated_by: code
       operator: />=
-      detail: 156.8 >= 1.0
+      detail: 156.8 >= 80.0
       axis:
         id: cpm-runs-live-tissue
-        label: The full actor blueprint compiles to a Cellular Potts composite and runs with a living epithelium - healthy H cells persist through the run.
+        label: The full actor blueprint compiles to a Cellular Potts composite and runs with a recovering epithelium - healthy H rebounds to ~137 on CPM, the backend the contact-kill constants were calibrated on.
         verdict: within_tol
         value: 156.781
-        meter: 1.0
+        meter: 0.97988125
         detail:
         expected:
           kind: value
-          value: 1.0
+          value: 80.0
           low:
           high:
           op: '>='
           tol: 0.05
           statement:
           units:
-        margin: 155.781
+        margin: 76.781
         severity: hard
         units:
         knob:
@@ -251,8 +251,8 @@ runs:
       reconcile: no_authored
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-23T15:33:59.934684+00:00'
-      inputs_hash: 16c18201f5088037
+      graded_at: '2026-12-23T16:19:06.149546+00:00'
+      inputs_hash: ba1fd4c4f743cb02
       store: resolved
   provenance:
     params:
@@ -300,8 +300,8 @@ runs:
       reconcile: no_authored
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-23T15:35:13.465345+00:00'
-      inputs_hash: 82cd6e9d9e6bb49b
+      graded_at: '2026-12-23T16:19:06.155556+00:00'
+      inputs_hash: 2e7bc7a5a003ca8b
       store: resolved
   provenance:
     params:
@@ -327,24 +327,24 @@ runs:
       measured_value: 157.558
       evaluated_by: code
       operator: />=
-      detail: 157.6 >= 1.0
+      detail: 157.6 >= 80.0
       axis:
         id: cpm-runs-live-tissue
-        label: The full actor blueprint compiles to a Cellular Potts composite and runs with a living epithelium - healthy H cells persist through the run.
+        label: The full actor blueprint compiles to a Cellular Potts composite and runs with a recovering epithelium - healthy H rebounds to ~137 on CPM, the backend the contact-kill constants were calibrated on.
         verdict: within_tol
         value: 157.558
-        meter: 1.0
+        meter: 0.9847374999999999
         detail:
         expected:
           kind: value
-          value: 1.0
+          value: 80.0
           low:
           high:
           op: '>='
           tol: 0.05
           statement:
           units:
-        margin: 156.558
+        margin: 77.55799999999999
         severity: hard
         units:
         knob:
@@ -363,8 +363,8 @@ runs:
       reconcile: no_authored
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-23T15:35:58.160648+00:00'
-      inputs_hash: 5e1a2fec31aaff37
+      graded_at: '2026-12-23T16:19:06.161639+00:00'
+      inputs_hash: b52f145c4a03b9f8
       store: resolved
   provenance:
     params:
@@ -374,6 +374,72 @@ runs:
       blueprint:
         value: workspace/blueprints/atlas_3_adaptive.yaml
         source: override
+    params_captured_at: '2026-12-23'
+    params_source: dashboard-runner
+- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042726__ea34f9
+  status: completed
+  timestamp: 1798042742.2169118
+  emitter:
+    kind: unknown
+  env_id: 8ada99f1ba671aea
+  variant: actor-atlas-4-backends
+  params: '{"backend": "cpm", "blueprint": "workspace/blueprints/atlas_3_adaptive.yaml"}'
+  computed_outcomes:
+    cpm-runs-live-tissue:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      operator: />=
+      detail: 156.8 >= 80.0
+      axis:
+        id: cpm-runs-live-tissue
+        label: The full actor blueprint compiles to a Cellular Potts composite and runs with a recovering epithelium - healthy H rebounds to ~137 on CPM, the backend the contact-kill constants were calibrated on.
+        verdict: within_tol
+        value: 156.781
+        meter: 0.97988125
+        detail:
+        expected:
+          kind: value
+          value: 80.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 76.781
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    infection-handled-on-cpm:
+      evaluated_by: unsettled
+      result:
+      reason: 'not converged: the last 60 of 301 steps moved 0.44 of the series range (threshold 0.15); grade deferred to a longer run'
+      convergence:
+        tail_change: 4.0
+        value_range: 9.0
+        ratio: 0.4444444444444444
+        n: 301
+        tail_n: 60
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-23T16:19:06.166425+00:00'
+      inputs_hash: 0a87bb4607705dd4
+      store: resolved
+  provenance:
+    params:
+      backend:
+        value: cpm
+        source: override
+      blueprint:
+        value: workspace/blueprints/atlas_3_adaptive.yaml
+        source: override
+      n_steps:
+        value: 300
+        source: resolved
     params_captured_at: '2026-12-23'
     params_source: dashboard-runner
 simulation_set:

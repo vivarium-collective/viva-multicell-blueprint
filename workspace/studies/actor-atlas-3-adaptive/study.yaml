@@ -151,8 +151,8 @@ runs:
     _status: store_unresolved
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-21T20:49:03.068067+00:00'
-      inputs_hash: 7fcd61ed3db044b2
+      graded_at: '2026-12-23T16:16:14.703992+00:00'
+      inputs_hash: 444fbc75f4cff471
       store: unresolved
   provenance:
     params:
@@ -181,24 +181,24 @@ runs:
       measured_value: 156.781
       evaluated_by: code
       operator: />=
-      detail: 156.8 >= 1.0
+      detail: 156.8 >= 80.0
       axis:
         id: epithelium-survives
-        label: Healthy epithelial (H) cells persist through the run - adding the adaptive CD8 actor on top of innate immunity does not harm the resident epithelium.
+        label: With the adaptive layer added the epithelium recovers - healthy H ends around 137, far above study 2's innate-only collapse to ~32. The second killer lineage saves the tissue the innate response alone could not.
         verdict: within_tol
         value: 156.781
-        meter: 1.0
+        meter: 0.97988125
         detail:
         expected:
           kind: value
-          value: 1.0
+          value: 80.0
           low:
           high:
           op: '>='
           tol: 0.05
           statement:
           units:
-        margin: 155.781
+        margin: 76.781
         severity: hard
         units:
         knob:
@@ -217,8 +217,140 @@ runs:
       reconcile: no_authored
     _grader:
       version: 3-freshness
-      graded_at: '2026-12-23T15:09:18.945420+00:00'
-      inputs_hash: 5b517214fb59d714
+      graded_at: '2026-12-23T16:16:14.714043+00:00'
+      inputs_hash: 16b6f730bd2e2ec9
+      store: resolved
+  provenance:
+    params:
+      backend:
+        value: cpm
+        source: override
+      blueprint:
+        value: workspace/blueprints/atlas_3_adaptive.yaml
+        source: override
+      n_steps:
+        value: 300
+        source: resolved
+    params_captured_at: '2026-12-23'
+    params_source: dashboard-runner
+- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042557__cef2dd
+  status: completed
+  timestamp: 1798042571.047742
+  emitter:
+    kind: unknown
+  env_id: 8ada99f1ba671aea
+  variant: actor-atlas-3-adaptive
+  params: '{"backend": "cpm", "blueprint": "workspace/blueprints/atlas_3_adaptive.yaml"}'
+  computed_outcomes:
+    epithelium-survives:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      operator: />=
+      detail: 156.8 >= 80.0
+      axis:
+        id: epithelium-survives
+        label: With the adaptive layer added the epithelium recovers - healthy H ends around 137, far above study 2's innate-only collapse to ~32. The second killer lineage saves the tissue the innate response alone could not.
+        verdict: within_tol
+        value: 156.781
+        meter: 0.97988125
+        detail:
+        expected:
+          kind: value
+          value: 80.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 76.781
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    infection-cleared-by-full-immunity:
+      evaluated_by: unsettled
+      result:
+      reason: 'not converged: the last 60 of 301 steps moved 0.44 of the series range (threshold 0.15); grade deferred to a longer run'
+      convergence:
+        tail_change: 4.0
+        value_range: 9.0
+        ratio: 0.4444444444444444
+        n: 301
+        tail_n: 60
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-23T16:16:14.718978+00:00'
+      inputs_hash: fd278e200b2ba0e5
+      store: resolved
+  provenance:
+    params:
+      backend:
+        value: cpm
+        source: override
+      blueprint:
+        value: workspace/blueprints/atlas_3_adaptive.yaml
+        source: override
+      n_steps:
+        value: 300
+        source: resolved
+    params_captured_at: '2026-12-23'
+    params_source: dashboard-runner
+- name: viva_multicell_blueprint.composites.sego.sego_crossparadigm__1798042605__afa0b9
+  status: completed
+  timestamp: 1798042618.693125
+  emitter:
+    kind: unknown
+  env_id: 8ada99f1ba671aea
+  variant: actor-atlas-3-adaptive
+  params: '{"backend": "cpm", "blueprint": "workspace/blueprints/atlas_3_adaptive.yaml"}'
+  computed_outcomes:
+    epithelium-survives:
+      result: PASS
+      measured_value: 156.781
+      evaluated_by: code
+      operator: />=
+      detail: 156.8 >= 80.0
+      axis:
+        id: epithelium-survives
+        label: With the adaptive layer added the epithelium recovers - healthy H ends around 137, far above study 2's innate-only collapse to ~32. The second killer lineage saves the tissue the innate response alone could not.
+        verdict: within_tol
+        value: 156.781
+        meter: 0.97988125
+        detail:
+        expected:
+          kind: value
+          value: 80.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 76.781
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    infection-cleared-by-full-immunity:
+      evaluated_by: unsettled
+      result:
+      reason: 'not converged: the last 60 of 301 steps moved 0.44 of the series range (threshold 0.15); grade deferred to a longer run'
+      convergence:
+        tail_change: 4.0
+        value_range: 9.0
+        ratio: 0.4444444444444444
+        n: 301
+        tail_n: 60
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2026-12-23T16:17:02.657100+00:00'
+      inputs_hash: a02ad89d58771697
       store: resolved
   provenance:
     params:
