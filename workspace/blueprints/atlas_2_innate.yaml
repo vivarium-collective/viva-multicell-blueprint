@@ -58,6 +58,20 @@ initial_state:
     - 1
     spacing: 7
     size: 25
+  # Active macrophage effectors seeded as an initial condition. At this 90x90
+  # patch the Price-2015 ODE recruitment is sub-threshold (per-MCS inflow ~0),
+  # so effectors are placed active and interspersed in the tissue interior
+  # rather than recruited. The density-dependent contact-kill rule below then
+  # acts on this seeded population (M_latent above is the un-recruited reserve).
+  - type: M
+    origin:
+    - 11
+    - 11
+    shape:
+    - 5
+    - 5
+    spacing: 16.5
+    size: 25
 fields:
 - name: virus
   D: 0.17882616694562153
@@ -128,7 +142,10 @@ rules:
   killer: M
   target: I
   to: D
-  rate_expr: '0.3'
+  # Density-dependent contact killing (ported from the Sego NK/CD8 form): the
+  # kill hazard scales with the macrophage surface an infected cell is touching,
+  # so clearance now depends on the seeded M population, not a flat per-cell rate.
+  rate_expr: "g_ik * tot_ec * neighbors.shared_surface['M'] * scalar['resist'] / size"
 mechanics_mapping:
   const:
     g_hv: 0.006133879567670876
@@ -136,7 +153,11 @@ mechanics_mapping:
     mu_i: 0.002812795041656167
     b_h: 0.01477732983566816
     theta: 0.0528712421467436
-    g_ik: 2.1401636386747083e-08
+    # g_ik raised x30 from the Sego base (2.14e-08) by the calibration sweep so
+    # the seeded macrophage population drives a visible but incomplete clearance
+    # (innate alone does not clear at this patch scale). Deliberate modeling
+    # choice, not a cited value.
+    g_ik: 6.420490916024125e-07
     g_ie: 6.840166937615132e-07
     tot_ec: 250000
 immune:
