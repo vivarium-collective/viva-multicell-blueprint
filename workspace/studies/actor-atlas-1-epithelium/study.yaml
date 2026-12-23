@@ -41,22 +41,22 @@ study_card:
     the seed and the healthy epithelium collapses, with dead cells accumulating.
 visualizations:
 - name: Model - actors, JSON, bigraph before/after
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: composed actors and the bigraph before -> after compilation'
 - name: Spatial playback - CPM tissue over the run
-  address: html:playback.html
+  address: html:viz/playback.html
   view: mechanism
   config:
     title: 'CPM spatial playback: infection front sweeps the epithelium (voxel tissue, virus underlay)'
 - name: Cell-type trajectory
-  address: html:trajectory.html
+  address: html:viz/trajectory.html
   view: decision
   config:
     title: 'Trajectory: H collapses as I spreads (300 MCS)'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
-  address: html:actor-atlas-1-epithelium-formalism.html
+  address: html:viz/actor-atlas-1-epithelium-formalism.html
   view: mechanism
   config:
     title: 'Formalism: open before / closed after, the becomes rewrite, and the Sigma panel'

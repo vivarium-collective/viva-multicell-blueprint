@@ -36,22 +36,22 @@ study_card:
   expected_result: Infected cells are cleared (I->D) by the innate response.
 visualizations:
 - name: Model - composed actors
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: epithelium + innate phagocyte actor set (5 cell types, 4 fields)'
 - name: Spatial playback - CPM tissue over the run
-  address: html:playback.html
+  address: html:viz/playback.html
   view: mechanism
   config:
     title: 'CPM spatial playback: phagocytes suppress the infection (voxel tissue, virus underlay)'
 - name: Cell-type trajectory
-  address: html:trajectory.html
+  address: html:viz/trajectory.html
   view: decision
   config:
     title: 'Trajectory: infection stays contained, H recovers (300 MCS)'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
-  address: html:actor-atlas-2-innate-formalism.html
+  address: html:viz/actor-atlas-2-innate-formalism.html
   view: mechanism
   config:
     title: 'Formalism: before/after, the kill rewrites, and the growing Sigma panel'

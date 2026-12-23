@@ -36,12 +36,12 @@ study_card:
     serialized to a blueprint runs identically on the registered pipeline.
 visualizations:
 - name: Model - authored actors (open) and the linked composite
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: a field authored as a first-class actor, open then linked and installed'
 - name: The authored field goes live and drives A to B
-  address: html:trajectory.html
+  address: html:viz/trajectory.html
   view: decision
   config:
     title: 'Trajectory: signal accumulates (authored field) and converts A -> B over 150 MCS'

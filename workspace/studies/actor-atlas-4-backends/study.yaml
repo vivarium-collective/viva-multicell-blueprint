@@ -56,28 +56,28 @@ study_card:
     is the one translation-supplied modeling choice.
 visualizations:
 - name: Model - composed actors (one backend-neutral blueprint)
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: the full innate+adaptive actor set compiled to all three backends (7 cell types, 4
       fields)'
 - name: CPM (Cellular Potts) - spatial playback
-  address: html:cpm.html
+  address: html:viz/cpm.html
   view: mechanism
   config:
     title: 'CPM: voxel tissue over the run (same actor blueprint)'
 - name: Vertex (tyssue) - spatial playback
-  address: html:vertex.html
+  address: html:viz/vertex.html
   view: mechanism
   config:
     title: 'Vertex: polygon tissue over the run (same actor blueprint)'
 - name: Center-based (munk) - spatial playback
-  address: html:munk.html
+  address: html:viz/munk.html
   view: mechanism
   config:
     title: 'Center-based: disk tissue over the run (same actor blueprint)'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
-  address: html:actor-atlas-4-backends-formalism.html
+  address: html:viz/actor-atlas-4-backends-formalism.html
   view: mechanism
   config:
     title: 'Formalism: before/after, the verbs, Sigma, and the substrate hole plugged three ways'

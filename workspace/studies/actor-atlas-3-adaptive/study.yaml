@@ -37,22 +37,22 @@ study_card:
   expected_result: Infected cells cleared; the fullest immune composition.
 visualizations:
 - name: Model - composed actors
-  address: html:model.html
+  address: html:viz/model.html
   view: world
   config:
     title: 'Model: epithelium + innate + adaptive CD8 actor set (7 cell types, 4 fields)'
 - name: Spatial playback - CPM tissue over the run
-  address: html:playback.html
+  address: html:viz/playback.html
   view: mechanism
   config:
     title: 'CPM spatial playback: innate+adaptive immunity clears the infection (voxel tissue, virus underlay)'
 - name: Cell-type trajectory
-  address: html:trajectory.html
+  address: html:viz/trajectory.html
   view: decision
   config:
     title: 'Trajectory: infection cleared to zero, epithelium fully preserved (300 MCS)'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
-  address: html:actor-atlas-3-adaptive-formalism.html
+  address: html:viz/actor-atlas-3-adaptive-formalism.html
   view: mechanism
   config:
     title: 'Formalism: before/after, the three capability verbs, and the Sigma panel'

@@ -36,11 +36,11 @@ study_card:
   expected_result: A readable catalogue of the library every downstream study places together and links.
 visualizations:
 - name: The actor library
-  address: html:library.html
+  address: html:viz/library.html
   config:
     title: 'The actor library: actors (cells and fields) and how they compose'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
-  address: html:actor-atlas-0-library-formalism.html
+  address: html:viz/actor-atlas-0-library-formalism.html
   view: mechanism
   config:
     title: 'Formalism: the library actors as open bigraphs with typed holes'
