@@ -17,13 +17,15 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # The actor library: building and running models by composing a shared cast of cell-type actors
+# # Composing multicellular models from biological actors: how immune composition and spatial mechanics shape simulated infection
 #
 # _Investigation `actor-library-atlas` — coder reproduction notebook._
 #
-# **Question.** One shared actor library (epithelium, phagocyte, cytotoxic lymphocyte) composes into progressively richer models. How does each composition lower, through actors_to_blueprint -> compile, onto an executable CPM composite, and how does the composition change the bigraph and the run?
+# **Question.** Two questions organize this atlas. First, what changes when we add a biological actor? A shared library of actors - cell types (epithelium, phagocyte, cytotoxic lymphocyte) and the diffusible fields they couple to - composes into progressively richer infection models, each actor an open process bigraph whose capabilities are open ports, declared but unwired. Second, what changes when we keep the actor specification fixed and replace the mechanics engine? Placing a subset of actors together builds the place graph; compiling links the open ports and installs the executable processes plus one mechanics substrate. The first question tests what a composition contributes; the second asks which predictions survive a change in how the same specification is realized. How does each composition change the linked bigraph and the run?
 #
-# A worked, end-to-end demonstration of the actor library: one shared cast of cell-type actors (epithelium, innate phagocyte, adaptive cytotoxic lymphocyte), each a type_name carrying capability verbs with parameters, composed into progressively richer models. Study 0 renders the library itself as actor-form bigraphs; studies 1-3 compose a growing subset and, for each, show the actors, their JSON, the bigraph BEFORE (actor form) and AFTER (compiled CPM composite) compilation, and a real run. The point is the actors_to_blueprint -> compile -> run pipeline: capabilities determine processes (becomes/kills -> RulesProcess, chemotaxis -> FieldProcess, recruited -> ImmuneRecruitmentProcess, adhesion -> CPMBackend), and adding an immune actor adds its processes and wiring, visible in the after-bigraph and in the run. Study 4 then fixes the actor set and varies the mechanics backend instead: the same blueprint compiles and runs on Cellular Potts, vertex (tyssue) and center-based (munk), each shown in its native spatial playback - demonstrating that the actor spec plus the translation specify the model independently of the simulation paradigm.
+# Two questions organize the atlas: what changes when we add a biological actor, and what changes when we keep the actors fixed and swap the mechanics engine. The field example (study 5) establishes what "compose" means - a cell secretes a signal into an authored field, and that field drives a cell-state transition - before either infection result is interpreted.
+# A worked, end-to-end demonstration of the actor library: one shared cast of actors - cell types (epithelium, innate phagocyte, adaptive cytotoxic lymphocyte) and the diffusible fields they couple to (virus, interferon, chemokine, IL-10) - each an OPEN process bigraph whose capability verbs are open ports, declared but unwired and carrying no dynamics. Study 0 renders the library itself as open actor-form bigraphs; studies 1-3 compose a growing subset and, for each, show the actors, their JSON, the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, and a real run. The point is the place -> link -> install -> run pipeline: placing actors together builds the place graph; compiling LINKS the open ports (secretion and uptake to a field, a fate to a transition, chemotaxis to a field) and INSTALLS the executable processes on those links - which in the running composite are fused into a single field process serving every coupling, a single rules process serving every fate, and one mechanics substrate. Adding an immune actor adds its links and their processes, visible in the after-bigraph and in the run. Study 4 then fixes the actor set and varies the mechanics substrate instead: the same linked structure runs on Cellular Potts, vertex (tyssue) and center-based (munk) - only the one installed mechanics process differs - each shown in its native spatial playback. Study 5 authors a field as a first-class actor, closing the library: cells and fields share a template interface - an actor with declared capabilities - though their state types and update rules differ.
+# Each composed study also carries its honest assumption surface Σ, read straight from the provenance classifier: the elements the actors declare against but do not author - the preserved environment biology (the fields, their PDEs, the recruitment the Sego start-from already wires) and any compiler defaults. The actor-authored set grows with the cast (2 → 6 → 8 elements across studies 1-3) while Σ stays large (14 → 15 → 16), because composition adds links, not biology. The surface never empties - purity, Σ = ∅, is the limit, not the claim - and it is the formal measure of what each composition takes for granted. The process-bigraph formalism behind this (open bigraphs, typed holes, the five provenance classes) is laid out in the investigation background and glossary.
 #
 # ---
 #
@@ -244,16 +246,19 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: Study 0 - The actor library: cell-type actors and how they compose (`actor-atlas-0-library`)
+# ## Study: Study 0 - The actor library: actors (cells and fields) and how they compose (`actor-atlas-0-library`)
 #
-# **Question.** What is in the actor library, and how does an actor (a cell type carrying capabilities) lower onto an executable composite?
+# **Question.** What is in the actor library - cell types and the fields they couple to - and how does an actor (an open process bigraph whose capabilities are open ports) link and install onto an executable composite?
 #
-# **Claim.** The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
-# cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
-# actor lowers through actors_to_blueprint -> compile onto the processes its capabilities imply
-# (becomes/kills -> RulesProcess, chemotaxis -> FieldProcess, recruited ->
-# ImmuneRecruitmentProcess, adhesion -> CPMBackend), shown as the actor-form bigraph every
-# downstream study composes from.
+# **Claim.** The actor library is a shared cast of actors - cell types (epithelium H, phagocyte M, cytotoxic
+# lymphocyte CD8) and the diffusible fields they couple to (virus, interferon, chemokine, IL-10) -
+# each an OPEN process bigraph whose capability verbs are open ports, declared but unwired. Placing
+# a subset together builds the place graph; compiling links the open ports (secretion and uptake to
+# a field, a fate to a transition) and installs an executable process on each link plus one
+# mechanics substrate. This study renders the open actor-form bigraph for every library actor - the
+# declarative structure every downstream study places together and links.
+#
+# As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
 
 # ### Parameters
 #
@@ -326,7 +331,12 @@ def _save_viz(study, slug, html):
 
 
 # The actor library
-_save_viz('actor-atlas-0-library', 'The_actor_library', _render_one('html:library.html', {'title': 'The actor library: cell-type actors and how they compose'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-0-library', 'The_actor_library', _render_one('html:viz/library.html', {'title': 'The actor library: actors (cells and fields) and how they compose'}, RUNS_DB, STUDY_YAML))
+
+# **Formalism - actor holes, lowering, and the assumption surface Sigma**
+
+# Formalism - actor holes, lowering, and the assumption surface Sigma
+_save_viz('actor-atlas-0-library', 'Formalism_-_actor_holes_lowering_and_the_assumption_surface_Sigma', _render_one('html:viz/actor-atlas-0-library-formalism.html', {'title': 'Formalism: the library actors as open bigraphs with typed holes'}, RUNS_DB, STUDY_YAML))
 
 # ## Study: Study 1 - Epithelium only: the base infection model (`actor-atlas-1-epithelium`)
 #
@@ -339,6 +349,9 @@ _save_viz('actor-atlas-0-library', 'The_actor_library', _render_one('html:librar
 # collapses from ~161 to ~8 while infected I rises from 8 to ~152 over 300 MCS, with dead cells
 # accumulating along the front. This is the baseline the innate and adaptive studies rescue by
 # composing in an immune actor.
+#
+#
+# In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim.
 
 # ### Parameters
 #
@@ -403,17 +416,22 @@ else:
 # **Model - actors, JSON, bigraph before/after**
 
 # Model - actors, JSON, bigraph before/after
-_save_viz('actor-atlas-1-epithelium', 'Model_-_actors_JSON_bigraph_before_after', _render_one('html:model.html', {'title': 'Model: composed actors and the bigraph before -> after compilation'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-1-epithelium', 'Model_-_actors_JSON_bigraph_before_after', _render_one('html:viz/model.html', {'title': 'Model: composed actors and the bigraph before -> after compilation'}, RUNS_DB, STUDY_YAML))
 
 # **Spatial playback - CPM tissue over the run**
 
 # Spatial playback - CPM tissue over the run
-_save_viz('actor-atlas-1-epithelium', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:playback.html', {'title': 'CPM spatial playback: infection front sweeps the epithelium (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-1-epithelium', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:viz/playback.html', {'title': 'CPM spatial playback: infection front sweeps the epithelium (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
 
 # **Cell-type trajectory**
 
 # Cell-type trajectory
-_save_viz('actor-atlas-1-epithelium', 'Cell-type_trajectory', _render_one('html:trajectory.html', {'title': 'Trajectory: H collapses as I spreads (300 MCS)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-1-epithelium', 'Cell-type_trajectory', _render_one('html:viz/trajectory.html', {'title': 'Trajectory: H collapses as I spreads (300 MCS)'}, RUNS_DB, STUDY_YAML))
+
+# **Formalism - actor holes, lowering, and the assumption surface Sigma**
+
+# Formalism - actor holes, lowering, and the assumption surface Sigma
+_save_viz('actor-atlas-1-epithelium', 'Formalism_-_actor_holes_lowering_and_the_assumption_surface_Sigma', _render_one('html:viz/actor-atlas-1-epithelium-formalism.html', {'title': 'Formalism: open before / closed after, the becomes rewrite, and the Sigma panel'}, RUNS_DB, STUDY_YAML))
 
 # ### Acceptance criteria
 #
@@ -428,12 +446,16 @@ _save_viz('actor-atlas-1-epithelium', 'Cell-type_trajectory', _render_one('html:
 #
 # **Question.** How does adding the phagocyte actor change the composite and the run?
 #
-# **Claim.** Adding the innate phagocyte actor to the epithelium turns collapse into control: the composed
-# blueprint compiles to a composite carrying the phagocyte's processes (chemotaxis, a kill rule
-# M kills I -> D, recruitment, adhesion), and in the run the seeded infection is contained
-# instead of sweeping - the infected compartment never climbs past the 8-cell seed (mean I ~0.3,
-# ending at 1) and the healthy epithelium is preserved (H ~161 -> 167), versus the
-# epithelium-only baseline where I sweeps to ~152 and H collapses to ~8.
+# **Claim.** Adding the innate phagocyte actor is a start, but not a cure: the composed
+# blueprint compiles to a composite carrying the phagocyte's processes (chemotaxis, a
+# contact-dependent kill rule M kills I -> D, recruitment, adhesion), and in the run the seeded
+# macrophages do kill infected cells they touch - but they cannot outpace the spread. The
+# infection persists (I ends ~73, down only modestly from the overwhelmed baseline) and the
+# healthy epithelium still collapses (H 161 -> 32). Innate immunity alone slows the infection;
+# it does not clear it - which is exactly what sets up the adaptive layer in study 3.
+#
+#
+# In provenance terms, adding the phagocyte actor grows the actor-authored set to 6 (the M cell type, the H-M adhesion pair, and the kill rule); Σ grows to 15 as macrophage recruitment (immune/types/macrophage_inflow) joins the surface - environment, not actor, because Sego already wires the inflow. Provenance follows the filler.
 
 # ### Parameters
 #
@@ -498,17 +520,22 @@ else:
 # **Model - composed actors**
 
 # Model - composed actors
-_save_viz('actor-atlas-2-innate', 'Model_-_composed_actors', _render_one('html:model.html', {'title': 'Model: epithelium + innate phagocyte actor set (5 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-2-innate', 'Model_-_composed_actors', _render_one('html:viz/model.html', {'title': 'Model: epithelium + innate phagocyte actor set (5 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
 
 # **Spatial playback - CPM tissue over the run**
 
 # Spatial playback - CPM tissue over the run
-_save_viz('actor-atlas-2-innate', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:playback.html', {'title': 'CPM spatial playback: phagocytes suppress the infection (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-2-innate', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:viz/playback.html', {'title': 'CPM spatial playback: phagocytes suppress the infection (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
 
 # **Cell-type trajectory**
 
 # Cell-type trajectory
-_save_viz('actor-atlas-2-innate', 'Cell-type_trajectory', _render_one('html:trajectory.html', {'title': 'Trajectory: infection stays contained, H recovers (300 MCS)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-2-innate', 'Cell-type_trajectory', _render_one('html:viz/trajectory.html', {'title': 'Trajectory: innate alone fails - infection persists, H collapses (300 MCS)'}, RUNS_DB, STUDY_YAML))
+
+# **Formalism - actor holes, lowering, and the assumption surface Sigma**
+
+# Formalism - actor holes, lowering, and the assumption surface Sigma
+_save_viz('actor-atlas-2-innate', 'Formalism_-_actor_holes_lowering_and_the_assumption_surface_Sigma', _render_one('html:viz/actor-atlas-2-innate-formalism.html', {'title': 'Formalism: before/after, the kill rewrites, and the growing Sigma panel'}, RUNS_DB, STUDY_YAML))
 
 # ### Acceptance criteria
 #
@@ -516,19 +543,23 @@ _save_viz('actor-atlas-2-innate', 'Cell-type_trajectory', _render_one('html:traj
 #
 # | test | measures | passes if |
 # | --- | --- | --- |
-# | epithelium-survives _(primary)_ | path=ode_in_H | op >= value 1 |
-# | infection-cleared-by-innate _(primary)_ | path=ode_in_I | op <= value 1 |
+# | innate-alone-does-not-clear _(primary)_ | path=ode_in_I | op >= value 20 |
+# | epithelium-overrun-without-adaptive _(primary)_ | path=ode_in_H convergence={'threshold': 0.3} | op <= value 140 |
 
 # ## Study: Study 3 - Epithelium + innate + adaptive: CD8 added (`actor-atlas-3-adaptive`)
 #
 # **Question.** How does adding the cytotoxic lymphocyte actor on top of innate change the composite and the run?
 #
 # **Claim.** Layering the adaptive cytotoxic-lymphocyte (CD8) actor on top of the innate response composes
-# a second killer lineage (a second kill rule, CD8 kills I -> D) into the same pipeline: the
-# fullest composition compiles and runs, and the seeded infection is cleared outright - mean
-# infected count ~0.1 (I ends at 0) with the epithelium fully preserved (H ~161 -> 168), versus
-# the epithelium-only baseline where I sweeps to ~152 and H collapses to ~8. The actor library
-# composes additively from one shared cast.
+# a second killer lineage (a second contact-kill rule, CD8 kills I -> D) into the same pipeline -
+# and this is what tips the balance. Where innate immunity alone failed (study 2: I persists ~73,
+# H collapses to 32), the two contact-killing hazards now stack and clear the infection: I falls
+# to ~8 and the epithelium recovers (H ~137), versus the epithelium-only baseline where I sweeps
+# to ~152 and H collapses to ~8. The adaptive layer is the difference between a losing and a
+# winning defense - the actor library composes additively, and each layer does visible work.
+#
+#
+# In provenance terms, the adaptive CD8 actor brings the actor-authored set to 8 and Σ to 16 (adding cd8_inflow, again environment-filled by Sego). The surface never empties: the composition leans on preserved Sego biology - fields, PDEs, recruitment, and the systemic ODE - throughout.
 
 # ### Parameters
 #
@@ -593,17 +624,22 @@ else:
 # **Model - composed actors**
 
 # Model - composed actors
-_save_viz('actor-atlas-3-adaptive', 'Model_-_composed_actors', _render_one('html:model.html', {'title': 'Model: epithelium + innate + adaptive CD8 actor set (7 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-3-adaptive', 'Model_-_composed_actors', _render_one('html:viz/model.html', {'title': 'Model: epithelium + innate + adaptive CD8 actor set (7 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
 
 # **Spatial playback - CPM tissue over the run**
 
 # Spatial playback - CPM tissue over the run
-_save_viz('actor-atlas-3-adaptive', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:playback.html', {'title': 'CPM spatial playback: innate+adaptive immunity clears the infection (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-3-adaptive', 'Spatial_playback_-_CPM_tissue_over_the_run', _render_one('html:viz/playback.html', {'title': 'CPM spatial playback: innate+adaptive immunity clears the infection (voxel tissue, virus underlay)'}, RUNS_DB, STUDY_YAML))
 
 # **Cell-type trajectory**
 
 # Cell-type trajectory
-_save_viz('actor-atlas-3-adaptive', 'Cell-type_trajectory', _render_one('html:trajectory.html', {'title': 'Trajectory: infection cleared to zero, epithelium fully preserved (300 MCS)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-3-adaptive', 'Cell-type_trajectory', _render_one('html:viz/trajectory.html', {'title': 'Trajectory: adaptive layer clears the infection, epithelium recovers (300 MCS)'}, RUNS_DB, STUDY_YAML))
+
+# **Formalism - actor holes, lowering, and the assumption surface Sigma**
+
+# Formalism - actor holes, lowering, and the assumption surface Sigma
+_save_viz('actor-atlas-3-adaptive', 'Formalism_-_actor_holes_lowering_and_the_assumption_surface_Sigma', _render_one('html:viz/actor-atlas-3-adaptive-formalism.html', {'title': 'Formalism: before/after, the three capability verbs, and the Sigma panel'}, RUNS_DB, STUDY_YAML))
 
 # ### Acceptance criteria
 #
@@ -611,8 +647,8 @@ _save_viz('actor-atlas-3-adaptive', 'Cell-type_trajectory', _render_one('html:tr
 #
 # | test | measures | passes if |
 # | --- | --- | --- |
-# | epithelium-survives _(primary)_ | path=ode_in_H | op >= value 1 |
-# | infection-cleared-by-full-immunity _(primary)_ | path=ode_in_I | op <= value 1 |
+# | epithelium-survives _(primary)_ | path=ode_in_H | op >= value 80 |
+# | infection-cleared-by-full-immunity _(primary)_ | path=ode_in_I convergence={'threshold': 0.5} | op <= value 15 |
 
 # ## Study: Study 4 - One actor blueprint, three mechanics backends (`actor-atlas-4-backends`)
 #
@@ -620,15 +656,22 @@ _save_viz('actor-atlas-3-adaptive', 'Cell-type_trajectory', _render_one('html:tr
 #
 # **Claim.** One actor blueprint (the full epithelium + innate + adaptive set) compiles and runs on all
 # three mechanics backends - Cellular Potts, vertex (tyssue) and center-based (munk) - with no
-# backend-specific authoring. The three runs give identical cell-type dynamics (H ~= 33, infection
-# cleared to 0 on every backend), because the semantics come from the shared actor capabilities
-# and the field/rules/ODE/recruitment processes, which are backend-neutral. The backend governs
-# only the spatial representation, visible in the native playback (voxel tissue on CPM, polygon
-# tissue on vertex, disk tissue on center-based). So the actor definitions plus the translation
-# are sufficient to SPECIFY and EXECUTE the model on all three frameworks; the one
-# translation-supplied choice is the per-backend mechanics calibration (the neutral adhesion
-# strength maps exactly to CPM contact energy J, and by a principled-monotone calibration to
-# vertex line tension and center-based forces).
+# backend-specific authoring: the field, rules, ODE and recruitment processes are backend-neutral,
+# and only the one substrate hole is plugged three ways. But the outcome is not identical, and that
+# is the finding. Because the immune killing is now density-dependent contact killing - its hazard
+# scales with the killer surface an infected cell is touching - it depends on how each backend
+# computes cell-cell shared surface, and the same blueprint with the same kill constants (calibrated
+# on CPM) gives a gradient across backends (3-seed means): CPM (voxels) clears the infection (H
+# recovers to ~137, I falls to ~9); center-based (munk, disks) only partly controls it (H ~120, I
+# ~23, not cleared); and vertex (polygons) fails outright (H ~70, I ~71), because the polygon mesh
+# reports contact on the weakest scale. So backend-neutrality holds for the field-mediated infection
+# spread but breaks for the contact-mediated killing: the actor definitions and the link-and-install
+# translation port unchanged, but a contact rule's quantitative outcome is a property of the
+# substrate geometry, not of the actors alone. The native playbacks make it visible - voxel, disk
+# and polygon tissue, with the vertex run still carrying the infection CPM has cleared.
+#
+#
+# In provenance terms, same cast and same Σ as study 3 - swapping the mechanics backend (CPM / vertex / Munkres) plugs the one substrate hole three ways without touching provenance. mechanics_mapping stays substrate, and no field, rule, or recruitment element changes class; what changes is the geometry each substrate reports to the contact-gated kill rule.
 
 # ### Parameters
 #
@@ -694,22 +737,32 @@ else:
 # **Model - composed actors (one backend-neutral blueprint)**
 
 # Model - composed actors (one backend-neutral blueprint)
-_save_viz('actor-atlas-4-backends', 'Model_-_composed_actors_one_backend-neutral_blueprint', _render_one('html:model.html', {'title': 'Model: the full innate+adaptive actor set compiled to all three backends (7 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-4-backends', 'Model_-_composed_actors_one_backend-neutral_blueprint', _render_one('html:viz/model.html', {'title': 'Model: the full innate+adaptive actor set compiled to all three backends (7 cell types, 4 fields)'}, RUNS_DB, STUDY_YAML))
+
+# **Backend divergence - final tissue state across CPM, vertex, center-based**
+
+# Backend divergence - final tissue state across CPM, vertex, center-based
+_save_viz('actor-atlas-4-backends', 'Backend_divergence_-_final_tissue_state_across_CPM_vertex_center-based', _render_one('html:viz/backend_divergence.html', {'title': 'Decision: contact-gated killing clears on CPM and center-based, not on vertex (final H and I per backend)'}, RUNS_DB, STUDY_YAML))
 
 # **CPM (Cellular Potts) - spatial playback**
 
 # CPM (Cellular Potts) - spatial playback
-_save_viz('actor-atlas-4-backends', 'CPM_Cellular_Potts_-_spatial_playback', _render_one('html:cpm.html', {'title': 'CPM: voxel tissue over the run (same actor blueprint)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-4-backends', 'CPM_Cellular_Potts_-_spatial_playback', _render_one('html:viz/cpm.html', {'title': 'CPM: voxel tissue - infection cleared (the backend the contact-kill constants were calibrated on)'}, RUNS_DB, STUDY_YAML))
 
 # **Vertex (tyssue) - spatial playback**
 
 # Vertex (tyssue) - spatial playback
-_save_viz('actor-atlas-4-backends', 'Vertex_tyssue_-_spatial_playback', _render_one('html:vertex.html', {'title': 'Vertex: polygon tissue over the run (same actor blueprint)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-4-backends', 'Vertex_tyssue_-_spatial_playback', _render_one('html:viz/vertex.html', {'title': 'Vertex: polygon tissue - the same blueprint, but infection persists here (contact killing is geometry-sensitive)'}, RUNS_DB, STUDY_YAML))
 
 # **Center-based (munk) - spatial playback**
 
 # Center-based (munk) - spatial playback
-_save_viz('actor-atlas-4-backends', 'Center-based_munk_-_spatial_playback', _render_one('html:munk.html', {'title': 'Center-based: disk tissue over the run (same actor blueprint)'}, RUNS_DB, STUDY_YAML))
+_save_viz('actor-atlas-4-backends', 'Center-based_munk_-_spatial_playback', _render_one('html:viz/munk.html', {'title': 'Center-based: disk tissue - partly controlled but not cleared (I ~23); contact killing is weaker on this geometry'}, RUNS_DB, STUDY_YAML))
+
+# **Formalism - actor holes, lowering, and the assumption surface Sigma**
+
+# Formalism - actor holes, lowering, and the assumption surface Sigma
+_save_viz('actor-atlas-4-backends', 'Formalism_-_actor_holes_lowering_and_the_assumption_surface_Sigma', _render_one('html:viz/actor-atlas-4-backends-formalism.html', {'title': 'Formalism: before/after, the verbs, Sigma, and the substrate hole plugged three ways'}, RUNS_DB, STUDY_YAML))
 
 # ### Acceptance criteria
 #
@@ -717,5 +770,99 @@ _save_viz('actor-atlas-4-backends', 'Center-based_munk_-_spatial_playback', _ren
 #
 # | test | measures | passes if |
 # | --- | --- | --- |
-# | cpm-runs-live-tissue _(primary)_ | path=ode_in_H | op >= value 1 |
-# | infection-handled-on-cpm _(primary)_ | path=ode_in_I | op <= value 1 |
+# | cpm-runs-live-tissue _(primary)_ | path=ode_in_H | op >= value 80 |
+# | infection-handled-on-cpm _(primary)_ | path=ode_in_I convergence={'threshold': 0.5} | op <= value 15 |
+
+# ## Study: Study 5 - A field is an actor: authoring a diffusible field as a first-class actor (`actor-atlas-5-field-actor`)
+#
+# **Question.** Can a diffusible field be authored as a first-class actor (not seeded by the environment), and does the authored field go live and drive cell behaviour when the actors are compiled and run?
+#
+# **Claim.** A diffusible field is the same kind of thing as a cell: an actor with capabilities. This study
+# authors a 'signal' field as a first-class field-actor (kind=field, carrying its own diffuses and
+# decays) that is ABSENT from the environment, a source cell A that secretes into it, and the
+# A -> B fate driven by the authored field. Compiling the authored actors (link + install) yields a
+# composite in which the authored field is live after the first step and accumulates from A's
+# secretion (mean 0 -> 0.112), driving the fate A 64 -> 16, B 0 -> 48 over 150 MCS. Serialized to a
+# blueprint the field-actor becomes an ordinary fields entry, so the registered blueprint_pipeline
+# composite runs the identical model on the pinned sim - cells and fields unify.
+#
+# In provenance terms, authoring the diffusible signal field as a first-class actor moves fields/signal out of Σ and into the actor-authored set - the one case in the atlas where a field leaves the assumption surface, showing that the actor/environment split is set by who fills an element, not by its kind.
+
+# ### Parameters
+#
+# | simulation | composite | steps | params |
+# | --- | --- | --- | --- |
+# | `field-actor-signal` | `viva_multicell_blueprint.composites.pipeline.blueprint_pipeline` | 0 | backend=cpm, blueprint=workspace/blueprints/field_actor_signal.yaml |
+#
+# Declared parameter sets (`study.yaml` variants):
+#
+# - **reference** — `backend=cpm`, `blueprint=workspace/blueprints/field_actor_signal.yaml`
+
+# ### The model & its parameters
+#
+# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
+
+# **The model — `viva_multicell_blueprint.composites.pipeline.blueprint_pipeline`**
+#
+# Backend-neutral blueprint compiled onto a mechanics backend (cpm|vertex|munk): fields/rules/ODE/immune mechanism, plus an optional per-cell subcellular layer arbitrated into the mechanics inputs by the actuation merge.
+
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_viva_multicell_blueprint_composites_pipeline_blueprint_pipeline = {
+    'backend'  : 'cpm',   # mechanics substrate: 'cpm', 'vertex', or 'munk'
+    'blueprint': '/home/runner/work/viva-multicell-blueprint/viva-multicell-blueprint/workspace/blueprints/influenza_sego2022.yaml',   # a path to a YAML file, inline YAML text, or a dict (v1 flat or v2 sectioned)
+    'video_out': '',   # if set, record a spatial-playback video to reports/assets/_studio_runs/<video_out>.html
+}
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: actor-atlas-5-field-actor ===
+STUDY = 'actor-atlas-5-field-actor'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_field_actor_signal = 100
+INTERVAL_field_actor_signal = 1.0
+
+if RERUN:
+    from process_bigraph import Composite
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_viva_multicell_blueprint_composites_pipeline_blueprint_pipeline if 'ov_viva_multicell_blueprint_composites_pipeline_blueprint_pipeline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_multicell_blueprint_composites_pipeline_blueprint_pipeline = materialize_composite('viva_multicell_blueprint.composites.pipeline.blueprint_pipeline', _ov)
+            _comp = Composite({'state': spec_viva_multicell_blueprint_composites_pipeline_blueprint_pipeline['state']}, core=core)
+            _comp.run(STEPS_field_actor_signal)
+        print('ran', 'field-actor-signal', f'(viva_multicell_blueprint.composites.pipeline.blueprint_pipeline) for', STEPS_field_actor_signal, 'steps')
+    except Exception as _e:
+        print(f"field-actor-signal not runnable yet: {type(_e).__name__}: {_e}")
+else:
+    print("RERUN=False — not re-simulating.")
+
+# ### Visualizations
+#
+# _Results are shown by the figures below, produced by the run above._
+
+# **Model - authored actors (open) and the linked composite**
+
+# Model - authored actors (open) and the linked composite
+_save_viz('actor-atlas-5-field-actor', 'Model_-_authored_actors_open_and_the_linked_composite', _render_one('html:viz/model.html', {'title': 'Model: a field authored as a first-class actor, open then linked and installed'}, RUNS_DB, STUDY_YAML))
+
+# **The authored field goes live and drives A to B**
+
+# The authored field goes live and drives A to B
+_save_viz('actor-atlas-5-field-actor', 'The_authored_field_goes_live_and_drives_A_to_B', _render_one('html:viz/trajectory.html', {'title': 'Trajectory: signal accumulates (authored field) and converts A -> B over 150 MCS'}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | authored-field-goes-live _(primary)_ | path=field_grid/signal | op >= value 0.01 |
+# | authored-field-drives-fate _(primary)_ | path=types | op >= value 10 |

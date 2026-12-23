@@ -703,14 +703,18 @@ field diffuses and infects neighbours, and an infection front sweeps the tissue 
 collapses from ~161 to ~8 while infected I rises from 8 to ~152 over 300 MCS, with dead cells
 accumulating along the front. This is the baseline the innate and adaptive studies rescue by
 composing in an immune actor.
-" data-edit-multiline data-edit-label="Claim">The simplest actor composition - epithelium alone over an infection seed - lowers through
+
+
+In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim." data-edit-multiline data-edit-label="Claim">The simplest actor composition - epithelium alone over an infection seed - lowers through
 actors_to_blueprint -&gt; compile to an executable CPM composite and runs. With no immune actor
 to clear it, the seeded infection spreads unchecked: infected cells secrete virus, the virus
 field diffuses and infects neighbours, and an infection front sweeps the tissue - healthy H
 collapses from ~161 to ~8 while infected I rises from 8 to ~152 over 300 MCS, with dead cells
 accumulating along the front. This is the baseline the innate and adaptive studies rescue by
 composing in an immune actor.
-</p>
+
+
+In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim.</p>
       
     </div>
 
@@ -1837,7 +1841,7 @@ pathway without an immune actor, so the tissue is overwhelmed.
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:15 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "f6d684b75ff4b63fd3ece1d7557dc51d9ef3dc44", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/f6d684b75ff4b63fd3ece1d7557dc51d9ef3dc44", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:49 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "actor-atlas-1-epithelium";

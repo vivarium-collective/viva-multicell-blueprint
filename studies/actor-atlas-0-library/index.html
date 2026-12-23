@@ -61,7 +61,7 @@
     </span>
   </div>
   <h1 class="study-title" style="margin:0">
-    <span class="study-name" id="study-name" data-slug="actor-atlas-0-library" data-study-kind="computational" title="actor-atlas-0-library" data-edit-kind="study" data-edit-field="title" data-edit-value="Study 0 - The actor library: cell-type actors and how they compose" data-edit-label="Title">Study 0 - The actor library: cell-type actors and how they compose</span>
+    <span class="study-name" id="study-name" data-slug="actor-atlas-0-library" data-study-kind="computational" title="actor-atlas-0-library" data-edit-kind="study" data-edit-field="title" data-edit-value="Study 0 - The actor library: actors (cells and fields) and how they compose" data-edit-label="Title">Study 0 - The actor library: actors (cells and fields) and how they compose</span>
   </h1>
   
 </header>
@@ -690,24 +690,30 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Question</h2>
-      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="What is in the actor library, and how does an actor (a cell type carrying capabilities) lower onto an executable composite?" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">What is in the actor library, and how does an actor (a cell type carrying capabilities) lower onto an executable composite?</span></p>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="What is in the actor library - cell types and the fields they couple to - and how does an actor (an open process bigraph whose capabilities are open ports) link and install onto an executable composite?" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">What is in the actor library - cell types and the fields they couple to - and how does an actor (an open process bigraph whose capabilities are open ports) link and install onto an executable composite?</span></p>
     </div>
     
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
-cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
-actor lowers through actors_to_blueprint -&gt; compile onto the processes its capabilities imply
-(becomes/kills -&gt; RulesProcess, chemotaxis -&gt; FieldProcess, recruited -&gt;
-ImmuneRecruitmentProcess, adhesion -&gt; CPMBackend), shown as the actor-form bigraph every
-downstream study composes from.
-" data-edit-multiline data-edit-label="Claim">The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
-cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
-actor lowers through actors_to_blueprint -&gt; compile onto the processes its capabilities imply
-(becomes/kills -&gt; RulesProcess, chemotaxis -&gt; FieldProcess, recruited -&gt;
-ImmuneRecruitmentProcess, adhesion -&gt; CPMBackend), shown as the actor-form bigraph every
-downstream study composes from.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The actor library is a shared cast of actors - cell types (epithelium H, phagocyte M, cytotoxic
+lymphocyte CD8) and the diffusible fields they couple to (virus, interferon, chemokine, IL-10) -
+each an OPEN process bigraph whose capability verbs are open ports, declared but unwired. Placing
+a subset together builds the place graph; compiling links the open ports (secretion and uptake to
+a field, a fate to a transition) and installs an executable process on each link plus one
+mechanics substrate. This study renders the open actor-form bigraph for every library actor - the
+declarative structure every downstream study places together and links.
+
+As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
+" data-edit-multiline data-edit-label="Claim">The actor library is a shared cast of actors - cell types (epithelium H, phagocyte M, cytotoxic
+lymphocyte CD8) and the diffusible fields they couple to (virus, interferon, chemokine, IL-10) -
+each an OPEN process bigraph whose capability verbs are open ports, declared but unwired. Placing
+a subset together builds the place graph; compiling links the open ports (secretion and uptake to
+a field, a fate to a transition) and installs an executable process on each link plus one
+mechanics substrate. This study renders the open actor-form bigraph for every library actor - the
+declarative structure every downstream study places together and links.
+
+As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
 </p>
       
     </div>
@@ -732,10 +738,11 @@ downstream study composes from.
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
       
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
-an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
-chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
-catalogue every downstream study composes from.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">The library actors - the cell types (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) and
+the diffusible fields (virus, interferon, chemokine, IL-10) - each render as an OPEN actor-form
+bigraph: a node whose capability verbs (becomes, kills, chemotaxis, recruited, adhesion for
+cells; diffuses, decays for fields) are open ports, declared but unwired. This is the shared
+catalogue every downstream study places together and links.
 </p>
       
       
@@ -756,14 +763,16 @@ catalogue every downstream study composes from.
         <details class="finding-details">
           <summary class="finding-row">
             <span class="finding-status-glyph">◆</span>
-            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F1-actor-atlas-0-library].statement" data-edit-value="The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
-an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
-chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
-catalogue every downstream study composes from.
-" data-edit-multiline data-edit-label="Finding F1-actor-atlas-0-library">The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
-an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
-chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
-catalogue every downstream study composes from.
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F1-actor-atlas-0-library].statement" data-edit-value="The library actors - the cell types (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) and
+the diffusible fields (virus, interferon, chemokine, IL-10) - each render as an OPEN actor-form
+bigraph: a node whose capability verbs (becomes, kills, chemotaxis, recruited, adhesion for
+cells; diffuses, decays for fields) are open ports, declared but unwired. This is the shared
+catalogue every downstream study places together and links.
+" data-edit-multiline data-edit-label="Finding F1-actor-atlas-0-library">The library actors - the cell types (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) and
+the diffusible fields (virus, interferon, chemokine, IL-10) - each render as an OPEN actor-form
+bigraph: a node whose capability verbs (becomes, kills, chemotaxis, recruited, adhesion for
+cells; diffuses, decays for fields) are open ports, declared but unwired. This is the shared
+catalogue every downstream study places together and links.
 </span>
             
           </summary>
@@ -776,9 +785,10 @@ catalogue every downstream study composes from.
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> Three actor-form bigraphs drawn by bigraph-viz (library.html), one per actor, each showing
-the actor&#39;s type_name, size, and capability verbs with parameter sub-stores and their
-types - the structural lowering the composed studies build on.
+              <strong>observed:</strong> Open actor-form bigraphs drawn by bigraph-viz (library.html), one per library actor - cell
+types and fields alike - each showing the actor&#39;s node, its attributes (type_name, size or
+PDE constants), and its capability verbs as open ports with their parameters - the declarative
+structure the composing studies place together and link.
  · 
               
               
@@ -816,7 +826,7 @@ types - the structural lowering the composed studies build on.
         </div>
         
         
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Caveat</span> <span class="ctr-meta-item">This is a reference catalogue rather than a simulation. It shows the actors and their actor-form bigraphs (the structural lowering) and carries no run of its own; the runnable behaviour of compositions is demonstrated in studies 1-3.</span></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Caveat</span> <span class="ctr-meta-item">This is a reference catalogue rather than a simulation. It shows the actors and their open actor-form bigraphs (the declarative place-graph structure, ports unwired) and carries no run of its own; the runnable behaviour of compositions - placing together, linking, installing - is demonstrated in studies 1-3.</span></div>
         
       </div>
       
@@ -1453,7 +1463,7 @@ types - the structural lowering the composed studies build on.
       <h3 class="overview-label">Limitations</h3>
       <p class="muted" style="margin:0 0 6px 0;font-size:0.85em">What this study explicitly does NOT validate (prevents overclaim).</p>
       <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
-        <li style="margin:2px 0">This is a reference catalogue rather than a simulation. It shows the actors and their actor-form bigraphs (the structural lowering) and carries no run of its own; the runnable behaviour of compositions is demonstrated in studies 1-3.</li>
+        <li style="margin:2px 0">This is a reference catalogue rather than a simulation. It shows the actors and their open actor-form bigraphs (the declarative place-graph structure, ports unwired) and carries no run of its own; the runnable behaviour of compositions - placing together, linking, installing - is demonstrated in studies 1-3.</li>
       </ul>
     </div>
     
@@ -1480,10 +1490,11 @@ types - the structural lowering the composed studies build on.
       
       <li style="display:flex;align-items:flex-start;gap:8px">
         <button type="button" class="action-btn study-finding-del" data-id="F1-actor-atlas-0-library" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
-        <span>The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
-an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
-chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
-catalogue every downstream study composes from.
+        <span>The library actors - the cell types (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) and
+the diffusible fields (virus, interferon, chemokine, IL-10) - each render as an OPEN actor-form
+bigraph: a node whose capability verbs (becomes, kills, chemotaxis, recruited, adhesion for
+cells; diffuses, decays for fields) are open ports, declared but unwired. This is the shared
+catalogue every downstream study places together and links.
  <span class="muted small">(novel)</span></span>
       </li>
       
@@ -1543,7 +1554,7 @@ catalogue every downstream study composes from.
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:15 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "f6d684b75ff4b63fd3ece1d7557dc51d9ef3dc44", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/f6d684b75ff4b63fd3ece1d7557dc51d9ef3dc44", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:49 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "actor-atlas-0-library";
