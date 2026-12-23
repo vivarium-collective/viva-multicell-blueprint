@@ -13,6 +13,124 @@ studies:
 - actor-atlas-5-field-actor
 question: One shared library of actors - cell types (epithelium, phagocyte, cytotoxic lymphocyte) and the diffusible fields they couple to - composes into progressively richer models. Each actor is an open process bigraph - a node whose capabilities are open ports, declared but unwired. Placing a subset together builds the place graph; compiling links the open ports and installs the executable processes plus one mechanics substrate. How does each composition change the linked bigraph and the run?
 hypothesis: An actor is an open process bigraph - a cell type or a field - carrying its capabilities (verbs with parameters) as open ports, with no dynamics of its own. Placing a subset of the library together builds a declarative bigraph (the place graph); compiling links the open ports (secretion and uptake to a field, a fate to a transition) and installs an executable process on each link plus one mechanics substrate chosen by the backend. The wiring is fixed by the capabilities present, so adding an immune actor adds its links and the processes installed on them - visible in the before/after bigraph and in the run.
+background: |
+  The actor library is a specialization of the process-bigraph formalism (S1 Text,
+  sections 3.8-3.9): every actor is an *open* process bigraph, composition is
+  *filling its holes*, and an executable model is the *closed* bigraph that results.
+  This background fixes the notation the five studies share and names the assumption
+  surface each one reports.
+
+  **Process bigraphs.** A bigraph is a pair of graphs over one node set: a *place
+  graph* (a forest encoding nesting) and a *link graph* (a hypergraph wiring *ports*).
+  In the process-bigraph (Vivarium) realization a *composite* is a hierarchical store
+  tree together with *processes* wired to stores through typed ports. Following the
+  supplement, a bigraph is $B=(\Sigma, x, R_T, R_L)$ over paths
+  $\mathcal{P}=\mathcal{M}^*$, with a schema $\Sigma:\mathcal{P}\rightharpoonup\mathcal{T}$
+  assigning a type to each occupied path, a state $x:\mathcal{P}\rightharpoonup\mathcal{V}$,
+  the typing judgement $\Sigma\vdash x:\mathsf{State}$, and a derived wiring
+  $W:(\mathsf{LinkPath}\times\mathsf{PortName})\to\mathcal{P}$. A process updates a value
+  by $\mathsf{apply}_\tau$; $R_T$ are the temporal reactions (the dynamics) and $R_L$ the
+  structural ones (how topology changes).
+
+  **Open bigraphs and holes.** An *open* bigraph has an inner interface of *sites* --
+  *holes*, written $\square$ -- into which other bigraphs may be plugged, and an outer
+  interface of regions and names. In the supplement's terms a hole is a *typed site*:
+  $\Sigma(h)=\mathsf{site}[\kappa]$, where the *contract*
+  $\kappa=(P^\kappa_{\text{in}},P^\kappa_{\text{out}},\{\tau_\ell\}_\ell,\tau_c)$ says what
+  may fill it. A composite with at least one unfilled required hole is a *template* -- it
+  is *not ground*; a *closed* bigraph has no sites and is executable.
+
+  **Actors as parametric open bigraphs.** An actor is a cell type carrying capabilities,
+  $a=(\tau,\mathrm{size},\mathrm{adh},C)$ with $C=\{c_1,\dots,c_k\}$ and each
+  $c_i=(\mathrm{verb}_i,\mathrm{params}_i)$. The control $\tau$ is the place-graph node
+  kind (it becomes a `cell_types[].name`). Each capability is an open-bigraph fragment
+  with holes -- it names objects it does not itself bind. Epithelium's only capability,
+  $\texttt{becomes}\ H\to I$ at rate $0.2\cdot\square_{\mathrm{virus}}$, declares a virus
+  hole it does not fill. The library templates -- epithelium ($H$), phagocyte ($M$),
+  cytotoxic lymphocyte (CD8) -- are parametric redexes the author instantiates and edits.
+
+  **Composition and the lowering.** Choosing a cast $A\subseteq\mathrm{Library}$ and
+  composing is the parallel product $\mathcal{C}(A)=a_1\parallel\cdots\parallel a_n$.
+  Compilation is the total function $\mathcal{L}:(\mathcal{C}(A),\mathrm{env})\mapsto G$
+  -- `actors_to_blueprint`, then blueprint to composite -- a confluent rewrite that fires
+  every capability fragment and fills every hole. It realizes the verb-to-process
+  assignment: $\texttt{becomes},\texttt{kills}\to\textsf{RulesProcess}$;
+  $\texttt{chemotaxis},\texttt{secretes},\texttt{consumes}\to\textsf{FieldProcess}$;
+  $\texttt{recruited}\to\textsf{ImmuneRecruitmentProcess}$; and $\texttt{adhesion}$ with
+  placement to the mechanics backend. A hole $h$ is *filled* exactly when
+  $\Sigma(h)=\mathsf{site}[\kappa]$ and some node $n$ is *admissible*, $\kappa\vdash n$;
+  the compiler's $\mathsf{find\_candidates}(\kappa)$ enumerates the admissible fillers.
+  Firing a capability is a reaction in the supplement's sense -- a
+  `BigraphicalReactiveSystem` redex $\Rightarrow$ reactum (Milner) -- built from
+  structural deltas (insert, delete, move, rewrite, rewire).
+
+  **The five provenance classes.** Every hole $\mathcal{L}$ fills is filled from exactly
+  one source. The provenance $\pi(e)$ of an emitted element $e$ of $G$ is one of
+  $\{\textsf{actor},\textsf{composition},\textsf{substrate},\textsf{environment},\textsf{compile\_default}\}$:
+  a capability or field the cast carries (`actor`); a placement or constant the author
+  chose, such as the domain and `initial_state` (`composition`); the mechanics backend
+  plugged in -- CPM, vertex or munk (`substrate`); biology preserved from a start-from
+  blueprint, such as a field PDE or the systemic ODE (`environment`); or a template the
+  compiler injects when the environment is silent, such as the default `price_ode` params
+  or the default latent pool (`compile_default`). These five are the showcase's
+  specialization of the supplement's reuse / wrap / build router over
+  $\mathsf{find\_candidates}(\kappa)$: for each hole, is an admissible filler reused from
+  the cast, adapted from the composition or substrate, or supplied by the environment or a
+  default? *Provenance is a property of the filler, not the declarer*: epithelium declares
+  $\square_{\mathrm{virus}}$ but the Sego environment's virus PDE fills it, so that element
+  is `environment`, not `actor`.
+
+  **The assumption surface and purity.** The assumption surface is
+  $$\Sigma(G)=\{\,e\in G:\pi(e)\in\{\textsf{environment},\textsf{compile\_default}\}\,\},$$
+  everything the executable model leans on but its actors do not author. A model is *pure*
+  -- it fully derives from its actors and how they are composed -- iff
+  $\Sigma(G)=\varnothing$. Purity is the formal ideal, the limit $\Sigma\to\varnothing$; it
+  is not claimed here. Every study in this investigation composes onto the preserved Sego
+  environment, so $\Sigma$ is non-empty: the cast leans on preserved biology (the field
+  PDEs, the systemic ODE, the resistance rule) it does not itself author. The showcase's
+  job is to make $\Sigma$ *visible* -- drawn as the open holes a composition leaves -- and
+  *named* -- the provenance table reported honestly for each study.
+glossary:
+  - term: bigraph
+    definition: 'A pair of graphs over one node set -- a place graph (nesting) and a link graph (connectivity through ports); written $B=(\Sigma, x, R_T, R_L)$ in the process-bigraph realization.'
+  - term: place graph
+    definition: 'The forest of a bigraph encoding containment/nesting; here the hierarchical store tree of a composite.'
+  - term: link graph
+    definition: 'The hypergraph of a bigraph wiring ports into edges; here the processes wired to stores. The derived wiring is $W:(\mathsf{LinkPath}\times\mathsf{PortName})\to\mathcal{P}$.'
+  - term: port
+    definition: 'A typed attachment point on a node through which the link graph connects it; a capability exposes ports that compilation wires.'
+  - term: site (hole)
+    definition: 'An open position $\square$ in the inner interface of an open bigraph into which another bigraph may be plugged. A typed hole is $\Sigma(h)=\mathsf{site}[\kappa]$.'
+  - term: contract
+    definition: 'The type a hole advertises, $\kappa=(P^\kappa_{\text{in}},P^\kappa_{\text{out}},\{\tau_\ell\}_\ell,\tau_c)$, specifying what may fill it.'
+  - term: admissibility
+    definition: 'The judgement $\kappa\vdash n$ that a node $n$ may fill a hole with contract $\kappa$; $\mathsf{find\_candidates}(\kappa)$ enumerates admissible fillers.'
+  - term: control
+    definition: 'The kind of a place-graph node, $\tau$; for an actor it is the cell type and becomes a `cell_types[].name`.'
+  - term: actor
+    definition: 'A cell type (or field) as a parametric open bigraph, $a=(\tau,\mathrm{size},\mathrm{adh},C)$, carrying capabilities as holes and no dynamics of its own.'
+  - term: capability
+    definition: 'A verb with parameters, $c=(\mathrm{verb},\mathrm{params})$, read as an open-bigraph fragment with holes -- it names objects (a field, a partner type, an ODE) it does not itself bind.'
+  - term: template
+    definition: 'A composite with at least one unfilled required hole -- not ground, hence not yet executable. A library actor is a template the author instantiates.'
+  - term: ground
+    definition: 'A composite with no unfilled required holes; a closed, executable bigraph.'
+  - term: parametric reaction rule (redex / reactum)
+    definition: 'A rewrite $L\Rightarrow R$ that replaces an occurrence of the redex $L$ (which may contain sites) with the reactum $R$; a capability firing is such a rule in a BigraphicalReactiveSystem.'
+  - term: composition
+    definition: 'Placing a cast of actors together, the parallel product $\mathcal{C}(A)=a_1\parallel\cdots\parallel a_n$, which builds the place graph before any hole is filled.'
+  - term: lowering (compilation)
+    definition: 'The total function $\mathcal{L}:(\mathcal{C}(A),\mathrm{env})\mapsto G$ (`actors_to_blueprint`, then blueprint to composite) that fires every capability fragment, fills every hole, and installs a process per link plus one mechanics substrate.'
+  - term: apply
+    definition: 'A process updating a value, $\mathsf{apply}_\tau$; the temporal reactions $R_T$ advance the dynamics, the structural reactions $R_L$ change topology.'
+  - term: provenance class
+    definition: 'The source $\pi(e)$ that fills an emitted element: `actor`, `composition`, `substrate`, `environment`, or `compile_default`. Provenance follows the filler, not the declarer.'
+  - term: assumption surface
+    definition: 'Sigma, the set of emitted elements whose provenance is `environment` or `compile_default`: $\Sigma(G)=\{e:\pi(e)\in\{\textsf{environment},\textsf{compile\_default}\}\}$ -- what the model leans on but its actors do not author.'
+  - term: purity
+    definition: 'The ideal $\Sigma(G)=\varnothing$: the model derives entirely from its actors and how they are composed. Held here as a limit to measure against, not a claim.'
+  - term: substrate (backend)
+    definition: 'The mechanics engine plugged into the substrate hole -- CPM voxel, vertex polygon, or munk center-based -- that realizes placement and adhesion.'
 description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8); study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-3 also run the composite (CPM, 300 MCS on a 90x90 lattice) and show the results with a native spatial playback. Honest note: without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8); composing in an innate phagocyte contains it (H preserved ~167) and adding the adaptive CD8 clears it outright (I -> 0, H ~168). The recruited immune-cell populations stay sparse at this tissue scale, so clearance is driven largely by the hybrid resistance/ODE pathway the immune actors feed -- the demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
 executive:
   what_is_this: >
