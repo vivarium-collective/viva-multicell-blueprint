@@ -17,6 +17,8 @@ claim: |
   a field, a fate to a transition) and installs an executable process on each link plus one
   mechanics substrate. This study renders the open actor-form bigraph for every library actor - the
   declarative structure every downstream study places together and links.
+
+  As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
 confidence: Accepted
 kind: demonstration
 question: What is in the actor library - cell types and the fields they couple to - and how does an
@@ -37,6 +39,11 @@ visualizations:
   address: html:library.html
   config:
     title: 'The actor library: actors (cells and fields) and how they compose'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:actor-atlas-0-library-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: the library actors as open bigraphs with typed holes'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-0-library

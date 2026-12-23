@@ -23,7 +23,9 @@ claim: 'Adding the innate phagocyte actor to the epithelium turns collapse into 
 
   epithelium-only baseline where I sweeps to ~152 and H collapses to ~8.
 
-  '
+  
+
+  In provenance terms, adding the phagocyte actor grows the actor-authored set to 6 (the M cell type, the H-M adhesion pair, and the kill rules); Σ grows to 15 as macrophage recruitment (immune/types/macrophage_inflow) joins the surface - environment, not actor, because Sego already wires the inflow. Provenance follows the filler.'
 confidence: Accepted
 kind: demonstration
 question: How does adding the phagocyte actor change the composite and the run?
@@ -48,6 +50,11 @@ visualizations:
   view: decision
   config:
     title: 'Trajectory: infection stays contained, H recovers (300 MCS)'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:actor-atlas-2-innate-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: before/after, the kill rewrites, and the growing Sigma panel'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-2-innate

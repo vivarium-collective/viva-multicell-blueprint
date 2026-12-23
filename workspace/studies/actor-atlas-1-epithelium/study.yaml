@@ -25,7 +25,9 @@ claim: 'The simplest actor composition - epithelium alone over an infection seed
 
   composing in an immune actor.
 
-  '
+  
+
+  In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim.'
 confidence: Accepted
 kind: demonstration
 question: What does the simplest composition - epithelium alone, over an infection seed - compile to and
@@ -53,6 +55,11 @@ visualizations:
   view: decision
   config:
     title: 'Trajectory: H collapses as I spreads (300 MCS)'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:actor-atlas-1-epithelium-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: open before / closed after, the becomes rewrite, and the Sigma panel'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-1-epithelium

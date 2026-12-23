@@ -18,6 +18,8 @@ claim: |
   secretion (mean 0 -> 0.112), driving the fate A 64 -> 16, B 0 -> 48 over 150 MCS. Serialized to a
   blueprint the field-actor becomes an ordinary fields entry, so the registered blueprint_pipeline
   composite runs the identical model on the pinned sim - cells and fields unify.
+
+  In provenance terms, authoring the diffusible signal field as a first-class actor moves fields/signal out of Σ and into the actor-authored set - the one case in the atlas where a field leaves the assumption surface, showing that the actor/environment split is set by who fills an element, not by its kind.
 confidence: Accepted
 kind: demonstration
 question: Can a diffusible field be authored as a first-class actor (not seeded by the environment),

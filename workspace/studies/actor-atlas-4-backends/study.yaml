@@ -33,7 +33,9 @@ claim: 'One actor blueprint (the full epithelium + innate + adaptive set) compil
 
   vertex line tension and center-based forces).
 
-  '
+  
+
+  In provenance terms, same cast and same Σ as study 3 - swapping the mechanics backend (CPM / vertex / Munkres) plugs the one substrate hole three ways without touching provenance. mechanics_mapping stays substrate, and no field, rule, or recruitment element changes class.'
 confidence: Accepted
 kind: demonstration
 question: Are the actor definitions plus the translation to the executable process-bigraph sufficient
@@ -74,6 +76,11 @@ visualizations:
   view: mechanism
   config:
     title: 'Center-based: disk tissue over the run (same actor blueprint)'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:actor-atlas-4-backends-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: before/after, the verbs, Sigma, and the substrate hole plugged three ways'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-4-backends

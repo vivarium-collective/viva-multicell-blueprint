@@ -23,7 +23,9 @@ claim: 'Layering the adaptive cytotoxic-lymphocyte (CD8) actor on top of the inn
 
   composes additively from one shared cast.
 
-  '
+  
+
+  In provenance terms, the adaptive CD8 actor brings the actor-authored set to 8 and Σ to 16 (adding cd8_inflow, again environment-filled by Sego). The surface never empties: the composition leans on preserved Sego biology - fields, PDEs, recruitment, and the systemic ODE - throughout.'
 confidence: Accepted
 kind: demonstration
 question: How does adding the cytotoxic lymphocyte actor on top of innate change the composite and the
@@ -49,6 +51,11 @@ visualizations:
   view: decision
   config:
     title: 'Trajectory: infection cleared to zero, epithelium fully preserved (300 MCS)'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:actor-atlas-3-adaptive-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: before/after, the three capability verbs, and the Sigma panel'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-3-adaptive
