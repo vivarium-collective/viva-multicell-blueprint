@@ -63,23 +63,8 @@
   <h1 class="study-title" style="margin:0">
     <span class="study-name" id="study-name" data-slug="blueprint-pipeline-fidelity" data-study-kind="computational" title="blueprint-pipeline-fidelity" data-edit-kind="study" data-edit-field="title" data-edit-value="One blueprint, one pipeline: contract and t0 fidelity" data-edit-label="Title">One blueprint, one pipeline: contract and t0 fidelity</span>
   </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based, with the biological specification kept separate from backend and run parameters?
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based?
-" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based, with the biological specification kept separate from backend and run parameters?
-</span></p>
+  
 </header>
-<script>
-// Collapsible research question: toggle the one-line clamp on the Q headline.
-// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
-window._toggleStudyQuestion = function (ev) {
-  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-  var p = document.getElementById('study-question-headline');
-  if (!p) return;
-  var collapsed = p.classList.toggle('q-collapsed');
-  var btn = p.querySelector('.q-toggle');
-  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
-};
-</script>
 
 
 
@@ -227,6 +212,14 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 .dock-embedded.dock-titlebar-up #study-ie-btn,
 .dock-embedded.dock-titlebar-up #study-export-btn,
 .dock-embedded.dock-titlebar-up #study-run-header{ display:none!important; }
+/* Promoted (titlebar-up): the real Shortcuts ▾ button lives in the host menu bar and
+   proxy-clicks the hidden #study-export-btn here, whose menu is anchored to the now-
+   collapsed .study-export-wrap — so it opened detached, floating in the content ~50px
+   below the button. Pin it to the top-right of the embed instead (just under the menu
+   bar, right where the promoted button sits), so it reads as that button's dropdown. */
+.dock-embedded.dock-titlebar-up #study-export-menu{
+  position:fixed!important; top:8px!important; right:10px!important; margin-top:0!important;
+}
 /* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
 h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 .study-question-headline{margin:3px 0 0 0;padding-right:40px}
@@ -693,6 +686,16 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       .study-overview .ov-src .ov-src-t{color:#334155}
     </style>
 
+    
+    
+    <div class="ctr-block">
+      <h2 class="overview-label ctr-h">Question</h2>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based?
+" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based, with the biological specification kept separate from backend and run parameters?
+</span></p>
+    </div>
+    
+
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
       <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="ONE versioned, backend-neutral blueprint is compiled by the single `blueprint_pipeline` composite and materialized faithfully on the CPM, vertex and center-based backends. Design/Build half: the blueprint is a first-class artifact with a versioned schema, a canonical/backend split (backend and run parameters live in CompileOptions, never in the biological state) and a static validator with structured diagnostics. Simulate/ Evaluate half: the t0 state each backend actually emits matches the blueprint: 48/48 cell types, CPM centroid RMS 0.000 um, and a vertex sheet of 48 hexagons (36 epithelial + 12 immune attached at the tissue margin) with epithelial centroid RMS 1.60 um (max 2.44 um) and immune attachment RMS 4.11 um (max 5.60 um).
@@ -702,15 +705,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     </div>
 
     
-    <div class="ctr-block">
-      <h2 class="overview-label ctr-h">Background</h2>
-      <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based?
-" data-edit-multiline data-edit-label="Question">Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based?
-</span></div>
-        
-      </div>
-    </div>
     
 
     <div class="ctr-block">
@@ -2194,7 +2188,7 @@ pass_if: {"field": "n_type_match", "op": "eq", "value": 48}</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "3833654d68c15e5ed1d257fb7e272bb98a18b431", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/3833654d68c15e5ed1d257fb7e272bb98a18b431", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-22 00:41 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:15 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "blueprint-pipeline-fidelity";

@@ -83,6 +83,42 @@
       if (!has) renderStudyList();
     }
     syncArchiveBtn();
+    // When Study is the active center tab, (un)promote its action buttons to the tab
+    // strip to match the open/list state — promote on open, drop on back-to-list.
+    try {
+      if (global.VivCenterTabs && global.VivCenterTabs.active &&
+          global.VivCenterTabs.active() === 'study' && global.VivCenterTabs.syncPromoted) {
+        global.VivCenterTabs.syncPromoted();
+      }
+    } catch (e) { /* center tabs optional */ }
+  }
+
+  // Dual-representation sync. #viv-study-body (the studies list + the open-study
+  // iframe) is a SINGLE element shared between the dock panel and the #page-study
+  // center page. The setup-time relocate only covered static 'page' placement, so
+  // when Study was shown as a center TAB sharing the strip with another view — or
+  // docked into a shared tab group — #page-study went .active but EMPTY (the body
+  // was still in the hidden dock panel), rendering blank. Keep the body wherever the
+  // active surface is: in #page-study when that page is active, otherwise in the dock
+  // panel. Driven by the one-shot viv:page-switch event (see setup) — NOT a
+  // MutationObserver on the class, which ping-pongs against neutralizePage.
+  function syncStudyBody() {
+    var body = el('viv-study-body'); if (!body) return;
+    var pageEl = el('page-study');
+    var panelEl = el(PANEL_ID);
+    var pageActive = !!(pageEl && pageEl.classList.contains('active'));
+    if (pageActive && pageEl) {
+      // When Study's placement is 'dock' (the default), viv-surface's placeDock ran
+      // neutralizePage() on #page-study — it STRIPPED the `page` class and set hidden,
+      // so .page.active never matched and the center tab rendered 0×0. Re-promote it to
+      // a real page here, since it is the active center surface right now.
+      pageEl.classList.add('page');
+      if (pageEl.hidden) pageEl.hidden = false;
+      if (body.parentNode !== pageEl) { pageEl.appendChild(body); try { pageEl.style.padding = '0'; } catch (e) { /* ignore */ } }
+    } else if (panelEl && body.parentNode !== panelEl) {
+      panelEl.appendChild(body);   // back to the dock panel (its last child, where the template places it)
+    }
+    reflectEmpty();
   }
 
   // Per-investigation Archive/Restore control in the panel header. Visible only
@@ -143,19 +179,11 @@
   // its slim bar once the study fills most of the viewport; dragging it back DOWN
   // reveals the graph again. Hysteresis (66% / 52%) avoids flicker at the boundary.
   var _ctl = null;
-  function _coordinateGraph() {
-    var fs = document.getElementById('investigation-dag-fs');
-    var panel = el(PANEL_ID);
-    if (!fs || !panel || !_ctl || !_ctl.isOpen() || _ctl.getDock() !== 'bottom') return;
-    var vh = global.innerHeight || 900;
-    var frac = panel.getBoundingClientRect().height / vh;
-    var collapsed = fs.classList.contains('aig-collapsed');
-    if (!collapsed && frac > 0.66) {
-      if (typeof global._aigCollapseInline === 'function') global._aigCollapseInline();
-    } else if (collapsed && frac < 0.52) {
-      if (typeof global._aigExpandInline === 'function') global._aigExpandInline();
-    }
-  }
+  // The investigation graph is now its own dockable VIEW (graph-panel.js), no longer
+  // stacked below the Study panel behind a shared divider — so the Study panel no
+  // longer coordinates the graph's collapse/expand. Kept as a no-op in case a stale
+  // caller remains.
+  function _coordinateGraph() { /* no-op: graph is an independent panel now */ }
 
   function setup() {
     var panel = el(PANEL_ID);
@@ -174,13 +202,9 @@
       docks: ['left', 'right', 'bottom', 'top'],
       dragHandles: head ? [head] : [],
       resizeHandle: 'viv-study-resize-handle',
-      defaultDock: 'bottom', defaultSize: { side: 520, bottom: 440 },
+      defaultDock: 'right', defaultSize: { side: 520, bottom: 440 },
       // The dock menu's "pop out" opens the study in a detached browser window.
       popout: function () { detach(popoutURL()); },
-      // Bottom-docked: dragging this window's top divider up/down also collapses /
-      // reveals the investigation graph above it (one unified divider).
-      onResize: function () { _coordinateGraph(); },
-      onDock: function () { _coordinateGraph(); },
       // Closing the Study window clears the graph's "open" marker — unless this is
       // a soft hide (phone bar switch-away), which keeps the study pinned/loaded.
       onClose: function () {
@@ -297,9 +321,10 @@
           if (!ctl.isOpen()) ctl.open();
           ctl.expand();
         } else {
-          // Page placement: route to the #page-study center page.
+          // Page placement: open the #page-study surface in the CURRENT
+          // perspective's center (keepViews), never a perspective switch.
           try { global.location.hash = '#study'; } catch (e) { /* ignore */ }
-          if (typeof global._switchPage === 'function') global._switchPage('study');
+          if (typeof global._switchPage === 'function') global._switchPage('study', { keepViews: true });
         }
       },
       // "← Back" from a single study to the studies list, WITHOUT closing the tab
@@ -387,17 +412,16 @@
       reflectEmpty();                             // render the studies list when opened empty
     });
 
-    // PAGE placement (Settings → Tabs): no dock ctl. Relocate the study body (the
-    // list + the detail iframe + Back bar) into the #page-study center section so
-    // the Study tab renders as a full page mirroring Investigate. viv-surface's
-    // placePage has already wired the rail launcher to route to #study.
-    if (!ctl && studyMode() === 'page') {
-      var pageEl = el('page-study'), bodyEl = el('viv-study-body');
-      if (pageEl && bodyEl && bodyEl.parentNode !== pageEl) {
-        pageEl.appendChild(bodyEl);
-        try { pageEl.style.padding = '0'; } catch (e) { /* ignore */ }
-      }
+    // Keep #viv-study-body wherever the active surface is (dock panel vs #page-study
+    // center page) — not only for static 'page' placement, but whenever Study is
+    // shown as a center TAB, so it renders in a shared strip instead of going blank.
+    // Driven by the one-shot viv:page-switch event (dispatched by _switchPage), NOT a
+    // MutationObserver on the class — observing + re-adding the `page` class that
+    // viv-surface's neutralizePage strips ping-pongs into an infinite mutation loop.
+    if (typeof global.addEventListener === 'function') {
+      global.addEventListener('viv:page-switch', function () { syncStudyBody(); });
     }
+    syncStudyBody();
 
     // Render the landing studies list now, so the Study tab shows it immediately
     // (both the dock panel and the #page-study page share this same body).

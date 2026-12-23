@@ -63,23 +63,8 @@
   <h1 class="study-title" style="margin:0">
     <span class="study-name" id="study-name" data-slug="cross-paradigm-equivalence" data-study-kind="computational" title="cross-paradigm-equivalence" data-edit-kind="study" data-edit-field="title" data-edit-value="Cross-paradigm equivalence: fate yes, exact position no, and the test has power" data-edit-label="Title">Cross-paradigm equivalence: fate yes, exact position no, and the test has power</span>
   </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Under replication, are the three mechanical substrates EQUIVALENT (not merely &#34;not-distinguishable&#34;) on cell fate and on exact spatial position when one backend-neutral blueprint is run through `blueprint_pipeline`, and does the test correctly REJECT when mechanics (not the shared mechanism) drives the outcome?
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Under replication, are CPM, vertex and center-based EQUIVALENT (not merely &#34;not-distinguishable&#34;) when one blueprint is run through `blueprint_pipeline` -- on cell fate, on exact spatial position, or both -- and does the test correctly reject when mechanics dominates?
-" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Under replication, are the three mechanical substrates EQUIVALENT (not merely &#34;not-distinguishable&#34;) on cell fate and on exact spatial position when one backend-neutral blueprint is run through `blueprint_pipeline`, and does the test correctly REJECT when mechanics (not the shared mechanism) drives the outcome?
-</span></p>
+  
 </header>
-<script>
-// Collapsible research question: toggle the one-line clamp on the Q headline.
-// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
-window._toggleStudyQuestion = function (ev) {
-  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-  var p = document.getElementById('study-question-headline');
-  if (!p) return;
-  var collapsed = p.classList.toggle('q-collapsed');
-  var btn = p.querySelector('.q-toggle');
-  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
-};
-</script>
 
 
 
@@ -227,6 +212,14 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 .dock-embedded.dock-titlebar-up #study-ie-btn,
 .dock-embedded.dock-titlebar-up #study-export-btn,
 .dock-embedded.dock-titlebar-up #study-run-header{ display:none!important; }
+/* Promoted (titlebar-up): the real Shortcuts ▾ button lives in the host menu bar and
+   proxy-clicks the hidden #study-export-btn here, whose menu is anchored to the now-
+   collapsed .study-export-wrap — so it opened detached, floating in the content ~50px
+   below the button. Pin it to the top-right of the embed instead (just under the menu
+   bar, right where the promoted button sits), so it reads as that button's dropdown. */
+.dock-embedded.dock-titlebar-up #study-export-menu{
+  position:fixed!important; top:8px!important; right:10px!important; margin-top:0!important;
+}
 /* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
 h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 .study-question-headline{margin:3px 0 0 0;padding-right:40px}
@@ -693,6 +686,16 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       .study-overview .ov-src .ov-src-t{color:#334155}
     </style>
 
+    
+    
+    <div class="ctr-block">
+      <h2 class="overview-label ctr-h">Question</h2>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Under replication, are CPM, vertex and center-based EQUIVALENT (not merely &#34;not-distinguishable&#34;) when one blueprint is run through `blueprint_pipeline` -- on cell fate, on exact spatial position, or both -- and does the test correctly reject when mechanics dominates?
+" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Under replication, are the three mechanical substrates EQUIVALENT (not merely &#34;not-distinguishable&#34;) on cell fate and on exact spatial position when one backend-neutral blueprint is run through `blueprint_pipeline`, and does the test correctly REJECT when mechanics (not the shared mechanism) drives the outcome?
+</span></p>
+    </div>
+    
+
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
       <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="Run through `blueprint_pipeline` on CPM, vertex and center-based (viva-munk), the ONE Sego 2022 blueprint gives backend-neutral cell FATE and backend-specific exact POSITION, and the equivalence test is powerful enough to tell them apart. FATE agreement is statistically EQUIVALENT for every backend pair within a pre-declared +/-0.05 margin (run-cluster 90% CI [-0.0034, +0.0008] for cpm-vertex). Exact-position agreement is NOT equivalent for any pair at +/-0.10, and it orders by how different the geometries are: cpm-munk +0.093 &lt; cpm-vertex +0.126 &lt; vertex-munk +0.252 (the cpm-munk point estimate sits below the 0.10 margin but its CI [0.034, 0.159] does not fit inside +/-0.10, so equivalence still cannot be claimed). A mechanics-dominated positive-control arm REJECTS equivalence for every pair with the same test (cpm-vertex Delta +0.325), so a &#34;pass&#34; on fate is informative. Judged against the same-backend seed null, the N=400 capstone fate metric fails to reject a substrate difference, while infected-patch occupancy IoU and patch location now sit outside both same-backend baselines for the current vertex substrate: a candidate substrate signal, not causally attributed.
@@ -702,15 +705,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     </div>
 
     
-    <div class="ctr-block">
-      <h2 class="overview-label ctr-h">Background</h2>
-      <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="Under replication, are CPM, vertex and center-based EQUIVALENT (not merely &#34;not-distinguishable&#34;) when one blueprint is run through `blueprint_pipeline` -- on cell fate, on exact spatial position, or both -- and does the test correctly reject when mechanics dominates?
-" data-edit-multiline data-edit-label="Question">Under replication, are CPM, vertex and center-based EQUIVALENT (not merely &#34;not-distinguishable&#34;) when one blueprint is run through `blueprint_pipeline` -- on cell fate, on exact spatial position, or both -- and does the test correctly reject when mechanics dominates?
-</span></div>
-        
-      </div>
-    </div>
     
 
     <div class="ctr-block">
@@ -2594,7 +2588,7 @@ pass_if: {"field": "figure_html_bytes", "op": "lt", "value": 2500000}</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "3833654d68c15e5ed1d257fb7e272bb98a18b431", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/3833654d68c15e5ed1d257fb7e272bb98a18b431", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-22 00:41 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multicell-blueprint", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multicell-blueprint/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multicell-blueprint", "repo_url": "https://github.com/vivarium-collective/viva-multicell-blueprint", "commit": "a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "commit_url": "https://github.com/vivarium-collective/viva-multicell-blueprint/commit/a73ac3ac874cadd6a3ed04cd68fdb3132e262950", "branch": "main", "lockfile": "uv.lock@adbdefcd558c", "generated_at": "2026-12-23 22:15 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "cross-paradigm-equivalence";
