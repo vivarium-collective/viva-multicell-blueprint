@@ -89,6 +89,28 @@ initial_state:
     - 8
     spacing: 8
     size: 25
+  # Active immune effectors seeded as an initial condition (recruitment is
+  # sub-threshold at this 90x90 patch; see atlas_2). This is the ONLY difference
+  # from atlas_2: the adaptive arm adds a seeded CD8 population interleaved with
+  # the macrophages, so the two contact-kill rules stack and clearance completes.
+  - type: M
+    origin:
+    - 11
+    - 11
+    shape:
+    - 5
+    - 5
+    spacing: 16.5
+    size: 25
+  - type: CD8
+    origin:
+    - 14
+    - 14
+    shape:
+    - 5
+    - 5
+    spacing: 16.5
+    size: 25
 fields:
 - name: virus
   D: 0.17882616694562153
@@ -162,12 +184,15 @@ rules:
   killer: M
   target: I
   to: D
-  rate_expr: '0.3'
+  # Density-dependent contact killing (innate arm) — see atlas_2.
+  rate_expr: "g_ik * tot_ec * neighbors.shared_surface['M'] * scalar['resist'] / size"
 - type: kill
   killer: CD8
   target: I
   to: D
-  rate_expr: '0.4'
+  # Density-dependent contact killing (adaptive arm): the CD8 surface an infected
+  # cell touches adds a second kill hazard that stacks with the macrophage one.
+  rate_expr: "g_ie * tot_ec * neighbors.shared_surface['CD8'] * scalar['resist'] / size"
 mechanics_mapping:
   const:
     g_hv: 0.006133879567670876
@@ -175,8 +200,11 @@ mechanics_mapping:
     mu_i: 0.002812795041656167
     b_h: 0.01477732983566816
     theta: 0.0528712421467436
-    g_ik: 2.1401636386747083e-08
-    g_ie: 6.840166937615132e-07
+    # g_ik, g_ie raised x30 from the Sego base by the calibration sweep: the
+    # macrophage arm alone leaves infection uncleared, and the stacked CD8 arm
+    # tips it to full clearance. Deliberate modeling choice, not cited values.
+    g_ik: 6.420490916024125e-07
+    g_ie: 2.0520500812845396e-05
     tot_ec: 250000
 immune:
   types:

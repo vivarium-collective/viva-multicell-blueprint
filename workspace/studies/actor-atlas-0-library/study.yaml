@@ -8,30 +8,58 @@ created: '2026-12-14'
 status: complete
 phase: Decide
 investigation: actor-library-atlas
-title: 'Study 0 - The actor library: cell-type actors and how they compose'
+title: 'Study 0 - The actor library: actors (cells and fields) and how they compose'
 claim: |
-  The actor library is a shared cast of cell-type actors - epithelium (H), phagocyte (M) and
-  cytotoxic lymphocyte (CD8) - each a type_name carrying capability verbs with parameters. Each
-  actor lowers through actors_to_blueprint -> compile onto the processes its capabilities imply
-  (becomes/kills -> RulesProcess, chemotaxis -> FieldProcess, recruited ->
-  ImmuneRecruitmentProcess, adhesion -> CPMBackend), shown as the actor-form bigraph every
-  downstream study composes from.
+  The actor library is a shared cast of actors - cell types (epithelium H, phagocyte M, cytotoxic
+  lymphocyte CD8) and the diffusible fields they couple to (virus, interferon, chemokine, IL-10) -
+  each an OPEN process bigraph whose capability verbs are open ports, declared but unwired. Placing
+  a subset together builds the place graph; compiling links the open ports (secretion and uptake to
+  a field, a fate to a transition) and installs an executable process on each link plus one
+  mechanics substrate. This study renders the open actor-form bigraph for every library actor - the
+  declarative structure every downstream study places together and links.
+
+  As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
 confidence: Accepted
 kind: demonstration
-question: What is in the actor library, and how does an actor (a cell type carrying capabilities) lower
-  onto an executable composite?
+concept: |
+  Read the library as a cast of objects before it is a set of rules. The objects are the actors:
+  three cell-type actors - epithelium (H), phagocyte (M), cytotoxic lymphocyte (CD8) - and four
+  field actors - virus, interferon, chemokine, IL-10. Each is a single open-bigraph node with a
+  control (its type) and a set of typed holes site[κ], one per capability verb it carries, and no
+  dynamics of its own. The catalogue is exactly this roster: which objects exist, and which holes
+  each one exposes.
+
+  Only then do the rules enter. A capability verb is a parametric rewrite rule, redex => reactum,
+  over the objects already on the table: becomes rewrites an H node to an I node at a rate read from
+  its virus hole; kills rewrites an adjacent (I, M) pair to (D, M); secretes and consumes couple a
+  cell to a field hole. The rules are operations on the cast, not new objects - so the catalogue
+  defines every object once, and every downstream study composes a subset of these same objects and
+  lets compilation fire the rules that wire them. This is the authoring view: an open actor graph
+  that describes a family of possible models. Compilation (studies 1-5) turns a chosen subset into
+  the executable view - one realization with concrete state, installed processes and update rules.
+question: What is in the actor library - cell types and the fields they couple to - and how does an
+  actor (an open process bigraph whose capabilities are open ports) link and install onto an
+  executable composite?
 study_card:
-  goal: Show the three library actors in full - their cell type, capabilities, JSON, and actor-form bigraph
-    - and how actors_to_blueprint -> compile lowers them.
-  mechanism: 'Each actor is a YAML spec: a type_name and a list of capability verbs with parameters. Capabilities
-    lower onto processes (becomes/kills -> RulesProcess, chemotaxis -> FieldProcess, recruited -> ImmuneRecruitmentProcess,
-    adhesion -> CPMBackend).'
-  expected_result: A readable catalogue of the library every downstream study composes from.
+  goal: Show every library actor in full - cell types AND fields, their capabilities, JSON, and OPEN
+    actor-form bigraph (ports unwired) - and how placing them together then linking and installing
+    lowers them onto an executable composite.
+  mechanism: 'Each actor is an open process bigraph - a node (a cell type or a field) whose capability
+    verbs (becomes, kills, chemotaxis, recruited, adhesion for cells; diffuses, decays for fields) are
+    open ports. Placing a subset builds the place graph; compiling links the open ports and installs a
+    process on each link - couplings and fates fused into a single field process and a single rules
+    process - plus one mechanics substrate chosen by the backend.'
+  expected_result: A readable catalogue of the library every downstream study places together and links.
 visualizations:
 - name: The actor library
-  address: html:library.html
+  address: html:viz/library.html
   config:
-    title: 'The actor library: cell-type actors and how they compose'
+    title: 'The actor library: actors (cells and fields) and how they compose'
+- name: Formalism - actor holes, lowering, and the assumption surface Sigma
+  address: html:viz/actor-atlas-0-library-formalism.html
+  view: mechanism
+  config:
+    title: 'Formalism: the library actors as open bigraphs with typed holes'
 composite: viva_multicell_blueprint.composites.sego.sego_crossparadigm
 baseline:
 - name: actor-atlas-0-library
@@ -75,25 +103,29 @@ findings:
 - id: F1-actor-atlas-0-library
   tier: observation
   statement: |
-    The three library actors (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) each render as
-    an actor-form bigraph - a type_name node carrying its capability verbs (kills, recruited,
-    chemotaxis, adhesion, becomes) as sub-stores with their parameters. This is the shared
-    catalogue every downstream study composes from.
+    The library actors - the cell types (epithelium H, phagocyte M, cytotoxic lymphocyte CD8) and
+    the diffusible fields (virus, interferon, chemokine, IL-10) - each render as an OPEN actor-form
+    bigraph: a node whose capability verbs (becomes, kills, chemotaxis, recruited, adhesion for
+    cells; diffuses, decays for fields) are open ports, declared but unwired. This is the shared
+    catalogue every downstream study places together and links.
   evidence:
     observed: |
-      Three actor-form bigraphs drawn by bigraph-viz (library.html), one per actor, each showing
-      the actor's type_name, size, and capability verbs with parameter sub-stores and their
-      types - the structural lowering the composed studies build on.
-    expected: the three library actors each render with their capabilities and lower onto the
-      documented processes
+      Open actor-form bigraphs drawn by bigraph-viz (library.html), one per library actor - cell
+      types and fields alike - each showing the actor's node, its attributes (type_name, size or
+      PDE constants), and its capability verbs as open ports with their parameters - the declarative
+      structure the composing studies place together and link.
+    expected: every library actor - cells and fields - renders as an open bigraph with its
+      capabilities as open ports, ready to be placed together and linked
 conclusion_logic:
   if_primary_tests_pass:
     verdict: supported
     summary: |
-      The actor library is a legible, shared cast: each actor is a cell type carrying capability
-      verbs, rendered as an actor-form bigraph, and lowers onto the processes its capabilities
-      imply. The composing studies (1-3) draw from exactly this catalogue.
+      The actor library is a legible, shared cast: each actor - a cell type or a field - is an open
+      process bigraph carrying its capability verbs as open ports, rendered as an open actor-form
+      bigraph. Placing a subset together and linking and installing yields the executable composite.
+      The composing studies (1-3) draw from exactly this catalogue.
 limitations:
-- This is a reference catalogue rather than a simulation. It shows the actors and their
-  actor-form bigraphs (the structural lowering) and carries no run of its own; the runnable
-  behaviour of compositions is demonstrated in studies 1-3.
+- This is a reference catalogue rather than a simulation. It shows the actors and their open
+  actor-form bigraphs (the declarative place-graph structure, ports unwired) and carries no run of
+  its own; the runnable behaviour of compositions - placing together, linking, installing - is
+  demonstrated in studies 1-3.
