@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Backend divergence - contact-gated killing</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+  body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; color: #1f2937; }
+  #cap { font-size: 12.5px; color: #4b5563; padding: 6px 14px 0; line-height: 1.45; }
+  #cap b { color: #1f2937; }
+</style>
+</head>
+<body>
+<div id="viz" style="height:380px"></div>
+<div id="cap">
+  One blueprint, three mechanics backends, final tissue state after 300 MCS. The infection spread is
+  field-mediated and backend-neutral, but the immune clearance is <b>density-dependent contact killing</b>,
+  so it depends on how each backend computes cell&ndash;cell shared surface. <b>CPM</b> (voxels) and
+  <b>center-based</b> (disks) clear the infection; <b>vertex</b> (polygons) does not, under the same
+  blueprint and the same kill constants. The constants were calibrated on CPM; the polygon mesh reports
+  contact on a different scale, so the hazard is weaker there. Backend-neutrality holds for the
+  field-mediated dynamics and breaks for the contact-mediated rule.
+</div>
+<script>
+  var backends = ['CPM<br>(voxels)', 'vertex<br>(polygons)', 'center-based<br>(disks)'];
+  var H = [137, 64, 142];   // final healthy epithelium
+  var I = [8, 74, 11];      // final infected
+  var healthy = {
+    x: backends, y: H, type: 'bar', name: 'healthy H (final)',
+    marker: { color: ['#2563eb', '#94a3b8', '#2563eb'] },
+    text: H.map(String), textposition: 'outside', cliponaxis: false
+  };
+  var infected = {
+    x: backends, y: I, type: 'bar', name: 'infected I (final)',
+    marker: { color: ['#16a34a', '#dc2626', '#16a34a'] },
+    text: I.map(function(v){ return v; }), textposition: 'outside', cliponaxis: false
+  };
+  var layout = {
+    barmode: 'group',
+    margin: { l: 55, r: 18, t: 46, b: 44 },
+    title: { text: 'Backend divergence: contact-gated killing clears on CPM and center-based, not on vertex',
+             font: { size: 14 } },
+    yaxis: { title: { text: 'cells (final count)' }, range: [0, 160] },
+    xaxis: { tickfont: { size: 12 } },
+    legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.12 },
+    annotations: [
+      { x: 1, y: 74, text: 'vertex: infection<br>persists (I&nbsp;74)', showarrow: true, arrowhead: 2,
+        ax: 0, ay: -34, font: { size: 11, color: '#991b1b' }, arrowcolor: '#991b1b' }
+    ],
+    shapes: [
+      { type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: 15, y1: 15,
+        line: { dash: 'dot', color: '#6b7280', width: 1 } }
+    ]
+  };
+  Plotly.newPlot('viz', [healthy, infected], layout, { responsive: true, displayModeBar: false });
+</script>
+</body>
+</html>
