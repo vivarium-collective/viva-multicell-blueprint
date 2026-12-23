@@ -442,7 +442,7 @@ conclusion_verdicts:
   explanatory_gain: supported
 limitations:
 - This is a single-seed demonstration of additive actor composition, not a calibrated immunology study; the acceptance criterion is a directional clearance check, not a pre-registered band.
-- 'Honest open question, as in study 2: on this 90x90 grid the CD8 (E) and macrophage (M) populations stay sparse (the latent reserve activates slowly at this tissue scale), so clearance is driven largely by the hybrid resistance/ODE pathway the immune actors feed and is read from the infected-cell (I) drop. Both immune studies clear the infection (adaptive edges innate: I -> 0 vs I -> 1), so this demonstration shows additive composition but does not cleanly separate the adaptive killer''s marginal contribution from the innate one - that separation would need a contrast design or a larger-scale sweep.'
+- 'Honest open question, as in study 2: on this 90x90 grid the hybrid ODE recruitment is sub-threshold, so the CD8 (E) and macrophage (M) reserves barely activate; both effector populations are seeded active as a stated modeling choice rather than recruited. Clearance is density-dependent contact killing read from the infected-cell (I) drop, not from the ODE resistance pathway. The two studies are genuinely separable here - innate alone fails (I ~73) while the stacked adaptive killing clears (I ~8) - so the demonstration does distinguish the adaptive contribution; what it does not do is a formal per-killer knockout contrast, which would pin the marginal effect quantitatively.'
 discovery_implications:
   followup_study_proposals:
   - id: FP1-scale-and-separate

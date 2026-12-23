@@ -405,7 +405,7 @@ conclusion_verdicts:
   explanatory_gain: supported
 limitations:
 - This is a single-seed demonstration of actor composition, not a calibrated immunology study; the acceptance criterion is a directional clearance check (mean infected count below 1), not a pre-registered quantitative band.
-- 'Honest open question on this demonstration blueprint and 90x90 grid: the recruited macrophage population (M) stays sparse (the latent reserve activates slowly at this tissue scale) and the dead-cell pool (D) does not resolve as a large nonzero count, so the clearance is driven largely by the hybrid resistance/ODE pathway the phagocyte actor feeds and is read from the drop in the infected-cell (I) count rather than from an accumulating dead pool or a large counted killer population. The net effect (containment) is run-earned; the per-population immune accounting is not.'
+- 'Honest open question on this demonstration blueprint and 90x90 grid: the hybrid ODE recruitment is sub-threshold, so the latent macrophage reserve barely activates; the 25 active macrophages are seeded directly as a stated modeling choice rather than recruited, and the dead-cell pool (D) does not accumulate as a large count. The killing that does happen is density-dependent contact killing read from the infected-cell (I) drop, not from the ODE resistance pathway or a large counted killer population. The net effect here - innate alone does NOT clear (I persists ~73, H collapses to 32) - is run-earned; the per-population immune accounting is not.'
 discovery_implications:
   followup_study_proposals:
   - id: FP1-add-adaptive
