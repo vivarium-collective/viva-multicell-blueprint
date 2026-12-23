@@ -1,0 +1,212 @@
+schema_version: 4
+name: actor-atlas-5-field-actor
+simulator:
+  package: viva-multicell-blueprint-sim
+  ref: main
+  registry: git
+created: '2026-12-21'
+status: complete
+phase: Decide
+investigation: actor-library-atlas
+title: 'Study 5 - A field is an actor: authoring a diffusible field as a first-class actor'
+claim: |
+  A diffusible field is the same kind of thing as a cell: an actor with capabilities. This study
+  authors a 'signal' field as a first-class field-actor (kind=field, carrying its own diffuses and
+  decays) that is ABSENT from the environment, a source cell A that secretes into it, and the
+  A -> B fate driven by the authored field. Compiling the authored actors (link + install) yields a
+  composite in which the authored field is live after the first step and accumulates from A's
+  secretion (mean 0 -> 0.112), driving the fate A 64 -> 16, B 0 -> 48 over 150 MCS. Serialized to a
+  blueprint the field-actor becomes an ordinary fields entry, so the registered blueprint_pipeline
+  composite runs the identical model on the pinned sim - cells and fields unify.
+
+  In provenance terms, authoring the diffusible signal field as a first-class actor moves fields/signal out of Σ and into the actor-authored set - the one case in the atlas where a field leaves the assumption surface, showing that the actor/environment split is set by who fills an element, not by its kind.
+confidence: Accepted
+kind: demonstration
+question: Can a diffusible field be authored as a first-class actor (not seeded by the environment),
+  and does the authored field go live and drive cell behaviour when the actors are compiled and run?
+study_card:
+  goal: Author a diffusible field as a first-class actor (kind=field) absent from the environment,
+    compile the authored actors, run, and show the authored field goes live and drives an A -> B fate.
+  mechanism: 'Three authored actors - a signal field-actor (diffuses, decays), a source cell A
+    (secretes signal; becomes B driven by field), and the fate target B. actors_to_composite links
+    the open ports (A.secretes -> signal; A.becomes -> transition) and installs the processes
+    (one field process, one rules process, one CPM mechanics substrate). The authored signal field is
+    introduced entirely by the field-actor - the environment carries no fields.'
+  expected_result: The authored field accumulates from A's secretion and drives A -> B; the same model
+    serialized to a blueprint runs identically on the registered pipeline.
+visualizations:
+- name: Model - authored actors (open) and the linked composite
+  address: html:viz/model.html
+  view: world
+  config:
+    title: 'Model: a field authored as a first-class actor, open then linked and installed'
+- name: The authored field goes live and drives A to B
+  address: html:viz/trajectory.html
+  view: decision
+  config:
+    title: 'Trajectory: signal accumulates (authored field) and converts A -> B over 150 MCS'
+composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+baseline:
+- name: field-actor-signal
+  composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+  params: &id001
+    backend: cpm
+    blueprint: workspace/blueprints/field_actor_signal.yaml
+  description: the authored field-actor model serialized to a blueprint - a registered, reproducible
+    composite the pinned sim runs identically to the authored-actors path
+conditions:
+  baseline:
+    name: field-actor-signal-baseline
+    composite: viva_multicell_blueprint.composites.pipeline.blueprint_pipeline
+    params: *id001
+    description: authored field-actor model (signal + A + B), serialized to a blueprint
+  model_settings: []
+variants:
+- name: reference
+  params: *id001
+  description: the authored field-actor model (signal field-actor + source A + target B)
+canonical_runs:
+- name: authored-actors
+  default: true
+  script: sims/run.py
+  label: the authored-actors path - build Actors (incl. the signal field-actor), actors_to_composite
+    (link + install), run 150 MCS on CPM against sim main; writes results.json + the figures
+readouts:
+- name: signal
+  description: the authored 'signal' field grid (field_grid/signal) - introduced entirely by the
+    field-actor, absent from the environment; its mean rises from 0 as the source cell secretes into
+    it. The per-type cell counts (A, B) that this field drives are derived from the types map in
+    sims/run.py and reported in the findings.
+  store_path: field_grid/signal
+  units: model units (uncalibrated)
+  status: measured
+units_and_time:
+  tick: 1 MCS, no physical time calibration
+  quantities:
+    n_A: cells (count)
+    n_B: cells (count)
+    signal_mean: dimensionless model units (uncalibrated field value)
+preregistered:
+  declared_before_runs: true
+  date: '2026-12-21'
+  criteria:
+  - test: authored-field-goes-live
+    prior: a field authored from scratch with a secreting source should accumulate to a positive
+      steady mean (the field is live, not inert)
+  - test: authored-field-drives-fate
+    prior: an A -> B fate whose rate reads field['signal'] should convert a substantial fraction of A
+      to B once the authored field builds up
+behavior_tests:
+- name: authored-field-goes-live
+  classification: primary
+  description: The authored signal field - absent from the environment - accumulates from A's
+    secretion to a positive steady mean (the field is live, introduced entirely by the field-actor).
+  measure:
+    path: field_grid/signal
+  pass_if:
+    op: '>='
+    value: 0.01
+  gate_class: acceptance_criterion
+  requires_simulation: 'true'
+  units: model units
+- name: authored-field-drives-fate
+  classification: primary
+  description: The authored field drives the A -> B fate - the converted (B) count rises well above
+    zero as the field builds up (fate coupling reads field['signal']).
+  measure:
+    path: types
+  pass_if:
+    op: '>='
+    value: 10
+  gate_class: acceptance_criterion
+  requires_simulation: 'true'
+  units: cells
+pipeline_gate:
+  gate_evaluator:
+    result: passed
+    blocked_by: []
+    evaluated_by: agent
+    diverges_from_authored: false
+runs:
+- name: authored-actors-signal
+  status: completed
+  variant: field-actor-signal
+  params: '{"backend": "cpm", "actors": "signal field-actor + source A + target B", "n_steps": 150}'
+  provenance: ran via sims/run.py (actors_to_composite) against viva-multicell-blueprint-sim main
+  computed_outcomes:
+    authored-field-goes-live:
+      evaluated_by: agent
+      measured_value: 0.112
+      result: pass
+      reason: authored signal field mean rose 0 -> 0.112 (max 1.12) over 150 MCS; absent from env
+    authored-field-drives-fate:
+      evaluated_by: agent
+      measured_value: 48
+      result: pass
+      reason: B count rose 0 -> 48 (A 64 -> 16) as the authored field accumulated
+- name: blueprint-pipeline-reproduction
+  status: completed
+  variant: field-actor-signal
+  params: '{"backend": "cpm", "blueprint": "workspace/blueprints/field_actor_signal.yaml", "n_steps": 150}'
+  provenance: registered blueprint_pipeline composite on the pinned sim (0.2.2) - the serialized model
+  computed_outcomes:
+    reproduces-authored-actors:
+      evaluated_by: agent
+      result: pass
+      reason: identical trajectory to the authored-actors run (step 25 A=30 B=34 signal=0.07783;
+        step 150 A=16 B=48 signal=0.11245)
+findings:
+- id: F1-actor-atlas-5-field-actor
+  tier: mechanism
+  mechanism_origin: engineered
+  statement: |
+    A diffusible field authored as a first-class actor (kind=field), absent from the environment,
+    goes live when the actors are compiled and drives cell behaviour. The signal field-actor's
+    diffuses/decays author its PDE; the source cell A secretes into it; the A -> B fate reads
+    field['signal']. Over 150 MCS the authored field accumulates (mean 0 -> 0.112, max 1.12) and
+    converts A 64 -> 16, B 0 -> 48 - the authored field is live and load-bearing.
+  evidence:
+    observed: |
+      authored-actors run (sims/run.py, actors_to_composite, sim main): field_grid['signal'] mean
+      0.00 (step 1) -> 0.07783 (step 25) -> 0.11245 (step 150); A 64 -> 30 -> 16; B 0 -> 34 -> 48.
+      Both acceptance tests pass (signal mean 0.112 >= 0.01; B 48 >= 10).
+    expected: an authored field-actor accumulates from secretion and drives the field-coupled fate
+    cites: []
+- id: F2-actor-atlas-5-field-actor
+  tier: interpretation
+  mechanism_origin: engineered
+  statement: |
+    Cells and fields unify: serialized to a blueprint, the field-actor becomes an ordinary fields
+    entry, and the registered blueprint_pipeline composite runs the identical model on the pinned
+    sim (0.2.2) - the same trajectory as the authored-actors path. The authored-vs-env-seeded
+    distinction lives at the actor/authoring layer; once compiled or serialized, an authored field
+    and an environment field are the same object.
+  evidence:
+    observed: |
+      blueprint_pipeline on workspace/blueprints/field_actor_signal.yaml (pinned 0.2.2) reproduces
+      the authored-actors trajectory exactly: step 25 A=30 B=34 signal=0.07783; step 75 A=16 B=48
+      signal=0.10347; step 150 A=16 B=48 signal=0.11245.
+    expected: authoring a field as an actor yields a model identical to its blueprint realization
+    cites: []
+conclusion_logic:
+  if_primary_tests_pass:
+    verdict: supported
+    summary: |
+      A field is a first-class actor. The authored signal field-actor - absent from the environment -
+      goes live on compilation and drives the A -> B fate, and the same model serialized to a
+      blueprint runs identically on the registered pipeline. Cells and fields are the same kind of
+      thing: an actor with capabilities.
+falsifiability: If the authored signal field stayed inert (mean ~0) or B never rose, the field-actor
+  would not be live / load-bearing and the claim would fail.
+limitations:
+- The authored-actors path (actors_to_composite with kind=field) exists on viva-multicell-blueprint-sim
+  main, not the pinned 0.2.2 the published workbench resolves; the run-script is run against main. The
+  registered blueprint_pipeline baseline reproduces the identical trajectory on 0.2.2, so the RESULT is
+  reproducible in the published workbench even though the authored-actors compile path is not yet
+  released there.
+- A single-seed demonstration of the field-as-actor authoring on a 40x40 patch, with directional
+  acceptance checks (field accumulates to a positive mean; the field-driven fate converts a
+  substantial fraction), not a calibrated or multi-seed quantitative study.
+- The authored-vs-environment distinction is at the actor/authoring layer only - once compiled or
+  serialized to a blueprint, an authored field and an environment-seeded field are indistinguishable
+  (both are ordinary fields entries) - which is the point, not a defect.
