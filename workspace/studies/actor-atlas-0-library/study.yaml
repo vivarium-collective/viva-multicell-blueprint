@@ -21,6 +21,22 @@ claim: |
   As open bigraphs none of these actors is ground: every capability verb is an unwired port - a typed hole site[κ] - filled only when a study composes the cast onto an environment. Study 0 carries no assumption surface because nothing has been lowered yet.
 confidence: Accepted
 kind: demonstration
+concept: |
+  Read the library as a cast of objects before it is a set of rules. The objects are the actors:
+  three cell-type actors - epithelium (H), phagocyte (M), cytotoxic lymphocyte (CD8) - and four
+  field actors - virus, interferon, chemokine, IL-10. Each is a single open-bigraph node with a
+  control (its type) and a set of typed holes site[κ], one per capability verb it carries, and no
+  dynamics of its own. The catalogue is exactly this roster: which objects exist, and which holes
+  each one exposes.
+
+  Only then do the rules enter. A capability verb is a parametric rewrite rule, redex => reactum,
+  over the objects already on the table: becomes rewrites an H node to an I node at a rate read from
+  its virus hole; kills rewrites an adjacent (I, M) pair to (D, M); secretes and consumes couple a
+  cell to a field hole. The rules are operations on the cast, not new objects - so the catalogue
+  defines every object once, and every downstream study composes a subset of these same objects and
+  lets compilation fire the rules that wire them. This is the authoring view: an open actor graph
+  that describes a family of possible models. Compilation (studies 1-5) turns a chosen subset into
+  the executable view - one realization with concrete state, installed processes and update rules.
 question: What is in the actor library - cell types and the fields they couple to - and how does an
   actor (an open process bigraph whose capabilities are open ports) link and install onto an
   executable composite?

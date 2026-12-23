@@ -30,6 +30,29 @@ claim: 'The simplest actor composition - epithelium alone over an infection seed
   In provenance terms, lowered onto the Sego start-from only 2 blueprint elements are actor-authored (the H cell type and its becomes rule); the assumption surface Σ holds 14 preserved-environment elements - the four fields and their PDEs (virus, interferon, chemokine, IL-10), the immune recruitment knobs, the resistance rule, and the systemic ODE - that the epithelium actor declares against but does not author. Nothing is compiler-injected (compile_default is empty), because Sego already supplies the systemic ODE and immune wiring. Purity (Σ = ∅) is the limit, not the claim.'
 confidence: Accepted
 kind: demonstration
+concept: |
+  Follow one signal - the virus - from declaration to run, and the place -> link -> install -> run
+  pipeline becomes concrete.
+
+  Declaration. The epithelium actor carries one capability, becomes H -> I at rate 0.2 * virus. The
+  virus term is an open port - a typed hole site[κ] the actor names but does not fill: epithelium
+  knows it reacts to virus, not where the virus comes from.
+
+  Composition. Placing epithelium over the infection seed builds the place graph - H nodes in a
+  sheet - with the virus hole still open.
+
+  Lowering. Compilation's find_candidates searches the composed cast and the Sego environment for an
+  admissible filler and binds the virus hole to the environment's virus PDE. Provenance follows the
+  filler, so this element is environment, not actor - the virus that drives the infection is
+  preserved biology the epithelium leans on, one of Σ's 14 elements here, not something the actor
+  authors.
+
+  Install. The bound link gets its executable process: the virus coupling folds into the single
+  fused field process, becomes into the single rules process.
+
+  Run. Infected cells secrete into the virus field, it diffuses, and wherever it crosses the becomes
+  threshold an H node is rewritten to I - the infection front that drives H from ~161 to ~8. One
+  hole, filled once, carries the whole base model.
 question: What does the simplest composition - epithelium alone, over an infection seed - compile to and
   run as?
 study_card:

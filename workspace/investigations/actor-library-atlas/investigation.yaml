@@ -1,6 +1,6 @@
 schema_version: 2
 name: actor-library-atlas
-title: 'The actor library: building and running models by composing a shared cast of actors - cells and fields'
+title: 'Composing multicellular models from biological actors: how immune composition and spatial mechanics shape simulated infection'
 created: '2026-12-14'
 status: running
 lead: eran
@@ -11,7 +11,7 @@ studies:
 - actor-atlas-3-adaptive
 - actor-atlas-4-backends
 - actor-atlas-5-field-actor
-question: One shared library of actors - cell types (epithelium, phagocyte, cytotoxic lymphocyte) and the diffusible fields they couple to - composes into progressively richer models. Each actor is an open process bigraph - a node whose capabilities are open ports, declared but unwired. Placing a subset together builds the place graph; compiling links the open ports and installs the executable processes plus one mechanics substrate. How does each composition change the linked bigraph and the run?
+question: 'Two questions organize this atlas. First, what changes when we add a biological actor? A shared library of actors - cell types (epithelium, phagocyte, cytotoxic lymphocyte) and the diffusible fields they couple to - composes into progressively richer infection models, each actor an open process bigraph whose capabilities are open ports, declared but unwired. Second, what changes when we keep the actor specification fixed and replace the mechanics engine? Placing a subset of actors together builds the place graph; compiling links the open ports and installs the executable processes plus one mechanics substrate. The first question tests what a composition contributes; the second asks which predictions survive a change in how the same specification is realized. How does each composition change the linked bigraph and the run?'
 hypothesis: An actor is an open process bigraph - a cell type or a field - carrying its capabilities (verbs with parameters) as open ports, with no dynamics of its own. Placing a subset of the library together builds a declarative bigraph (the place graph); compiling links the open ports (secretion and uptake to a field, a fate to a transition) and installs an executable process on each link plus one mechanics substrate chosen by the backend. The wiring is fixed by the capabilities present, so adding an immune actor adds its links and the processes installed on them - visible in the before/after bigraph and in the run.
 background: |
   The actor library is a specialization of the process-bigraph formalism (S1 Text,
@@ -134,6 +134,11 @@ glossary:
 description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8) into a mounting immune defense; study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-4 also run the composite (300 MCS on a 90x90 lattice) and show the results with a native spatial playback. The run tells an escalation story. Without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8). Composing in an innate phagocyte is not enough on its own: its macrophages kill infected cells on contact but cannot outpace the spread, so the infection persists (I ends near 73) and the epithelium still collapses (H 161 -> 32). Adding the adaptive CD8 actor on top is what tips the balance - a second contact-killing lineage stacks onto the first and clears the infection (I falls to ~8, H recovers to ~137). Clearance is genuine density-dependent contact killing: each kill rate scales with the killer surface an infected cell is touching, so more killers - and the added CD8 lineage - mean more killing. Because the hybrid ODE recruitment is sub-threshold at this patch scale, the effectors are seeded active as a stated modeling choice rather than recruited. Study 4 then fixes the actor set and varies the mechanics substrate - CPM, vertex, center-based - and finds that because the killing is contact-dependent it is geometry-sensitive: the same kill constants give a gradient - CPM clears, center-based only partly controls, and vertex fails, since each backend computes cell-cell shared surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for contact-mediated killing - an honest limit on the "one blueprint, any backend" claim. The demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
 executive:
   what_is_this: >
+    Two questions organize the atlas: what changes when we add a biological actor, and what changes
+    when we keep the actors fixed and swap the mechanics engine. The field example (study 5) establishes
+    what "compose" means - a cell secretes a signal into an authored field, and that field drives a
+    cell-state transition - before either infection result is interpreted.
+
     A worked, end-to-end demonstration of the actor library: one shared cast of actors - cell
     types (epithelium, innate phagocyte, adaptive cytotoxic lymphocyte) and the diffusible fields
     they couple to (virus, interferon, chemokine, IL-10) - each an OPEN process bigraph whose
@@ -150,7 +155,8 @@ executive:
     substrate instead: the same linked structure runs on Cellular Potts, vertex (tyssue) and
     center-based (munk) - only the one installed mechanics process differs - each shown in its
     native spatial playback. Study 5 authors a field as a first-class actor, closing the library:
-    cells and fields are the same kind of thing, an actor with capabilities.
+    cells and fields share a template interface - an actor with declared capabilities - though their
+    state types and update rules differ.
 
     Each composed study also carries its honest assumption surface Σ, read straight from the
     provenance classifier: the elements the actors declare against but do not author - the
@@ -169,10 +175,13 @@ executive:
     (study 1: infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8).
     Composing in the innate phagocyte alone slows but does not stop it (study 2: the macrophages
     kill on contact yet cannot outpace the spread, so I persists ~73 and H still collapses to ~32).
-    Adding the adaptive CD8 on top tips the balance to clearance (study 3: I falls to ~8, H recovers
-    to ~137). Each immune layer does visible, additive work, and the adaptive layer is the difference
-    between a losing and a winning defense - because clearance is genuine density-dependent contact
-    killing, whose hazard stacks when a second killer lineage is composed in. Study 4 adds the
+    Adding seeded active CD8 cells on top of the macrophage model reduces the final infected count to
+    ~8, and the healthy count ends at ~137 - near its ~161 starting level and far above the innate-only
+    collapse to ~32 (study 3). Each immune layer does visible, additive work. Because clearance is
+    genuine density-dependent contact killing, whose hazard stacks when a second killer lineage is
+    composed in, the adaptive layer makes the difference between a losing and a winning defense here -
+    with the caveat that effector abundance and identity were changed together, so this demonstration
+    does not separate lineage from sheer killer number. Study 4 adds the
     paradigm axis and surfaces an honest limit: run on all three mechanics backends (CPM, vertex,
     center-based), the contact-dependent killing is geometry-sensitive - CPM clears, center-based
     only partly controls, and vertex fails - so backend-neutrality holds for the field-mediated
@@ -238,9 +247,9 @@ at_a_glance:
   role: >
     Add the adaptive CD8. A second killer lineage composes additively into the same pipeline - one
     more contact-kill fate link - and this is what tips the balance: the two killing hazards stack,
-    and the fullest composition clears the infection (I -> ~8) with the epithelium recovered
-    (H ~137). The adaptive layer is the difference between a losing and a winning defense - the
-    library composes additively, and each layer does visible work.
+    and the fullest composition clears the infection (I -> ~8) with the healthy count ending at
+    ~137, near its ~161 start. Adding the seeded CD8 lineage makes the difference between a losing
+    and a winning defense here - the library composes additively, and each layer does visible work.
 - study: actor-atlas-4-backends
   role: >
     The paradigm axis, with an honest twist. The fullest actor set runs on all three mechanics
@@ -308,7 +317,14 @@ scientific_argument:
     kill constants were calibrated on the CPM backend by a sweep, which is why the vertex backend -
     computing shared-surface contact on a different scale - does not clear. So the claim is
     demonstrated as feasible and self-consistent (the pipeline composes, and the escalation and the
-    backend-sensitivity both appear), not calibrated against external data.
+    backend-sensitivity both appear), not calibrated against external data. Three discriminating
+    tests, none yet run, would turn these observations into mechanisms: a killer-number-matched control
+    (combined versus equal-abundance macrophages, CD8 alone, and a killing-disabled CD8) to separate
+    CD8 lineage from sheer effector abundance, which here changed together; per-engine contact
+    accounting - interface area, encounter duration, realized kills - with contact units calibrated on
+    an independent geometry and tested on held-out tissue, to pin the backend divergence to contact
+    exposure; and matched field trajectories with fixed then moving sources, to test whether the shared
+    field rules agree quantitatively across engines or only structurally.
 biological_story: |
   The cartoon is a small patch of virus-infected epithelium and the immune cells that clear it.
   A sheet of healthy epithelial cells (H) sits over a seeded infection (I). The diffusible fields
@@ -319,7 +335,7 @@ biological_story: |
   chemotaxes up the chemokine gradient and kills infected cells it touches, I -> D) and the spread
   slows but is not stopped - the macrophages cannot keep up and the tissue still falls. Add an
   adaptive cytotoxic lymphocyte (a CD8 effector, a second contact killer) on top and the two killing
-  hazards together clear the infection and the tissue recovers. The point is not
+  hazards together clear the infection, with the healthy count ending near its initial level. The point is not
   quantitative fidelity to influenza immunology but the MECHANISM of composition: the same actors -
   cells and fields alike - each carrying its capabilities as open ports, snap together from a shared
   library, and what the tissue does follows from which actors you compose in and how compilation
