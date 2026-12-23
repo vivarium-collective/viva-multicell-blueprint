@@ -131,7 +131,7 @@ glossary:
     definition: 'The ideal $\Sigma(G)=\varnothing$: the model derives entirely from its actors and how they are composed. Held here as a limit to measure against, not a claim.'
   - term: substrate (backend)
     definition: 'The mechanics engine plugged into the substrate hole -- CPM voxel, vertex polygon, or munk center-based -- that realizes placement and adhesion.'
-description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8) into a mounting immune defense; study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-4 also run the composite (300 MCS on a 90x90 lattice) and show the results with a native spatial playback. The run tells an escalation story. Without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8). Composing in an innate phagocyte is not enough on its own: its macrophages kill infected cells on contact but cannot outpace the spread, so the infection persists (I ends near 73) and the epithelium still collapses (H 161 -> 32). Adding the adaptive CD8 actor on top is what tips the balance - a second contact-killing lineage stacks onto the first and clears the infection (I falls to ~8, H recovers to ~137). Clearance is genuine density-dependent contact killing: each kill rate scales with the killer surface an infected cell is touching, so more killers - and the added CD8 lineage - mean more killing. Because the hybrid ODE recruitment is sub-threshold at this patch scale, the effectors are seeded active as a stated modeling choice rather than recruited. Study 4 then fixes the actor set and varies the mechanics substrate - CPM, vertex, center-based - and finds that because the killing is contact-dependent it is geometry-sensitive: CPM and center-based clear, but vertex does not, since each backend computes cell-cell shared surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for contact-mediated killing - an honest limit on the "one blueprint, any backend" claim. The demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
+description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8) into a mounting immune defense; study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-4 also run the composite (300 MCS on a 90x90 lattice) and show the results with a native spatial playback. The run tells an escalation story. Without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8). Composing in an innate phagocyte is not enough on its own: its macrophages kill infected cells on contact but cannot outpace the spread, so the infection persists (I ends near 73) and the epithelium still collapses (H 161 -> 32). Adding the adaptive CD8 actor on top is what tips the balance - a second contact-killing lineage stacks onto the first and clears the infection (I falls to ~8, H recovers to ~137). Clearance is genuine density-dependent contact killing: each kill rate scales with the killer surface an infected cell is touching, so more killers - and the added CD8 lineage - mean more killing. Because the hybrid ODE recruitment is sub-threshold at this patch scale, the effectors are seeded active as a stated modeling choice rather than recruited. Study 4 then fixes the actor set and varies the mechanics substrate - CPM, vertex, center-based - and finds that because the killing is contact-dependent it is geometry-sensitive: the same kill constants give a gradient - CPM clears, center-based only partly controls, and vertex fails, since each backend computes cell-cell shared surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for contact-mediated killing - an honest limit on the "one blueprint, any backend" claim. The demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
 executive:
   what_is_this: >
     A worked, end-to-end demonstration of the actor library: one shared cast of actors - cell
@@ -174,9 +174,9 @@ executive:
     between a losing and a winning defense - because clearance is genuine density-dependent contact
     killing, whose hazard stacks when a second killer lineage is composed in. Study 4 adds the
     paradigm axis and surfaces an honest limit: run on all three mechanics backends (CPM, vertex,
-    center-based), the contact-dependent killing is geometry-sensitive - CPM and center-based clear,
-    but vertex does not - so backend-neutrality holds for the field-mediated infection spread but
-    breaks for contact-mediated rules. The actor definitions plus the link-and-install translation
+    center-based), the contact-dependent killing is geometry-sensitive - CPM clears, center-based
+    only partly controls, and vertex fails - so backend-neutrality holds for the field-mediated
+    infection spread but breaks for contact-mediated rules. The actor definitions plus the link-and-install translation
     specify and execute the model independently of the paradigm, but the quantitative dynamics of a
     contact-mediated rule depend on the substrate's geometry.
   verdict_detail: >
@@ -195,9 +195,10 @@ executive:
     seeded active as a stated modeling choice rather than recruited - the demonstration is of the
     pipeline and of contact-dependent composition, not a calibrated immunology. Study 4 adds the
     paradigm axis and finds the contact-dependent killing is geometry-sensitive: from one linked
-    structure the full actor set runs on CPM, vertex and center-based, but only CPM (I -> ~8, H ~137)
-    and center-based (I -> ~11, H ~142) clear - vertex (I ~74, H ~64) does not, because shared-surface
-    contact is computed on a backend-specific scale and the kill constants were calibrated on CPM. So
+    structure the full actor set runs on CPM, vertex and center-based, and the same constants give a
+    gradient (3-seed means): CPM clears (I ~9, H ~137), center-based only partly controls (I ~23, H ~120),
+    and vertex fails (I ~71, H ~70), because shared-surface contact is computed on a backend-specific
+    scale and the kill constants were calibrated on CPM. So
     backend-neutrality holds for the field-mediated infection spread (studies 1-3) but breaks for
     contact-mediated rules; the three native spatial playbacks show the differing tissue geometry
     that drives it.
@@ -245,9 +246,9 @@ at_a_glance:
     The paradigm axis, with an honest twist. The fullest actor set runs on all three mechanics
     backends - Cellular Potts, vertex (tyssue) and center-based (munk) - from one backend-invariant
     link graph, each rendered in its native spatial playback (voxels, polygons, disks). But because
-    the killing is contact-dependent, the dynamics now depend on geometry: CPM and center-based clear
-    the infection, while vertex does not, since each backend computes cell-cell shared surface on its
-    own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for
+    the killing is contact-dependent, the dynamics now depend on geometry: CPM clears the infection,
+    center-based only partly controls it, and vertex fails, since each backend computes cell-cell
+    shared surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for
     contact-mediated rules - the actor spec and the link-and-install translation port unchanged, but
     a contact rule's quantitative outcome is a property of the substrate's geometry.
 - study: actor-atlas-5-field-actor
@@ -290,10 +291,10 @@ scientific_argument:
     additive escalation - code-graded.'
   - 'actor-atlas-4-backends: the fullest actor set runs on all three mechanics backends (CPM, vertex,
     center-based) from one backend-invariant link graph, each with a native spatial playback - but
-    because the killing is contact-dependent it is geometry-sensitive: CPM (I -> ~8) and center-based
-    (I -> ~11) clear while vertex (I ~74) does not, since each backend computes cell-cell shared
-    surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but
-    breaks for contact-mediated rules - code-graded.'
+    because the killing is contact-dependent it is geometry-sensitive: the same constants give a
+    gradient - CPM clears (I ~9), center-based only partly controls (I ~23), and vertex fails (I ~71),
+    since each backend computes cell-cell shared surface on its own scale. Backend-neutrality holds for
+    the field-mediated infection spread but breaks for contact-mediated rules - code-graded.'
   - 'actor-atlas-5-field-actor: a diffusible field authored as a first-class actor (kind=field),
     absent from the environment, goes live on compilation and drives an A -> B fate (field mean 0 ->
     0.112; A 64 -> 16, B 0 -> 48); serialized to a blueprint it runs identically on the registered
@@ -344,10 +345,11 @@ limitations:
   CPM backend, not fit to data.
 - >
   Because shared-surface contact is computed on a backend-specific scale, the CPM-calibrated kill
-  constants give weaker killing on the vertex backend, so study 4's vertex arm does not clear while
-  CPM and center-based do. This is reported as the honest finding - a contact rule's quantitative
-  outcome is a property of the substrate geometry - rather than patched over; matching all three
-  backends would need a per-backend contact-scale calibration.
+  constants give weaker killing on the other backends, so study 4's outcome is a gradient - CPM
+  clears (I ~9), center-based only partly controls (I ~23), and vertex fails (I ~71). This is reported
+  as the honest finding - a contact rule's quantitative outcome is a property of the substrate
+  geometry - rather than patched over; matching all three backends would need a per-backend
+  contact-scale calibration.
 - >
   The studies run on a small 90x90 patch for tractable, legible figures, so the quantitative details
   (spread rate, the killer density needed to clear) are patch-scale and would shift on a larger

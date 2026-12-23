@@ -23,21 +23,23 @@ claim: 'One actor blueprint (the full epithelium + innate + adaptive set) compil
 
   scales with the killer surface an infected cell is touching - it depends on how each backend
 
-  computes cell-cell shared surface. On CPM (voxels) and center-based (munk, disks) the infection
+  computes cell-cell shared surface, and the same blueprint with the same kill constants (calibrated
 
-  is cleared (H recovers to ~137 and ~142, I falls to ~8 and ~11); on vertex (polygons) the same
+  on CPM) gives a gradient across backends (3-seed means): CPM (voxels) clears the infection (H
 
-  blueprint and the same kill constants do not clear it (H ~64, I ~74), because the polygon mesh
+  recovers to ~137, I falls to ~9); center-based (munk, disks) only partly controls it (H ~120, I
 
-  reports contact on a different scale. So backend-neutrality holds for the field-mediated infection
+  ~23, not cleared); and vertex (polygons) fails outright (H ~70, I ~71), because the polygon mesh
+
+  reports contact on the weakest scale. So backend-neutrality holds for the field-mediated infection
 
   spread but breaks for the contact-mediated killing: the actor definitions and the link-and-install
 
   translation port unchanged, but a contact rule''s quantitative outcome is a property of the
 
-  substrate geometry, not of the actors alone. The native playbacks make it visible - voxel, polygon
+  substrate geometry, not of the actors alone. The native playbacks make it visible - voxel, disk
 
-  and disk tissue, with the vertex run still carrying infection the other two have cleared.
+  and polygon tissue, with the vertex run still carrying the infection CPM has cleared.
 
 
 
@@ -74,7 +76,7 @@ visualizations:
   address: html:viz/munk.html
   view: mechanism
   config:
-    title: 'Center-based: disk tissue - infection cleared, like CPM (same actor blueprint)'
+    title: 'Center-based: disk tissue - partly controlled but not cleared (I ~23); contact killing is weaker on this geometry'
 - name: Formalism - actor holes, lowering, and the assumption surface Sigma
   address: html:viz/actor-atlas-4-backends-formalism.html
   view: mechanism
@@ -151,7 +153,7 @@ behavior_tests:
   units: cells
 - name: infection-handled-on-cpm
   classification: primary
-  description: With the full immune set, the seeded infection is cleared on the CPM backend (I ~8). This is the backend the kill constants were calibrated on; the study's finding reports that the same constants do NOT clear on the vertex backend (I ~74), which is the geometry-sensitivity result.
+  description: With the full immune set, the seeded infection is cleared on the CPM backend (I ~8). This is the backend the kill constants were calibrated on; the study's finding reports that the same constants give a geometry gradient - only partial control on center-based (I ~23) and outright failure on vertex (I ~71).
   measure:
     path: ode_in_I
   pass_if:
@@ -402,34 +404,36 @@ findings:
 
     backend-neutral, but the immune clearance is density-dependent contact killing, so it depends on how
 
-    each backend computes cell-cell shared surface: CPM (voxels) and center-based (munk, disks) clear the
+    each backend computes cell-cell shared surface: the same blueprint and the same kill constants give a
 
-    infection, while vertex (polygons) does not, under the same blueprint and the same kill constants.
+    gradient - CPM (voxels) clears the infection, center-based (munk, disks) only partly controls it, and
 
-    Backend-neutrality holds for the field-mediated dynamics but breaks for the contact-mediated rule - a
+    vertex (polygons) fails outright. Backend-neutrality holds for the field-mediated dynamics but breaks
 
-    contact rule''s quantitative outcome is a property of the substrate geometry, not of the actors alone.
+    for the contact-mediated rule - a contact rule''s quantitative outcome is a property of the substrate
+
+    geometry, not of the actors alone.
 
     '
   evidence:
     from_test: cpm-runs-live-tissue
     from_run: baseline
-    observed: 'All three backends run the full innate+adaptive actor set for 300 MCS. CPM and center-based
+    observed: 'All three backends run the full innate+adaptive actor set for 300 MCS (3-seed means). CPM
 
-      clear the infection (healthy H recovers to ~137 and ~142; infected I falls to ~8 and ~11), but
+      clears the infection (healthy H recovers to ~137; infected I falls to ~9); center-based only partly
 
-      vertex does NOT (H ~64, I ~74) - the same blueprint and the same kill constants, diverging only in
+      controls it (H ~120; I ~23, not cleared); vertex fails (H ~70; I ~71) - the same blueprint and the
 
-      the mechanics substrate. The kill constants were calibrated on CPM; the polygon mesh reports
+      same kill constants, diverging only in the mechanics substrate. The kill constants were calibrated
 
-      cell-cell shared surface on a different scale, so the contact-gated hazard is weaker there. Each run
+      on CPM; the disk and polygon meshes report cell-cell shared surface on a weaker scale, so the
 
-      renders its native spatial playback (voxel / polygon / disk tissue); the vertex playback still
+      contact-gated hazard is weaker there. Each run renders its native spatial playback (voxel / disk /
 
-      carries infection the other two have cleared.
+      polygon tissue); the vertex playback still carries the infection CPM has cleared.
 
       '
-    expected: the CPM backend clears the infection with a recovering tissue; the finding reports that vertex, under the same blueprint, does not - the geometry-sensitivity result
+    expected: the CPM backend clears the infection with a recovering tissue; the finding reports the geometry gradient - center-based only partly controls it and vertex fails under the same blueprint
   provenance:
     run_ids:
     - baseline
@@ -442,9 +446,9 @@ conclusion_logic:
     verdict: supported
     summary: 'One actor blueprint runs on CPM, vertex and center-based from one link graph - but with the
 
-      contact-dependent killing the outcome is geometry-sensitive: CPM and center-based clear the
+      contact-dependent killing the outcome is geometry-sensitive: CPM clears the infection, center-based
 
-      infection while vertex does not. Backend-neutrality holds for the field-mediated spread and breaks
+      only partly controls it, and vertex fails. Backend-neutrality holds for the field-mediated spread and breaks
 
       for the contact-mediated rule; the actor spec and translation port unchanged, but a contact rule''s
 
@@ -465,7 +469,7 @@ conclusion_verdicts:
   biological_validation: supported
   explanatory_gain: supported
 limitations:
-- The backend-neutrality is partial, and this study is honest about where it breaks: the field-mediated infection spread transfers identically (it is driven by the backend-neutral field/rules/ODE/recruitment processes), but the contact-mediated immune clearance does NOT - it depends on how each backend computes cell-cell shared surface, so CPM and center-based clear while vertex does not under the same blueprint and the same constants. This is the geometry-sensitivity finding, not a bug; a per-backend contact-scale calibration would be needed to match all three.
+- The backend-neutrality is partial, and this study is honest about where it breaks: the field-mediated infection spread transfers identically (it is driven by the backend-neutral field/rules/ODE/recruitment processes), but the contact-mediated immune clearance does NOT - it depends on how each backend computes cell-cell shared surface, so the same blueprint and the same constants give a gradient - CPM clears (I ~9), center-based only partly controls (I ~23), and vertex fails (I ~71). This is the geometry-sensitivity finding, not a bug; a per-backend contact-scale calibration would be needed to match all three.
 - 'The one place the translation adds information the actor spec does not pin: the mechanics calibration. The neutral adhesion strength maps exactly to CPM contact energy J, but only by a principled-monotone calibration to vertex line tension (Lambda) and center-based forces (dimensionally different quantities). So the actor spec fully specifies WHICH mechanics each framework runs; the quantitative mechanical match is a documented modeling choice.'
 - Single-seed demonstration over 300 MCS on a 90x90 domain; the acceptance criteria are directional existence/clearance checks, not pre-registered quantitative bands.
 discovery_implications:
