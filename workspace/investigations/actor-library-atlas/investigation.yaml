@@ -131,7 +131,7 @@ glossary:
     definition: 'The ideal $\Sigma(G)=\varnothing$: the model derives entirely from its actors and how they are composed. Held here as a limit to measure against, not a claim.'
   - term: substrate (backend)
     definition: 'The mechanics engine plugged into the substrate hole -- CPM voxel, vertex polygon, or munk center-based -- that realizes placement and adhesion.'
-description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8); study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-3 also run the composite (CPM, 300 MCS on a 90x90 lattice) and show the results with a native spatial playback. Honest note: without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8); composing in an innate phagocyte contains it (H preserved ~167) and adding the adaptive CD8 clears it outright (I -> 0, H ~168). The recruited immune-cell populations stay sparse at this tissue scale, so clearance is driven largely by the hybrid resistance/ODE pathway the immune actors feed -- the demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
+description: 'A worked demonstration of the actor-library capability, end to end. Study 0 shows the library itself - cell-type actors and field actors as open process bigraphs; studies 1-3 compose a growing subset (epithelium; +innate phagocyte; +adaptive CD8) into a mounting immune defense; study 5 makes a diffusible field a first-class authored actor rather than an environment-seeded one. Every composing study''s model section shows the actors in full detail, their JSON, and the bigraph BEFORE (open actor form, ports unwired) and AFTER (linked and installed composite) compilation, drawn by bigraph-viz. Studies 1-4 also run the composite (300 MCS on a 90x90 lattice) and show the results with a native spatial playback. The run tells an escalation story. Without an immune actor the seeded infection spreads unchecked and overwhelms the tissue (infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8). Composing in an innate phagocyte is not enough on its own: its macrophages kill infected cells on contact but cannot outpace the spread, so the infection persists (I ends near 73) and the epithelium still collapses (H 161 -> 32). Adding the adaptive CD8 actor on top is what tips the balance - a second contact-killing lineage stacks onto the first and clears the infection (I falls to ~8, H recovers to ~137). Clearance is genuine density-dependent contact killing: each kill rate scales with the killer surface an infected cell is touching, so more killers - and the added CD8 lineage - mean more killing. Because the hybrid ODE recruitment is sub-threshold at this patch scale, the effectors are seeded active as a stated modeling choice rather than recruited. Study 4 then fixes the actor set and varies the mechanics substrate - CPM, vertex, center-based - and finds that because the killing is contact-dependent it is geometry-sensitive: CPM and center-based clear, but vertex does not, since each backend computes cell-cell shared surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for contact-mediated killing - an honest limit on the "one blueprint, any backend" claim. The demonstration is of the place -> link -> install -> run pipeline, not a tuned immunology.'
 executive:
   what_is_this: >
     A worked, end-to-end demonstration of the actor library: one shared cast of actors - cell
@@ -164,37 +164,43 @@ executive:
   verdict: >
     Supported, as a pipeline demonstration. All studies are complete and run-earned: every
     composition links and installs to an executable composite and runs, and the acceptance tests
-    pass against persisted runs. The central contrast holds - without immunity the seeded infection
-    spreads unchecked and overwhelms the tissue (study 1: infected I sweeps from the 8-cell seed to
-    ~152, healthy H collapses 161 -> 8), and composing in an immune actor rescues it (study 2,
-    innate: infection contained, mean I ~0.3, H preserved ~167; study 3, innate + adaptive: cleared
-    outright, mean I ~0.1, H ~168). Adding a killer actor is the difference between an overwhelmed
-    tissue and a controlled infection, which is exactly what the actor-library claim predicts. And
-    the fullest actor set runs unchanged on all three mechanics backends (study 4: CPM, vertex,
-    center-based) with near-identical cell-type dynamics, because the link graph is backend-invariant
-    and only the installed mechanics substrate changes - so the actor definitions plus the
-    link-and-install translation are sufficient to specify and execute the model independently of the
-    simulation paradigm.
+    pass against persisted runs. The central contrast holds and now resolves into a genuine
+    escalation. Without immunity the seeded infection spreads unchecked and overwhelms the tissue
+    (study 1: infected I sweeps from the 8-cell seed to ~152, healthy H collapses 161 -> 8).
+    Composing in the innate phagocyte alone slows but does not stop it (study 2: the macrophages
+    kill on contact yet cannot outpace the spread, so I persists ~73 and H still collapses to ~32).
+    Adding the adaptive CD8 on top tips the balance to clearance (study 3: I falls to ~8, H recovers
+    to ~137). Each immune layer does visible, additive work, and the adaptive layer is the difference
+    between a losing and a winning defense - because clearance is genuine density-dependent contact
+    killing, whose hazard stacks when a second killer lineage is composed in. Study 4 adds the
+    paradigm axis and surfaces an honest limit: run on all three mechanics backends (CPM, vertex,
+    center-based), the contact-dependent killing is geometry-sensitive - CPM and center-based clear,
+    but vertex does not - so backend-neutrality holds for the field-mediated infection spread but
+    breaks for contact-mediated rules. The actor definitions plus the link-and-install translation
+    specify and execute the model independently of the paradigm, but the quantitative dynamics of a
+    contact-mediated rule depend on the substrate's geometry.
   verdict_detail: >
     Each study pins its claim to a committed acceptance test graded by code against a persisted
-    run (300 MCS, CPM backend, 90x90 lattice): study 1 - infection spreads unchecked (mean I 70.8
-    >= 20) and the tissue is overwhelmed (mean H 93.4 <= 140, H collapsing 161 -> 8); study 2 -
-    epithelium survives (mean H >= 1, H ~167) and infection cleared by innate (mean I 0.26 <= 1);
-    study 3 - epithelium survives (H ~168) and infection cleared by full immunity (mean I 0.12 <=
-    1). What is NOT shown, the honest ceiling: the acceptance criteria are directional
-    spread/clearance checks, not pre-registered quantitative bands with holdouts; the runs are
-    single-seed; and the recruited immune-cell populations (M, CD8) stay sparse at this tissue
-    scale (the latent reserve activates slowly), so clearance is driven largely by the hybrid
-    resistance/ODE pathway the immune actors feed and is read from the drop in the infected-cell
-    count. Both innate and adaptive compositions clear the infection (study 3 edges study 2: I -> 0
-    vs I -> 1), so the demonstration shows the adaptive killer composes additively but does not
-    cleanly separate its marginal contribution from the innate one. Study 4 adds the paradigm axis:
-    the full actor set runs on CPM, vertex and center-based from one linked structure, all three
-    clearing the infection (H ~166, I ~0) with a native spatial playback each - the one
-    backend-specific choice is the installed mechanics substrate and its calibration (the neutral
-    adhesion strength maps exactly to CPM contact energy, and by a principled-monotone calibration
-    to vertex line tension and center-based forces); quantitative spatial equivalence across backends
-    is the separate cross-paradigm-equivalence study, not claimed here.
+    run (300 MCS, 90x90 lattice): study 1 - infection spreads unchecked (mean I high) and the
+    tissue is overwhelmed (H collapsing 161 -> 8); study 2 - the innate phagocyte alone does NOT
+    clear (I persists, ending ~73) and the epithelium collapses (H 161 -> 32); study 3 - adding the
+    adaptive CD8 clears the infection (I -> ~8) and the epithelium recovers (H ~137). The mechanism
+    is now honest and explicit: clearance is density-dependent contact killing by seeded active
+    effectors - each kill hazard scales with the macrophage or CD8 surface an infected cell is
+    touching - so the innate and adaptive arms are genuinely distinguishable (innate insufficient,
+    adaptive rescues), not two routes to the same cleared state. What is NOT shown, the honest
+    ceiling: the acceptance criteria are directional contrasts, not pre-registered quantitative
+    bands with holdouts; the runs are few-seed; and because the hybrid ODE recruitment is
+    sub-threshold at this 90x90 patch (the latent reserve barely activates), the effectors are
+    seeded active as a stated modeling choice rather than recruited - the demonstration is of the
+    pipeline and of contact-dependent composition, not a calibrated immunology. Study 4 adds the
+    paradigm axis and finds the contact-dependent killing is geometry-sensitive: from one linked
+    structure the full actor set runs on CPM, vertex and center-based, but only CPM (I -> ~8, H ~137)
+    and center-based (I -> ~11, H ~142) clear - vertex (I ~74, H ~64) does not, because shared-surface
+    contact is computed on a backend-specific scale and the kill constants were calibrated on CPM. So
+    backend-neutrality holds for the field-mediated infection spread (studies 1-3) but breaks for
+    contact-mediated rules; the three native spatial playbacks show the differing tissue geometry
+    that drives it.
   computed_verdict_status: in-progress
   computed_acceptance:
     criteria: []
@@ -222,24 +228,28 @@ at_a_glance:
     ~8.
 - study: actor-atlas-2-innate
   role: >
-    Add the innate phagocyte. The composed killer (M kills I -> D) adds a fate link that turns
-    collapse into control - the seeded infection is contained (mean I ~0.3, never past the seed) and
-    the epithelium is preserved (H ~167), where the baseline is overwhelmed (I ~152, H ~8). Adding a
-    killer actor is the difference between an overwhelmed tissue and a controlled infection.
+    Add the innate phagocyte. The composed killer (M kills I -> D on contact) adds a
+    contact-dependent fate link - but innate immunity alone is not enough: the seeded macrophages
+    kill infected cells they touch, yet the infection outpaces them, so it persists (I ends ~73) and
+    the epithelium still collapses (H 161 -> 32), only a little better than the overwhelmed baseline.
+    One killer lineage slows the infection; it does not stop it.
 - study: actor-atlas-3-adaptive
   role: >
     Add the adaptive CD8. A second killer lineage composes additively into the same pipeline - one
-    more fate link; the fullest composition runs and clears the infection outright (mean I ~0.1, I ->
-    0) with the epithelium fully preserved (H ~168) - the library composes additively from one shared
-    cast.
+    more contact-kill fate link - and this is what tips the balance: the two killing hazards stack,
+    and the fullest composition clears the infection (I -> ~8) with the epithelium recovered
+    (H ~137). The adaptive layer is the difference between a losing and a winning defense - the
+    library composes additively, and each layer does visible work.
 - study: actor-atlas-4-backends
   role: >
-    The paradigm axis. The fullest actor set runs on all three mechanics backends - Cellular Potts,
-    vertex (tyssue) and center-based (munk) - from one backend-invariant link graph, each rendered
-    in its native spatial playback (voxels, polygons, disks). The cell-type dynamics are identical
-    across backends (the semantics come from the shared actors and their links); only the installed
-    mechanics substrate differs. The actor spec plus the link-and-install translation are sufficient
-    to specify and execute the model on every framework.
+    The paradigm axis, with an honest twist. The fullest actor set runs on all three mechanics
+    backends - Cellular Potts, vertex (tyssue) and center-based (munk) - from one backend-invariant
+    link graph, each rendered in its native spatial playback (voxels, polygons, disks). But because
+    the killing is contact-dependent, the dynamics now depend on geometry: CPM and center-based clear
+    the infection, while vertex does not, since each backend computes cell-cell shared surface on its
+    own scale. Backend-neutrality holds for the field-mediated infection spread but breaks for
+    contact-mediated rules - the actor spec and the link-and-install translation port unchanged, but
+    a contact rule's quantitative outcome is a property of the substrate's geometry.
 - study: actor-atlas-5-field-actor
   role: >
     A field is an actor. Authors a diffusible 'signal' field as a first-class field-actor (kind=field,
@@ -254,12 +264,15 @@ scientific_argument:
     library together builds a declarative bigraph (the place graph); compiling LINKS the open ports
     and INSTALLS an executable process on each link plus one mechanics substrate, so the wiring is
     fixed by the capabilities present. Adding an immune actor adds its links and the processes on
-    them - visible both in the before/after bigraph and in the run, where composing a killer actor
-    turns an overwhelming infection into a controlled one. The same link graph runs on three
-    different mechanics frameworks - Cellular Potts, vertex and center-based - with identical
-    cell-type dynamics, because only the installed mechanics substrate changes; so the actor
-    definitions plus the link-and-install translation are sufficient to specify the model
-    independently of the mechanics paradigm, which supplies only the spatial substrate.
+    them - visible both in the before/after bigraph and in the run, where composing an innate killer
+    slows the infection and stacking the adaptive killer on top is what clears it. The same link
+    graph runs on three different mechanics frameworks - Cellular Potts, vertex and center-based -
+    because only the installed mechanics substrate changes; so the actor definitions plus the
+    link-and-install translation are sufficient to specify the model independently of the mechanics
+    paradigm. That independence has a boundary the demonstration makes honest: a field-mediated rule
+    (infection spread) is backend-invariant, but a contact-mediated rule (contact killing) depends on
+    how each substrate computes cell-cell shared surface, so its quantitative dynamics are a property
+    of the geometry the mechanics paradigm supplies, not of the actors alone.
   supporting_points:
   - 'actor-atlas-0-library: the library actors - cell types AND fields - each render as an OPEN
     actor-form bigraph whose capability verbs are open ports, the declarative structure the
@@ -267,29 +280,34 @@ scientific_argument:
   - 'actor-atlas-1-epithelium: epithelium alone links and installs and runs; with no clearance link
     the seeded infection spreads unchecked and overwhelms the tissue (mean I 70.8, I 8 -> 152; mean H
     93.4, H 161 -> 8) - code-graded, both acceptance tests pass.'
-  - 'actor-atlas-2-innate: adding the innate phagocyte actor adds a fate link that contains the
-    infection (mean I 0.26 vs 70.8 overwhelmed baseline) with the epithelium preserved (H ~167) -
+  - 'actor-atlas-2-innate: adding the innate phagocyte actor adds a contact-dependent kill fate
+    link, but innate immunity alone does not clear - the macrophages kill on contact yet the
+    infection outpaces them (I persists ~73) and the epithelium still collapses (H 161 -> 32) -
     code-graded.'
-  - 'actor-atlas-3-adaptive: adding the adaptive CD8 actor on top adds a second fate link and clears
-    the infection outright (mean I 0.12, I -> 0, H ~168) - a second killer composes additively -
-    code-graded.'
+  - 'actor-atlas-3-adaptive: adding the adaptive CD8 actor on top adds a second contact-kill fate
+    link whose hazard stacks on the first, and this clears the infection (I -> ~8, H recovers to
+    ~137) - the adaptive layer is the difference between a losing and a winning defense, a genuine
+    additive escalation - code-graded.'
   - 'actor-atlas-4-backends: the fullest actor set runs on all three mechanics backends (CPM, vertex,
-    center-based) from one backend-invariant link graph, with near-identical cell-type dynamics (all
-    clearing the infection, H ~166, I ~0) and a native spatial playback per backend - only the
-    installed mechanics substrate differs, so the actor definitions plus the translation are
-    sufficient to specify and execute the model on every framework - code-graded.'
+    center-based) from one backend-invariant link graph, each with a native spatial playback - but
+    because the killing is contact-dependent it is geometry-sensitive: CPM (I -> ~8) and center-based
+    (I -> ~11) clear while vertex (I ~74) does not, since each backend computes cell-cell shared
+    surface on its own scale. Backend-neutrality holds for the field-mediated infection spread but
+    breaks for contact-mediated rules - code-graded.'
   - 'actor-atlas-5-field-actor: a diffusible field authored as a first-class actor (kind=field),
     absent from the environment, goes live on compilation and drives an A -> B fate (field mean 0 ->
     0.112; A 64 -> 16, B 0 -> 48); serialized to a blueprint it runs identically on the registered
     pipeline - cells and fields unify as actors with capabilities - run-earned.'
   counterargument: |
-    The acceptance thresholds are directional existence/clearance checks, not pre-registered
-    quantitative bands with holdouts, and the runs are single-seed. The recruited immune-cell
-    populations (M, CD8) stay sparse at this tissue scale, so clearance is driven largely by the
-    hybrid resistance/ODE pathway the immune actors feed and is read from the infected-cell drop;
-    both the innate-only and full-immunity runs clear (study 3 edges study 2: I -> 0 vs I -> 1). So
-    the claim is demonstrated as feasible and self-consistent - the pipeline composes and the
-    predicted contrast appears - not calibrated against external data.
+    The acceptance thresholds are directional contrasts (infection present vs persisting vs cleared),
+    not pre-registered quantitative bands with holdouts, and the runs are few-seed. Clearance is
+    genuine density-dependent contact killing, but by effectors SEEDED active as a stated modeling
+    choice: at this 90x90 patch the hybrid ODE recruitment is sub-threshold, so the latent reserve
+    barely activates and the demonstration places the killers active rather than recruiting them. The
+    kill constants were calibrated on the CPM backend by a sweep, which is why the vertex backend -
+    computing shared-surface contact on a different scale - does not clear. So the claim is
+    demonstrated as feasible and self-consistent (the pipeline composes, and the escalation and the
+    backend-sensitivity both appear), not calibrated against external data.
 biological_story: |
   The cartoon is a small patch of virus-infected epithelium and the immune cells that clear it.
   A sheet of healthy epithelial cells (H) sits over a seeded infection (I). The diffusible fields
@@ -297,9 +315,10 @@ biological_story: |
   chemokine and IL-10 fields carry the signalling - each a first-class actor with its own diffusion
   and decay. With no immune cell in the cast, the infection spreads unchecked - an infection front
   sweeps the sheet and the healthy tissue collapses. Add an innate phagocyte (a macrophage that
-  chemotaxes up the chemokine gradient and kills infected cells, I -> D) and the infection is
-  contained with the tissue preserved. Add an adaptive cytotoxic lymphocyte (a CD8 effector, a
-  second killer) and the fullest immune composition clears it outright. The point is not
+  chemotaxes up the chemokine gradient and kills infected cells it touches, I -> D) and the spread
+  slows but is not stopped - the macrophages cannot keep up and the tissue still falls. Add an
+  adaptive cytotoxic lymphocyte (a CD8 effector, a second contact killer) on top and the two killing
+  hazards together clear the infection and the tissue recovers. The point is not
   quantitative fidelity to influenza immunology but the MECHANISM of composition: the same actors -
   cells and fields alike - each carrying its capabilities as open ports, snap together from a shared
   library, and what the tissue does follows from which actors you compose in and how compilation
@@ -317,16 +336,20 @@ limitations:
   fine-grained semantics (equal by fusion), not a separate code path, so the before/after figures
   show the fused processes rather than one node per link.
 - >
-  On the 90x90 grid the recruited immune-cell populations (macrophage M, CD8 effector E) stay
-  sparse - the latent reserve activates slowly at this tissue scale - so clearance is driven
-  largely by the hybrid resistance/ODE pathway the immune actors feed and is read from the drop in
-  the infected-cell (I) count, rather than from a large counted killer population or a resolved
-  dead pool.
+  Clearance is density-dependent contact killing - each kill hazard scales with the killer surface
+  an infected cell touches - but the effectors are SEEDED active as a stated modeling choice: at
+  this 90x90 patch the hybrid ODE recruitment is sub-threshold, so the latent reserve barely
+  activates and the demonstration places active macrophages (study 2) and macrophages + CD8 (study
+  3) directly rather than recruiting them. The kill constants were set by a calibration sweep on the
+  CPM backend, not fit to data.
 - >
-  The innate-only (study 2) and full-immunity (study 3) runs reach the same net clearance on this
-  grid, so the demonstration does not separate the adaptive killer's contribution from the innate
-  one - that would need a larger grid or a per-killer knockout contrast.
+  Because shared-surface contact is computed on a backend-specific scale, the CPM-calibrated kill
+  constants give weaker killing on the vertex backend, so study 4's vertex arm does not clear while
+  CPM and center-based do. This is reported as the honest finding - a contact rule's quantitative
+  outcome is a property of the substrate geometry - rather than patched over; matching all three
+  backends would need a per-backend contact-scale calibration.
 - >
-  The infection does not spread on this small grid even without immunity (study 1 holds at ~3
-  infected cells), so the studies characterize the pipeline and the compose-a-killer contrast, not
-  infection dynamics at scale.
+  The studies run on a small 90x90 patch for tractable, legible figures, so the quantitative details
+  (spread rate, the killer density needed to clear) are patch-scale and would shift on a larger
+  lattice. The point is the place -> link -> install -> run pipeline and the compose-a-killer
+  escalation, not infection dynamics at tissue scale.
